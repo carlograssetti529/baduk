@@ -29,7 +29,7 @@ internal object GridRepair {
      * darker than the wood beside them (steps of brightness, 0..255). Real photos have 3 or more,
      * a clear diagram 25.
      */
-    private const val MIN_LINE_CONTRAST = 2.0
+    const val MIN_LINE_CONTRAST = 2.0
 
     /** What was decided: the [corners] to go on with, and whether they are new. */
     class Decision(val corners: List<Double>, val wasRepaired: Boolean, val fitBefore: Double, val fitAfter: Double)

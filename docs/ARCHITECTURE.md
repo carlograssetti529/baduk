@@ -24,8 +24,9 @@
 1. `ScanViewModel` gets a picture from the camera, the gallery or another app.
 2. `BoardRecognizer.recognize` (vision) shrinks it and hands it to the C++ recogniser, which finds
    the grid and reads the stones.
-3. If the grid was found, `GridRepair` compares it with the dark lines of the picture and moves it
-   onto them if it sits a line off somewhere. Then `SecondLook` cuts the board out flat and reads
+3. If the grid was found, `GridGrow` makes sure it is the whole board (the recogniser sometimes
+   sees only 13 x 13 lines of a 19 x 19 board), and `GridRepair` compares it with the dark lines of
+   the picture and moves it onto them if it sits a line off somewhere. Then `SecondLook` cuts the board out flat and reads
    the stones again with a certainty for every point. If that reading is doubtful (a washed-out
    photo of a screen, say), it also reads copies with repaired contrast, and `BestReading` picks
    the most believable one. Last, `LineCheck` takes away "white stones" that the grid lines show
@@ -76,6 +77,7 @@
 | the neural networks | `engine/README.md`, "Changing the neural network" |
 | KataGo itself | `engine/third_party/KataGo` and `engine/cmake/katago_sources.cmake` |
 | the scan screen | `app/.../feature/scan/` (`CaptureView.kt` = camera, `ReviewView.kt` = checking the result) |
+| when a small grid is taken for a part of a bigger board | `vision/.../internal/GridGrow.kt` (the limits) |
 | how a grid that sits beside the lines is repaired | `vision/.../internal/GridRepair.kt` (the limits), `GridSlide.kt`, `GridSearch.kt`, `LineFit.kt` |
 | how doubtful photos are handled | `vision/.../internal/SecondLook.kt`, `ContrastRepair.kt`, `BestReading.kt`, `StoneReading.kt`; measurements in `vision/README.md` |
 | which "white stones" are taken away again | `vision/.../internal/LineCheck.kt`, `GridLines.kt` |

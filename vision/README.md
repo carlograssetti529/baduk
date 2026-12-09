@@ -24,15 +24,58 @@ recognizer.recognizeWithCorners(photo, corners, boardSize)    // the user placed
 |---|---|---|
 | 1 | The photo is scaled down to at most 1280 pixels, in steps of a half so that thin lines survive. | `BgrImage.kt`, `PictureSize.kt` |
 | 2 | The C++ recogniser looks for the grid in several ways, picks the best candidate, and reads the stones. | `src/main/cpp/gobanrecog/` |
-| 3 | **Grid check.** The grid is compared with the dark lines of the picture. If a grid slid onto the lines fits clearly better, it replaces the recogniser's. | `GridRepair.kt`, `GridSlide.kt`, `GridSearch.kt`, `LineFit.kt` |
-| 4 | **Second look.** The board is cut out flat and the stones are read again, with a certainty for every point. If the reading is doubtful, copies with repaired contrast are read as well and the most believable reading wins. | `SecondLook.kt`, `ContrastRepair.kt`, `BestReading.kt`, `StoneReading.kt` |
-| 5 | **Line check.** A "white stone" through which the grid lines can be seen is not a stone: it is taken away and marked as doubtful. | `LineCheck.kt`, `GridLines.kt` |
-| 6 | The result goes to the app: the board, the corners, the doubtful points (orange rings), and `needsCheck` - "ask the user to look it over". | `RecognitionMapper.kt` |
+| 3 | **Size check.** If the grid lines of the picture go on beyond the grid that was found, the board is bigger: the grid grows to the whole board. | `GridGrow.kt` |
+| 4 | **Grid check.** The grid is compared with the dark lines of the picture. If a grid slid onto the lines fits clearly better, it replaces the recogniser's. | `GridRepair.kt`, `GridSlide.kt`, `GridSearch.kt`, `LineFit.kt` |
+| 5 | **Second look.** The board is cut out flat and the stones are read again, with a certainty for every point. If the reading is doubtful, copies with repaired contrast are read as well and the most believable reading wins. | `SecondLook.kt`, `ContrastRepair.kt`, `BestReading.kt`, `StoneReading.kt` |
+| 6 | **Line check.** A "white stone" through which the grid lines can be seen is not a stone: it is taken away and marked as doubtful. | `LineCheck.kt`, `GridLines.kt` |
+| 7 | The result goes to the app: the board, the corners, the doubtful points (orange rings), and `needsCheck` - "ask the user to look it over". | `RecognitionMapper.kt` |
 
-Steps 3 to 5 exist because of photos the recogniser alone got wrong. They are described below
+Steps 3 to 6 exist because of photos the recogniser alone got wrong. They are described below
 with the numbers that were measured, so that you can judge a change.
 
-### Step 3: the grid check
+### Step 3: the size check
+
+*The problem.* On a 19 x 19 board the recogniser sometimes sees only 13 x 13 of the lines. It then
+reports a 13 x 13 board, with success, and a part of the position was shown as if it were the
+whole game. It happened with a photo of a screen after it was made brighter, and after it was
+made smaller.
+
+*The idea.* On a real small board the lines END at the edge of the grid. If the lines of the
+picture go on beyond the grid, at the same distances, the board is bigger.
+
+*What it does* (`GridGrow`).
+
+1. A quick test first: is there a line one cell above, below, left or right of the grid? A part
+   of a bigger board has two or more such neighbours. A whole board has none, and then nothing
+   more is done - so the check costs a real small board almost nothing.
+2. Every way of laying a 19 x 19 grid around the found one is tried (a 13 x 13 grid can sit in 49
+   places of a 19 x 19 board), and the one that fits the lines best (`LineFit`) is slid onto them
+   (`GridSlide`). For a 9 x 9 grid 13 x 13 is tried as well, after 19 x 19.
+3. The lines of the bigger grid are counted. A line is "seen" if at least a quarter of its places
+   show it 0.4 times as clearly as a clear piece of line in the same picture - stones hide the
+   rest. The bigger grid is taken if at least **85 percent** of its lines are seen.
+
+A grid the user placed by hand keeps its size. A grown board always has `needsCheck`.
+
+*Measured.*
+
+| Picture | Lines of the bigger grid that are seen | Decision |
+|---|---|---|
+| 13 x 13 or 9 x 9 lines of the 19 x 19 board in `testdata/screen0001` (7 cases: different parts, brighter, very pale) | 36 to 38 of 38 | grows to 19 x 19, corners within 0.15 cells of the right ones |
+| the same photo with only 13 x 13 lines left and the rest painted over, plain or with noise up to 40 steps of brightness (9 cases) | 24 to 28 of 38 | stays 13 x 13 |
+| the same with only 9 x 9 lines left (5 cases) | 18 of 38 for 19 x 19, 18 of 26 for 13 x 13 | stays 9 x 9 |
+| 13 x 13 or 9 x 9 lines of the real boards in `img0822` and `img0811` (8 cases) | not noted | grows to 19 x 19, corners within 0.25 cells |
+| the real 9 x 9 board on a wooden floor in `img0820` and `img0821` | not noted | stays 9 x 9 |
+
+`GridGrowTest` keeps both directions working. Growing a board costs about a second, on a PC and
+on an emulator alike.
+
+On an emulator, with the library that is in the app, `testdata/screen0001` was read in 39 versions
+(size 0.6 to 2.4, JPEG 35 to 95, brighter, darker, gamma, contrast, margins, turned, mirrored,
+slanted, noise). Two of them - 1.4 times brighter, and scaled to 0.8 - came back as 13 x 13 boards
+before this check existed. Now both are read as 19 x 19, without a wrong point.
+
+### Step 4: the grid check
 
 *The problem.* In photos of a screen or of a printed diagram the recogniser sometimes puts its
 grid a line too far at one corner, or one whole line beside the board. It still reports success,
@@ -71,7 +114,7 @@ A grid the user placed by hand is never moved. A result with a moved grid always
 The last line is the case this step was made for; `ScreenPhotoGridTest` keeps it working. The
 check costs about 0.2 seconds on a PC and 0.6 when it repairs; a phone needs a few times longer.
 
-### Step 4: the second look
+### Step 5: the second look
 
 *The problem.* The recogniser gives one number for a whole board - the certainty of its least
 certain point - and gives up below a limit. Washed-out photos (a bright screen, haze) ended as
@@ -86,7 +129,7 @@ lopsided (black and white about equal), fewest doubtful points, highest certaint
 *Measured* on the 65 test pictures: 974 wrong points before, 428 after; 15 pictures better, 3 a
 little worse, 47 the same.
 
-### Step 5: the line check
+### Step 6: the line check
 
 *The problem.* White stones are recognised mostly by their colour. Coloured stripes on a photo of
 a screen, or a white strip beside the board, were read as white stones on empty points.
@@ -102,8 +145,15 @@ removed, no real one. (At 0.5 instead of 0.6 one real stone that lies beside its
 ## What still goes wrong
 
 - A grid one whole line off whose fit is less than 2 percent worse than the right one stays.
-- If the recogniser finds no board at all, the app asks the user to drag the four corners.
-- A wrong board size (19 x 19 read as 13 x 13) is not repaired.
+- If the recogniser finds no board at all, the app asks the user to drag the four corners. It
+  happened with a diagram that had a wide plain grey or white margin around it: 3 of the 39
+  versions of `screen0001` named in step 3. Of the others, 33 are read without a wrong point; 2
+  have one false white stone on a corner point and 1 has five wrong points where turning the
+  picture cut the corners of the board off - all three with `needsCheck`.
+- Reading takes 4 to 6 seconds on an emulator, but 17 to 22 seconds for 12 of those 39 versions
+  (the time is spent in the C++ recogniser, step 2).
+- A board that was read too small grows only if the whole board is inside the photo. A board that
+  was read too BIG is not repaired.
 - Very pale or very dark photos still lose stones; the user sees orange rings and the note
   "please check".
 - Parts of the board outside the photo are read as whatever is there.
@@ -138,6 +188,14 @@ The C++ build makes it together with the library: after `tools\update-native-lib
 It is a program for Android: copy it to an emulator with `adb push` and run it in `adb shell`.
 The x86_64 program also runs on Linux, and in the Windows Subsystem for Linux, when it is linked
 with `-static`.
+
+Its answers are not always those of the app. For the two versions of `screen0001` named in step 3
+the program (x86_64, on a PC) found the 19 x 19 grid with low confidence, where the app on an
+emulator found a 13 x 13 grid with success. Probably - this was not checked - because the app
+switches Intel's IPP arithmetic off (`jni/opencv_setup.cpp`) and the program does not. So measure
+what matters on a device: the numbers of step 3 were taken with a small test program that was
+started on the emulator with `app_process`, with the installed debug app on its class path, and
+called `BoardRecognizers.create().recognize()` for every version - no screen is needed for that.
 
 ## What is where
 

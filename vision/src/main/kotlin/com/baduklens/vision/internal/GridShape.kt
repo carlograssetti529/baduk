@@ -58,4 +58,27 @@ internal class GridShape(corners: DoubleArray, boardSize: Int) {
         val v = row / last
         return (d * u + e * v + f) / (g * u + h * v + 1.0)
     }
+
+    /**
+     * The corners (x0, y0, ... x3, y3) of the part of the grid from column [left] to [right] and from
+     * row [top] to [bottom]. The part may reach beyond the grid - that is how a bigger grid is laid
+     * around this one ([GridGrow]). `null` if it reaches so far that the projection breaks down
+     * (beyond the "horizon" of a grid seen at an angle).
+     */
+    fun cornersOfPart(left: Double, top: Double, right: Double, bottom: Double): DoubleArray? {
+        val columns = doubleArrayOf(left, right, right, left)
+        val rows = doubleArrayOf(top, top, bottom, bottom)
+        val corners = DoubleArray(8)
+        for (corner in 0 until 4) {
+            if (g * columns[corner] / last + h * rows[corner] / last + 1.0 < NEAR_HORIZON) return null
+            corners[2 * corner] = x(columns[corner], rows[corner])
+            corners[2 * corner + 1] = y(columns[corner], rows[corner])
+        }
+        return corners
+    }
+
+    private companion object {
+        /** The divisor of the projection is 1 at the top-left corner and falls to 0 at the horizon. */
+        const val NEAR_HORIZON = 0.2
+    }
 }

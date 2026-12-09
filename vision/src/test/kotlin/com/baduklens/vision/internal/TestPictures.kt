@@ -66,6 +66,28 @@ internal object TestPictures {
         return BgrImage(bytes, width, height, Placement(1f))
     }
 
+    /**
+     * [image] with everything outside the four-cornered area [keep] (x0, y0, ... x3, y3, clockwise)
+     * painted over: grey of the given [brightness], roughened by [noise] (always the same "random" pattern).
+     */
+    fun coveredOutside(image: BgrImage, keep: DoubleArray, brightness: Int, noise: Double): BgrImage {
+        val random = java.util.Random(7)
+        val bytes = image.bytes.copyOf()
+        fun isKept(x: Int, y: Int): Boolean = (0 until 4).all { corner ->
+            val next = (corner + 1) % 4
+            val sideX = keep[2 * next] - keep[2 * corner]
+            val sideY = keep[2 * next + 1] - keep[2 * corner + 1]
+            sideX * (y - keep[2 * corner + 1]) - sideY * (x - keep[2 * corner]) >= 0
+        }
+        for (y in 0 until image.height) for (x in 0 until image.width) {
+            if (isKept(x, y)) continue
+            val grey = (brightness + random.nextGaussian() * noise).toInt().coerceIn(0, 255).toByte()
+            val at = (y * image.width + x) * BgrPixels.BYTES_PER_PIXEL
+            for (channel in 0 until BgrPixels.BYTES_PER_PIXEL) bytes[at + channel] = grey
+        }
+        return BgrImage(bytes, image.width, image.height, image.placement)
+    }
+
     private fun disc(grey: IntArray, side: Int, centreX: Int, centreY: Int, brightness: Int) {
         for (dy in -STONE_RADIUS..STONE_RADIUS) for (dx in -STONE_RADIUS..STONE_RADIUS) {
             if (dx * dx + dy * dy <= STONE_RADIUS * STONE_RADIUS) grey[(centreY + dy) * side + centreX + dx] = brightness

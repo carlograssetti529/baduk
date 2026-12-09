@@ -15,18 +15,33 @@ internal class LineFit(private val picture: GreyPicture, private val boardSize: 
 
     /** [corners]: x0, y0, ... x3, y3 of the grid's corners in the picture. Bigger is better. */
     fun score(corners: DoubleArray): Double {
-        val shape = GridShape(corners, boardSize)
         var sum = 0.0
+        eachPlace(GridShape(corners, boardSize)) { _, _, darker -> sum += darker }
+        return sum
+    }
+
+    /**
+     * The same measure line by line: for each of the grid's lines - the rows from the top, then the
+     * columns from the left - how much darker than the wood the picture is at each place of that line.
+     */
+    fun lines(corners: DoubleArray): List<DoubleArray> {
+        val lines = List(2 * boardSize) { DoubleArray((boardSize - 1) * ALONG.size) }
+        eachPlace(GridShape(corners, boardSize)) { line, place, darker -> lines[line][place] = darker }
+        return lines
+    }
+
+    /** Calls [use] for every place of the grid: the number of its line (see [lines]), its number on that line, the measure. */
+    private inline fun eachPlace(shape: GridShape, use: (line: Int, place: Int, darker: Double) -> Unit) {
         for (line in 0 until boardSize) {
             for (piece in 0 until boardSize - 1) {
-                for (along in ALONG) {
-                    val place = piece + along
-                    sum += darkerOnLine(shape, column = place, row = line.toDouble(), acrossColumn = 0.0, acrossRow = ACROSS)
-                    sum += darkerOnLine(shape, column = line.toDouble(), row = place, acrossColumn = ACROSS, acrossRow = 0.0)
+                for ((step, along) in ALONG.withIndex()) {
+                    val at = piece + along
+                    val place = piece * ALONG.size + step
+                    use(line, place, darkerOnLine(shape, column = at, row = line.toDouble(), acrossColumn = 0.0, acrossRow = ACROSS))
+                    use(boardSize + line, place, darkerOnLine(shape, column = line.toDouble(), row = at, acrossColumn = ACROSS, acrossRow = 0.0))
                 }
             }
         }
-        return sum
     }
 
     /** How much darker the picture is at a place on a grid line than a little to both sides of the line. */

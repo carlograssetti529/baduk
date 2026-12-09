@@ -47,12 +47,15 @@ internal class NativeBoardRecognizer : BoardRecognizer {
     }
 
     /**
-     * Reads the recogniser's [answer]. If it found a grid: first makes sure the grid lies on the lines
-     * of the picture (only if [gridMayMove]), then takes the second look at the stones.
+     * Reads the recogniser's [answer]. If it found a grid: first makes sure the grid is the whole
+     * board and lies on the lines of the picture (only if [gridMayMove]), then takes the second look
+     * at the stones.
      */
     private fun resultOf(answer: ByteArray?, image: BgrImage, gridMayMove: Boolean): RecognitionResult {
         if (answer == null) return RecognitionResult.NotFound("out_of_memory", corners = null)
-        val found = RecognitionText.parse(String(answer, Charsets.UTF_8))
+        val seen = RecognitionText.parse(String(answer, Charsets.UTF_8))
+        val found = if (gridMayMove) wholeBoard(seen, image) else seen
+        val wasGrown = found.boardSize != seen.boardSize
         val grid = found.corners
             ?.takeIf { RecognitionMapper.hasReadableGrid(found) }
             ?.let { if (gridMayMove) GridRepair.check(image, it, found.boardSize) else GridRepair.keep(it) }
@@ -60,11 +63,19 @@ internal class NativeBoardRecognizer : BoardRecognizer {
         val look = grid?.let { secondLook.at(image, it.corners, recognition.boardSize) }
         Log.i(
             TAG,
-            "recogniser: ${recognition.status}, size ${recognition.boardSize}, confidence ${recognition.confidence}" +
+            "recogniser: ${seen.status}, size ${seen.boardSize}, confidence ${seen.confidence}" +
+                (if (wasGrown) "; the lines go on: board grown to ${found.boardSize}" else "") +
                 (grid?.let { "; grid ${if (it.wasRepaired) "moved onto the lines" else "kept"} (line fit ${it.fitBefore.toInt()} -> ${it.fitAfter.toInt()})" } ?: "") +
                 (look?.let { "; second look: confidence ${it.reading.confidence}, ${it.reading.unsurePoints.size} doubtful points, repaired picture ${it.fromRepairedPicture}, ${it.falseWhites} false white stones removed" } ?: "; no second look"),
         )
-        return RecognitionMapper.toResult(recognition, look, image.placement, gridWasMoved = grid?.wasRepaired == true)
+        return RecognitionMapper.toResult(recognition, look, image.placement, gridWasMoved = wasGrown || grid?.wasRepaired == true)
+    }
+
+    /** [seen] with a bigger grid, if the grid the recogniser found is only a part of the board ([GridGrow]). */
+    private fun wholeBoard(seen: NativeRecognition, image: BgrImage): NativeRecognition {
+        val corners = seen.corners?.takeIf { RecognitionMapper.hasReadableGrid(seen) } ?: return seen
+        val whole = GridGrow.check(image, corners, seen.boardSize)
+        return if (whole.wasGrown) seen.copy(corners = whole.corners, boardSize = whole.boardSize) else seen
     }
 
     /** Runs [work] on a background thread, one call at a time. Problems of the device become "not found". */
