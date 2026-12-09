@@ -109,7 +109,7 @@ A grid the user placed by hand is never moved. A result with a moved grid always
 | the right grid | 65 test pictures | fit gains at most 1.05, corners move at most 0.06 cells: never replaced |
 | one corner pushed 1.2 cells off | 65 | comes back to the right grid every time (within 0.13 cells) |
 | one whole line off (5 directions) | 50, so 250 starts | found again every time; the gain is 1.008 to 1.20, in 13 of 250 below 1.02 - those stay as they were |
-| a photo of a screen, changed in 33 ways (size, JPEG, brightness, contrast, margin, turned) | `testdata/screen0001` | wrong points in all variants together: **530 before, 9 after**; in 2 more variants the recogniser finds no board at all |
+| a photo of a screen, changed in 33 ways (size, JPEG, brightness, contrast, margin, turned) | `testdata/screen0001` | wrong points in all variants together: **530 before, 9 after**; in 2 more variants the recogniser finds no board at all. (Measured with the PC program and IPP switched on - see "Trying the recogniser without a phone". What the app itself reads on an emulator is under "What still goes wrong".) |
 
 The last line is the case this step was made for; `ScreenPhotoGridTest` keeps it working. The
 check costs about 0.2 seconds on a PC and 0.6 when it repairs; a phone needs a few times longer.
@@ -189,13 +189,19 @@ It is a program for Android: copy it to an emulator with `adb push` and run it i
 The x86_64 program also runs on Linux, and in the Windows Subsystem for Linux, when it is linked
 with `-static`.
 
-Its answers are not always those of the app. For the two versions of `screen0001` named in step 3
-the program (x86_64, on a PC) found the 19 x 19 grid with low confidence, where the app on an
-emulator found a 13 x 13 grid with success. Probably - this was not checked - because the app
-switches Intel's IPP arithmetic off (`jni/opencv_setup.cpp`) and the program does not. So measure
-what matters on a device: the numbers of step 3 were taken with a small test program that was
-started on the emulator with `app_process`, with the installed debug app on its class path, and
-called `BoardRecognizers.create().recognize()` for every version - no screen is needed for that.
+Its answers are not always those of the app. On Intel and AMD processors OpenCV uses Intel's "IPP"
+arithmetic; the app switches that off (`jni/opencv_setup.cpp`), the program does not, and for some
+pictures the answer changes. For the two versions of `screen0001` named in step 3 the program
+found the 19 x 19 grid with low confidence, where the app found a 13 x 13 grid with success.
+
+**Start the program with the environment variable `OPENCV_IPP=disabled`** and it answers like the
+app on an x86_64 emulator: checked with three pictures - status, board size, confidence and corners
+were the same.
+
+The numbers of step 3 were taken on an emulator, with a small test program that was started with
+`app_process`, with the installed debug app on its class path, and called
+`BoardRecognizers.create().recognize()` for every version of the picture. No screen is needed for
+that.
 
 ## What is where
 
