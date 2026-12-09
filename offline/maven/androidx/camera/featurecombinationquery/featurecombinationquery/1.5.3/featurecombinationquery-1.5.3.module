@@ -1,0 +1,177 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.camera.featurecombinationquery",
+    "module": "featurecombinationquery",
+    "version": "1.5.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3",
+      "buildId:": "14719693"
+    }
+  },
+  "variants": [
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.camera.featurecombinationquery",
+          "module": "featurecombinationquery-play-services",
+          "version": {
+            "requires": "1.5.3"
+          },
+          "reason": "featurecombinationquery is in atomic group androidx.camera.featurecombinationquery"
+        }
+      ],
+      "files": [
+        {
+          "name": "featurecombinationquery-1.5.3-sources.jar",
+          "url": "featurecombinationquery-1.5.3-sources.jar",
+          "size": 20234,
+          "sha512": "52cee52f2f29fda30222f512fb4f5c326704213efa65d8a084adfcd771d1de1e11ddd60eee2f6fd096a93a3bf5071b15d1c2fde9c57deeb2d07c791b487927bc",
+          "sha256": "5aa1c82a6a691a2cb6747f81558ecd5ac580f3aba01f78ca4e01d83756e7c0fa",
+          "sha1": "1cfd85d96a8a32dce97ac4f5dc10be59803fd467",
+          "md5": "692dc748f6bc73578395c0193e15a7d5"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.camera.featurecombinationquery",
+          "module": "featurecombinationquery-play-services",
+          "version": {
+            "requires": "1.5.3"
+          },
+          "reason": "featurecombinationquery is in atomic group androidx.camera.featurecombinationquery"
+        }
+      ],
+      "files": [
+        {
+          "name": "featurecombinationquery-1.5.3.aar",
+          "url": "featurecombinationquery-1.5.3.aar",
+          "size": 18525,
+          "sha512": "f1ccd3297e2b1b0d6b6ed6ec02cf4dd33431a91cb421489d484263d1d9f16cce19e80a9f4421a3b4ce0fcbb56b49b5156d8840b99a88a63ddbe4c08210b83b2f",
+          "sha256": "a155e00cb879fb5ea3f36232e23f90c58d756d90e228bfec0189a6db53323864",
+          "sha1": "192f52ace9e63e2abf856e4da64a993619ff5825",
+          "md5": "0e1811bcd674b93d9146f7b88b8cd8d7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "com.google.auto.value",
+          "module": "auto-value-annotations",
+          "version": {
+            "requires": "1.6.3"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.camera.featurecombinationquery",
+          "module": "featurecombinationquery-play-services",
+          "version": {
+            "requires": "1.5.3"
+          },
+          "reason": "featurecombinationquery is in atomic group androidx.camera.featurecombinationquery"
+        }
+      ],
+      "files": [
+        {
+          "name": "featurecombinationquery-1.5.3.aar",
+          "url": "featurecombinationquery-1.5.3.aar",
+          "size": 18525,
+          "sha512": "f1ccd3297e2b1b0d6b6ed6ec02cf4dd33431a91cb421489d484263d1d9f16cce19e80a9f4421a3b4ce0fcbb56b49b5156d8840b99a88a63ddbe4c08210b83b2f",
+          "sha256": "a155e00cb879fb5ea3f36232e23f90c58d756d90e228bfec0189a6db53323864",
+          "sha1": "192f52ace9e63e2abf856e4da64a993619ff5825",
+          "md5": "0e1811bcd674b93d9146f7b88b8cd8d7"
+        }
+      ]
+    },
+    {
+      "name": "libraryVersionMetadata",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.usage": "library-version-metadata"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.camera.featurecombinationquery",
+          "module": "featurecombinationquery-play-services",
+          "version": {
+            "requires": "1.5.3"
+          },
+          "reason": "featurecombinationquery is in atomic group androidx.camera.featurecombinationquery"
+        }
+      ],
+      "files": [
+        {
+          "name": "featurecombinationquery-1.5.3-versionMetadata.json",
+          "url": "featurecombinationquery-1.5.3-versionMetadata.json",
+          "size": 2632,
+          "sha512": "8d51d9bc34050ee302f6ffd1fd6ee0063c2655db7099401b712eee6562d156075783119a851a82dd1d1b30f4c7fdfedd59a51b4b614f982505ffe3b108ec38bd",
+          "sha256": "a47fd6dee70072d5baba61541bcba46152a95ed5fb0c29a2d02672386dc5068c",
+          "sha1": "4f6afe5cdb741506f857293b624a31fdeb32566b",
+          "md5": "a02995026601fd3c37cd93c4336c1096"
+        }
+      ]
+    }
+  ]
+}
