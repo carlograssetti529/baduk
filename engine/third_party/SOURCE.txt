@@ -1,0 +1,26 @@
+Third-party sources of the engine. Both folders are used as they came - no file is changed.
+
+KataGo/
+    from:     https://github.com/lightvector/KataGo
+    version:  v1.18.2  (commit fd0723fdbc0e9d82cf269c9630af8c27c57c07c4)
+    licence:  KataGo/LICENSE
+    used:     cpp/  (which files are compiled: ../cmake/katago_sources.cmake)
+
+eigen/
+    from:     https://gitlab.com/libeigen/eigen
+    version:  3.4.0  (commit 3147391d946bb4b6c68edd901f2add6ac1f31f8c)
+    licence:  eigen/COPYING.MPL2 and the other COPYING files
+    used:     Eigen/  (header files only; KataGo's CPU back end computes with them)
+
+Removed from both folders: the folder .git and the file .gitignore.
+Why: with them, putting this project under Git would leave these sources out - a folder with its
+own .git is stored as a link only, and Eigen's .gitignore hides its own folder "Eigen/src/Core" on
+Windows. The project must be complete in one piece, because it is built without the internet.
+
+To move to a newer version:
+ 1. Replace the folder with the new release (download the source archive, or clone and then delete
+    .git and .gitignore as above). Update the version in this file.
+ 2. Compile and store the libraries again - docs/BUILDING.md, section 5:
+        gradlew updatePrebuiltNative -Pbaduk.nativeFromSource=true
+    The build does not notice changes in third_party/ by itself.
+ 3. Check ../cmake/katago_flags.cmake and the licence texts in app/src/main/assets/licenses/.

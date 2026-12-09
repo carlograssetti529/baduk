@@ -1,0 +1,29 @@
+Third-party files of the board reader.
+
+OpenCV-android-sdk/
+    what:     OpenCV, the image-processing library the recogniser is written with
+    from:     https://github.com/opencv/opencv/releases/download/5.0.0/opencv-5.0.0-android-sdk.zip
+    version:  5.0.0
+    sha256:   f598d83d0221ebb2c2d78afc580c073b64440353fc42d4c1f295d586d2fc993f   (of the zip file)
+    licence:  OpenCV-android-sdk/LICENSE (Apache 2.0); the libraries it brings along have their own
+              licences in OpenCV-android-sdk/sdk/etc/licenses
+    used:     sdk/native/jni/include          the header files
+              sdk/native/staticlibs/<abi>     OpenCV itself, as static libraries
+              sdk/native/3rdparty/libs/<abi>  the helper libraries OpenCV needs
+              (which of them are linked: ../cmake/opencv.cmake)
+
+    Kept from the zip file: the licence files and the three folders above, for the processors
+    arm64-v8a and x86_64. Removed: everything else - the Java part of the SDK, the samples, the
+    shared libraries and the other two processors (armeabi-v7a, x86). Nothing was changed.
+
+    To move to a newer version: unpack the new zip file, keep the same folders, update this
+    file, check the lists in ../cmake/opencv.cmake against sdk/native/jni/OpenCV-<abi>.mk, and
+    compile again with tools\update-native-libs.bat. To build for another processor, copy its
+    two folders from the zip file as well and add it in ../cmake/opencv.cmake.
+
+gobanrecog-upstream/
+    what:     the board recogniser "CGobanRecog" as it came, with its tests and its command-line
+              tool - kept for reference and for comparing with newer versions
+    details:  gobanrecog-upstream/SOURCE.txt
+    used:     nothing in this folder is compiled. The copy that is compiled - with one small
+              change - is ../src/main/cpp/gobanrecog (see SOURCE.txt there).

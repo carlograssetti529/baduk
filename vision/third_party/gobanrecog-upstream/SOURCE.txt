@@ -1,0 +1,5 @@
+repository: https://github.com/ChinChangYang/KataGo
+branch: ios-dev
+commit: a6e8b9c2524973456ce354c1bb0559e6f8e6ef60
+date: 2026-11-27
+path: ios/KataGo iOS/KataGoUICore
