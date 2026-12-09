@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the scan screen (feature/scan). -->
+    <string name="scan_title">Scan a board</string>
+    <string name="scan_hint">Hold the phone over the board so that all four corners are in the picture.</string>
+    <string name="scan_take_photo">Take photo</string>
+    <string name="scan_gallery">Choose a picture</string>
+    <string name="scan_camera_failed">The photo could not be taken. Please try again.</string>
+    <string name="scan_camera_unavailable">This device has no camera that could be started. Choose a picture instead.</string>
+    <string name="scan_no_camera_title">The camera is switched off for this app</string>
+    <string name="scan_no_camera_text">Allow the camera to photograph a board, or choose a picture you already have. Photos stay on your phone.</string>
+    <string name="scan_allow_camera">Allow the camera</string>
+    <string name="scan_reading">Reading the board…</string>
+    <string name="scan_unreadable">This file could not be opened as a picture.</string>
+    <string name="scan_try_another">Try another picture</string>
+    <string name="scan_photo_description">The photo of the board, with the grid that was found</string>
+    <!-- %1$d = board size, %2$d = black stones, %3$d = white stones -->
+    <string name="scan_found">Found a %1$d×%1$d board with %2$d black and %3$d white stones. Compare it with the photo, then use it.</string>
+    <!-- The three parts of the message for a doubtful reading: what was read, what is doubtful, what to do. -->
+    <string name="scan_read_summary">I read a %1$d×%1$d board with %2$d black and %3$d white stones.</string>
+    <string name="scan_hard_to_read">The picture was not clear, so some stones may be wrong.</string>
+    <plurals name="scan_unsure_points">
+        <item quantity="one">%d point was hard to read: it has an orange ring.</item>
+        <item quantity="other">%d points were hard to read: they have orange rings.</item>
+    </plurals>
+    <string name="scan_compare_hint">Compare the board below with the photo and tap any point that is wrong.</string>
+    <string name="scan_not_found">I could not read the board. Drag the four circles onto the corner points of the grid, choose the board size, then tap “Read again”. You can also place the stones by hand below.</string>
+    <string name="scan_tap_to_fix">Tap a point to correct it: empty → black → white</string>
+    <string name="scan_use_position">Use this position</string>
+    <string name="scan_read_again">Read again</string>
+    <string name="scan_retake">New picture</string>
+</resources>

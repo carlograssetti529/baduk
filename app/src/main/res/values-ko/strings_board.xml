@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="board_description">%1$d줄 바둑판, 흑돌 %2$d개, 백돌 %3$d개</string>
+</resources>

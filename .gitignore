@@ -1,0 +1,42 @@
+# What Git should NOT store: only things that a build makes again.
+#
+# Every rule starts with "/" so that it names one exact place. Do not write a loose rule such as
+# "build/": it would also hide  offline/maven/com/android/tools/build,  and the project would no
+# longer build without the internet.
+#
+# Stored on purpose: offline/maven, the Gradle distribution (in pieces), the folder toolchain,
+# the third_party folders, the neural networks and the prebuilt libraries (see docs/BUILDING.md).
+
+# Made by a build
+/.gradle/
+/.gradle-home/
+/.kotlin/
+/build/
+/app/build/
+/core/build/
+/engine/build/
+/vision/build/
+/engine/.cxx/
+/vision/.cxx/
+
+# Put together from gradle/wrapper/*.zip.part01, .part02 ... by tools/join-large-files.bat
+/gradle/wrapper/gradle-*-bin.zip
+
+# Unpacked from toolchain/windows-x64/cpp-tools/*.zip by tools/unpack-cpp-tools.bat
+/toolchain/windows-x64/android-sdk/ndk/
+/toolchain/windows-x64/android-sdk/cmake/
+/toolchain/windows-x64/android-sdk/cpp-tools-unpacked.txt
+
+# Files the Android tools write into the SDK folder while they work
+/toolchain/windows-x64/android-sdk/.knownPackages
+/toolchain/windows-x64/android-sdk/.temp/
+
+# Belongs to one computer or one person
+/local.properties
+/.idea/
+/.claude/
+/captures/
+/*.iml
+/*/*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">설정</string>
+    <string name="settings_about">바둑 렌즈 정보</string>
+    <string name="settings_auto">자동</string>
+    <string name="settings_auto_with_value">자동 (%1$d)</string>
+
+    <string name="settings_engine">엔진</string>
+    <string name="settings_network_line">%1$s %2$dMB.</string>
+    <string name="model_strong_title">강한 신경망</string>
+    <string name="model_strong_summary">가장 좋은 수를 찾지만 시간이 더 걸립니다.</string>
+    <string name="model_fast_title">빠른 신경망</string>
+    <string name="model_fast_summary">빨리 답하지만 조금 약합니다.</string>
+    <string name="settings_playouts">국면당 탐색 횟수</string>
+    <string name="settings_playouts_help">엔진이 읽어 보는 변화의 수입니다. 많을수록 강하고 느립니다.</string>
+    <string name="settings_threads">프로세서 스레드</string>
+    <string name="settings_threads_help">많을수록 빠르지만 배터리를 더 씁니다.</string>
+
+    <string name="settings_rules">규칙</string>
+    <string name="rules_korean">한국</string>
+    <string name="rules_japanese">일본</string>
+    <string name="rules_chinese">중국</string>
+    <string name="rules_aga">AGA</string>
+    <string name="rules_new_zealand">뉴질랜드</string>
+    <string name="rules_tromp_taylor">트롬프-테일러</string>
+    <string name="settings_komi">덤</string>
+    <string name="settings_komi_help">나중에 두는 백이 받는 집 수입니다.</string>
+    <string name="settings_komi_less">덤 줄이기</string>
+    <string name="settings_komi_more">덤 늘리기</string>
+
+    <string name="settings_display">바둑판</string>
+    <string name="settings_suggestions">추천 수 개수: %1$d</string>
+    <string name="settings_suggestions_help">엔진이 찾은 좋은 수를 바둑판에 몇 개까지 표시할지 정합니다.</string>
+    <string name="settings_territory">집 표시</string>
+    <string name="settings_territory_help">각 편이 차지할 것으로 보이는 곳을 칠합니다.</string>
+    <string name="settings_coordinates">좌표 표시</string>
+    <string name="settings_coordinates_help">바둑판 둘레의 글자와 숫자입니다.</string>
+</resources>

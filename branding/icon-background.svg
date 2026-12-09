@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Baduk Lens - launcher icon, background layer (108 x 108, the middle 72 x 72 is always visible) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1CB89"/>
+      <stop offset="1" stop-color="#D7A257"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="54" cy="54" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF6DE" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFF6DE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- kaya wood -->
+  <rect width="108" height="108" fill="url(#wood)"/>
+  <rect width="108" height="108" fill="url(#glow)"/>
+  <!-- board lines, 22 apart, one crossing exactly in the middle -->
+  <path d="M10 0V108M32 0V108M54 0V108M76 0V108M98 0V108M0 10H108M0 32H108M0 54H108M0 76H108M0 98H108"
+        fill="none" stroke="#3B2A14" stroke-opacity="0.48" stroke-width="1.2"/>
+</svg>

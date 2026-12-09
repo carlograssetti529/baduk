@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Launcher icon, front layer: a black stone that is also a camera lens, inside viewfinder corners.
+    Same drawing as branding/icon-foreground.svg.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- soft shadow of the stone on the board -->
+    <path android:pathData="M34.1,56.6a21.2,21.2 0 1,0 42.4,0a21.2,21.2 0 1,0 -42.4,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="55.3"
+                android:centerY="56.6"
+                android:gradientRadius="21.2">
+                <item android:offset="0" android:color="#801B1206" />
+                <item android:offset="0.7" android:color="#801B1206" />
+                <item android:offset="1" android:color="#001B1206" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- the black stone -->
+    <path android:pathData="M36,54a18,18 0 1,0 36,0a18,18 0 1,0 -36,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="47.5"
+                android:centerY="46.2"
+                android:gradientRadius="29.5">
+                <item android:offset="0" android:color="#FF5E6A68" />
+                <item android:offset="0.38" android:color="#FF27322F" />
+                <item android:offset="1" android:color="#FF080E0D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M40.8,46.8A15,15 0 0,1 46.8,40.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.26"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- the camera lens inside the stone: jade ring, dark glass, reflections -->
+    <path
+        android:pathData="M43.3,54a10.7,10.7 0 1,0 21.4,0a10.7,10.7 0 1,0 -21.4,0z"
+        android:strokeWidth="2.4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="44.8"
+                android:startY="43.8"
+                android:endX="63.2"
+                android:endY="64.2">
+                <item android:offset="0" android:color="#FF7BEFD6" />
+                <item android:offset="1" android:color="#FF0A8A72" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M46.1,54a7.9,7.9 0 1,0 15.8,0a7.9,7.9 0 1,0 -15.8,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="51.2"
+                android:centerY="50.8"
+                android:gradientRadius="10.2">
+                <item android:offset="0" android:color="#FF22756A" />
+                <item android:offset="0.55" android:color="#FF0B2623" />
+                <item android:offset="1" android:color="#FF040908" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M49.4,54a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0z"
+        android:strokeColor="#31C9AC"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="0.75" />
+    <group
+        android:pivotX="50.5"
+        android:pivotY="50.2"
+        android:rotation="-38">
+        <path
+            android:pathData="M48.2,50.2a2.3,1.4 0 1,0 4.6,0a2.3,1.4 0 1,0 -4.6,0z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.92" />
+    </group>
+    <path
+        android:pathData="M56.45,57.9a0.85,0.85 0 1,0 1.7,0a0.85,0.85 0 1,0 -1.7,0z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.4" />
+
+    <!-- viewfinder corners, drawn on the board lines around the stone -->
+    <path
+        android:pathData="M32,41.5V32H41.5M66.5,32H76V41.5M76,66.5V76H66.5M41.5,76H32V66.5"
+        android:strokeColor="#14201F"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

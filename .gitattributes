@@ -1,0 +1,6 @@
+# Git must store every file exactly as it is - byte for byte - and never change line endings.
+#
+# This project carries its own tools (a JDK, the Android SDK, 850 library files with checksums).
+# Many of them are text files that must keep their line endings: scripts for Windows need CR LF,
+# scripts for Linux need LF, and files with a checksum must not change at all.
+* -text

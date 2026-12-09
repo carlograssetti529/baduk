@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_title">바둑판 촬영</string>
+    <string name="scan_hint">바둑판의 네 귀퉁이가 모두 화면에 들어오도록 위에서 찍어 주세요.</string>
+    <string name="scan_take_photo">사진 찍기</string>
+    <string name="scan_gallery">사진 선택</string>
+    <string name="scan_camera_failed">사진을 찍지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="scan_camera_unavailable">이 기기에서는 카메라를 시작할 수 없습니다. 대신 사진을 선택해 주세요.</string>
+    <string name="scan_no_camera_title">이 앱의 카메라 사용이 꺼져 있습니다</string>
+    <string name="scan_no_camera_text">카메라를 허용하면 바둑판을 바로 찍을 수 있습니다. 이미 있는 사진을 고를 수도 있습니다. 사진은 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="scan_allow_camera">카메라 허용</string>
+    <string name="scan_reading">바둑판을 읽는 중…</string>
+    <string name="scan_unreadable">이 파일은 사진으로 열 수 없습니다.</string>
+    <string name="scan_try_another">다른 사진 선택</string>
+    <string name="scan_photo_description">바둑판 사진과 인식된 줄</string>
+    <string name="scan_found">%1$d줄 바둑판에서 흑돌 %2$d개, 백돌 %3$d개를 찾았습니다. 사진과 비교한 뒤 사용하세요.</string>
+    <string name="scan_read_summary">%1$d줄 바둑판에서 흑돌 %2$d개, 백돌 %3$d개를 읽었습니다.</string>
+    <string name="scan_hard_to_read">사진이 선명하지 않아 일부 돌이 틀렸을 수 있습니다.</string>
+    <plurals name="scan_unsure_points">
+        <item quantity="other">읽기 어려운 점이 %d곳 있습니다. 주황색 원으로 표시했습니다.</item>
+    </plurals>
+    <string name="scan_compare_hint">아래 바둑판을 사진과 비교하고 틀린 곳을 눌러 고쳐 주세요.</string>
+    <string name="scan_not_found">바둑판을 읽지 못했습니다. 네 개의 원을 바둑판 줄의 네 귀퉁이 점으로 옮기고 판 크기를 고른 뒤 ‘다시 읽기’를 누르세요. 아래에서 돌을 직접 놓을 수도 있습니다.</string>
+    <string name="scan_tap_to_fix">틀린 점을 누르면 바뀝니다: 빈 점 → 흑 → 백</string>
+    <string name="scan_use_position">이 국면 사용</string>
+    <string name="scan_read_again">다시 읽기</string>
+    <string name="scan_retake">새 사진</string>
+</resources>

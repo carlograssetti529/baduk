@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the analysis screen (feature/analysis). -->
+    <string name="analysis_scan">Scan board</string>
+    <string name="analysis_settings">Settings</string>
+    <string name="analysis_share">Share position</string>
+    <string name="analysis_undo">Undo</string>
+    <string name="analysis_pass">Pass</string>
+    <string name="analysis_edit">Edit board</string>
+    <string name="analysis_black_to_play">Black to play</string>
+    <string name="analysis_white_to_play">White to play</string>
+    <!-- %1$s = points, for example 1.5 -->
+    <string name="analysis_score_black">Black leads by %1$s points</string>
+    <string name="analysis_score_white">White leads by %1$s points</string>
+    <string name="analysis_score_even">The game is even</string>
+    <!-- %1$d = playouts done, %2$d = playouts planned -->
+    <string name="analysis_progress">Thinking… %1$d of %2$d playouts</string>
+    <string name="analysis_done">Done · %1$d playouts</string>
+    <string name="analysis_think_deeper">Think deeper</string>
+    <string name="analysis_search_failed">The analysis stopped. %1$s</string>
+    <string name="analysis_best_moves_black">Best moves for Black</string>
+    <string name="analysis_best_moves_white">Best moves for White</string>
+    <string name="analysis_visits">%1$d playouts</string>
+    <!-- %1$s = a list of moves, for example "D16 C3 D3" -->
+    <string name="analysis_variation">Expected: %1$s</string>
+    <string name="analysis_play_move">Play this move</string>
+    <string name="analysis_illegal_move">That move is not allowed here.</string>
+
+    <string name="welcome_title">Show me a board</string>
+    <string name="welcome_text">Take a photo of a Go board and the engine inside this app finds the best move. Everything runs on your phone, without the internet.</string>
+    <string name="welcome_tap_hint">Or tap the board to place stones yourself.</string>
+
+    <string name="engine_unpacking">Preparing the engine. This is needed only once…</string>
+    <string name="engine_loading">Loading the neural network…</string>
+    <string name="engine_no_network">This build of the app contains no neural network, so it cannot analyse.</string>
+    <string name="engine_failed_title">The engine could not start</string>
+    <string name="engine_retry">Try again</string>
+
+    <string name="edit_hint">Tap the board to place or remove stones.</string>
+    <string name="edit_black">Black stone</string>
+    <string name="edit_white">White stone</string>
+    <string name="edit_erase">Erase</string>
+    <!-- %1$d = number of lines, for example 19 -->
+    <string name="edit_size">%1$d×%1$d</string>
+    <string name="edit_clear">Clear</string>
+    <string name="edit_done">Done</string>
+    <string name="edit_clear_title">Clear the board?</string>
+    <string name="edit_clear_text">All stones will be removed.</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the "why this move" explanation (feature/analysis/explain). -->
+
+    <!-- The players, and the colours of their stones, as they appear inside the sentences below. -->
+    <string name="explain_player_black">Black</string>
+    <string name="explain_player_white">White</string>
+    <string name="explain_colour_black">black</string>
+    <string name="explain_colour_white">white</string>
+    <string name="explain_move_pass">a pass</string>
+
+    <!-- %1$s = the move, for example D4 -->
+    <string name="explain_title_best">Why %1$s is the best move</string>
+    <string name="explain_title_other">What %1$s does</string>
+    <string name="explain_title_pass_best">Why passing is best</string>
+    <string name="explain_title_pass_other">What a pass does</string>
+
+    <!-- %1$s = the move, %2$s = the player, %3$s = percent, %4$s = points -->
+    <string name="explain_outlook_ahead">After %1$s the engine gives %2$s a %3$s chance of winning, ahead by %4$s points.</string>
+    <string name="explain_outlook_behind">After %1$s the engine gives %2$s a %3$s chance of winning, behind by %4$s points.</string>
+    <string name="explain_outlook_even">After %1$s the engine gives %2$s a %3$s chance of winning, with the score even.</string>
+
+    <!-- %1$s = the player, %2$s = the move -->
+    <string name="explain_picture_played">Picture 1 · %1$s plays %2$s</string>
+    <!-- %1$s = the other player -->
+    <string name="explain_picture_otherwise">Picture 2 · %1$s plays here first</string>
+    <string name="explain_picture_numbers">The numbers show the expected order of the moves.</string>
+    <string name="explain_picture_captured">The faint stones are captured by these moves.</string>
+    <string name="explain_comparing">Checking what happens if %1$s plays here first…</string>
+    <string name="explain_legend">△ marks the stones the text is about. Shaded points: who is expected to own them after the moves shown.</string>
+    <string name="explain_heading_rivals">Compared with the other moves</string>
+
+    <!-- What the move does at once. %1$d = how many, %2$s = colour of the stones -->
+    <plurals name="explain_captures">
+        <item quantity="one">It captures %1$d %2$s stone.</item>
+        <item quantity="other">It captures %1$d %2$s stones.</item>
+    </plurals>
+    <!-- %1$s = the other player -->
+    <string name="explain_takes_ko">It captures a stone in a ko: %1$s may not take it back at once.</string>
+    <plurals name="explain_rescues">
+        <item quantity="one">It saves %1$d %2$s stone that could be captured.</item>
+        <item quantity="other">It saves %1$d %2$s stones that could be captured.</item>
+    </plurals>
+    <plurals name="explain_atari">
+        <item quantity="one">It puts %1$d %2$s stone in atari: only one liberty is left.</item>
+        <item quantity="other">It puts %1$d %2$s stones in atari: only one liberty is left.</item>
+    </plurals>
+    <string name="explain_joins">It joins %1$d %2$s groups into one.</string>
+    <string name="explain_cuts">It takes the point where %1$d %2$s groups could have joined.</string>
+    <string name="explain_sacrifice">The stone can be captured at once: it is a sacrifice.</string>
+    <!-- %1$s and %3$s = players, %2$d and %4$d = stones -->
+    <string name="explain_line_both">In the expected sequence %1$s captures %2$d and %3$s captures %4$d.</string>
+    <!-- %1$d = stones, %2$s = player -->
+    <plurals name="explain_line_one_side">
+        <item quantity="one">In the expected sequence %2$s captures %1$d stone.</item>
+        <item quantity="other">In the expected sequence %2$s captures %1$d stones.</item>
+    </plurals>
+
+    <!-- Set against the other player moving here first. %1$d = how many, %2$s = colour, %3$s = the other player -->
+    <plurals name="explain_kills">
+        <item quantity="one">The marked %2$s stone (△) is expected to die. If %3$s plays here first, it is more likely to live.</item>
+        <item quantity="other">The %1$d marked %2$s stones (△) are expected to die. If %3$s plays here first, they are more likely to live.</item>
+    </plurals>
+    <plurals name="explain_saves">
+        <item quantity="one">The marked %2$s stone (△) is expected to live. If %3$s plays here first, it is more likely to die.</item>
+        <item quantity="other">The %1$d marked %2$s stones (△) are expected to live. If %3$s plays here first, they are more likely to die.</item>
+    </plurals>
+    <!-- %1$s = the player, %2$d = points, %3$s = the other player -->
+    <string name="explain_gains_area">%1$s is expected to get the %2$d shaded points. If %3$s plays here first, %1$s probably does not.</string>
+    <plurals name="explain_worth">
+        <item quantity="one">Moving here first is worth about %1$d point.</item>
+        <item quantity="other">Moving here first is worth about %1$d points.</item>
+    </plurals>
+    <string name="explain_worth_little">Who moves here first changes the score by less than a point.</string>
+    <!-- %1$s = the other player, %2$s = the move -->
+    <string name="explain_opponent_same">%1$s wants the same point: %2$s is also the best move for %1$s here.</string>
+    <!-- %1$s = the other player -->
+    <string name="explain_opponent_would_pass">%1$s has nothing to gain here: even with the first move here, %1$s would rather pass.</string>
+    <!-- %1$s = the player, %2$s = the other player, %3$s = the other player's move -->
+    <string name="explain_opponent_other">If %1$s plays elsewhere, the best move for %2$s here is %3$s.</string>
+
+    <!-- Set against the other suggestions. %1$s = letter, %2$s = move, %3$s and %4$s = points / percent -->
+    <string name="explain_about_as_good">%1$s (%2$s) is about as good.</string>
+    <string name="explain_next_both">The next best move, %1$s (%2$s), is %3$s points worse and has a %4$s lower chance of winning.</string>
+    <string name="explain_next_points">The next best move, %1$s (%2$s), is %3$s points worse.</string>
+    <string name="explain_next_winrate">The next best move, %1$s (%2$s), has a %3$s lower chance of winning.</string>
+    <string name="explain_best_both">%1$s (%2$s) is %3$s points better and has a %4$s higher chance of winning.</string>
+    <string name="explain_best_points">%1$s (%2$s) is %3$s points better.</string>
+    <string name="explain_best_winrate">%1$s (%2$s) has a %3$s higher chance of winning.</string>
+</resources>

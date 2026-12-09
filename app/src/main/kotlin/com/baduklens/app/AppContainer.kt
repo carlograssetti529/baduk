@@ -1,0 +1,56 @@
+package com.baduklens.app
+
+import android.content.Context
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import com.baduklens.app.data.DataStoreSettingsRepository
+import com.baduklens.app.data.EngineController
+import com.baduklens.app.data.GameStore
+import com.baduklens.app.data.SettingsRepository
+import com.baduklens.app.data.SharedPhotoInbox
+import com.baduklens.engine.AnalysisEngine
+import com.baduklens.engine.AnalysisEngines
+import com.baduklens.vision.BoardRecognizer
+import com.baduklens.vision.BoardRecognizers
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/**
+ * The app's long-lived objects, created once when the app starts.
+ * Screens take what they need from here in their view-model factories (see [appContainer]).
+ *
+ * To add something that several screens share: create it here.
+ */
+class AppContainer(context: Context) {
+
+    private val appContext: Context = context.applicationContext
+
+    /** For work that must go on when the user leaves a screen (loading the engine, saving the position). */
+    val appScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    /** What the user chose on the Settings screen. */
+    val settings: SettingsRepository = DataStoreSettingsRepository(appContext)
+
+    /** The Go engine (KataGo). Runs inside the app, offline. */
+    val engine: AnalysisEngine = AnalysisEngines.create(appContext)
+
+    /** Keeps [engine] loaded with the network and thread count from the settings. */
+    val engineController: EngineController = EngineController(engine, settings, appScope)
+
+    /** Reads a board from a photo. Created on first use, because it loads a native library. */
+    val recognizer: BoardRecognizer by lazy { BoardRecognizers.create() }
+
+    /** The position on the board, shared by the analysis and the scan screen. */
+    val gameStore: GameStore = GameStore(File(appContext.filesDir, "current-position.sgf"), appScope)
+
+    /** Pictures other apps share with this app. */
+    val sharedPhotos: SharedPhotoInbox = SharedPhotoInbox()
+}
+
+/** For view-model factories: the [AppContainer] of the running app. */
+fun CreationExtras.appContainer(): AppContainer {
+    val application = checkNotNull(this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY])
+    return (application as BadukLensApp).container
+}

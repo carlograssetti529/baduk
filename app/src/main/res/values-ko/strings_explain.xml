@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explain_player_black">흑</string>
+    <string name="explain_player_white">백</string>
+    <string name="explain_colour_black">흑</string>
+    <string name="explain_colour_white">백</string>
+    <string name="explain_move_pass">패스</string>
+
+    <string name="explain_title_best">%1$s · 최선의 수인 이유</string>
+    <string name="explain_title_other">%1$s · 이 수의 의미</string>
+    <string name="explain_title_pass_best">패스가 최선인 이유</string>
+    <string name="explain_title_pass_other">패스의 의미</string>
+
+    <string name="explain_outlook_ahead">%1$s 이후 엔진이 보는 %2$s의 승률은 %3$s이며, %4$s집 앞섭니다.</string>
+    <string name="explain_outlook_behind">%1$s 이후 엔진이 보는 %2$s의 승률은 %3$s이며, %4$s집 뒤집니다.</string>
+    <string name="explain_outlook_even">%1$s 이후 엔진이 보는 %2$s의 승률은 %3$s이며, 집 차이는 없습니다.</string>
+
+    <string name="explain_picture_played">그림 1 · %1$s이 %2$s에 둘 때</string>
+    <string name="explain_picture_otherwise">그림 2 · %1$s이 이곳에 먼저 둘 때</string>
+    <string name="explain_picture_numbers">숫자는 예상되는 수순입니다.</string>
+    <string name="explain_picture_captured">흐리게 그린 돌은 이 수순에서 잡히는 돌입니다.</string>
+    <string name="explain_comparing">%1$s이 이곳에 먼저 두면 어떻게 되는지 확인하는 중…</string>
+    <string name="explain_legend">△: 설명에 나오는 돌. 칠해진 점: 그림의 수순 뒤에 누구의 집이 될지에 대한 예상.</string>
+    <string name="explain_heading_rivals">다른 후보수와 비교</string>
+
+    <plurals name="explain_captures">
+        <item quantity="other">%2$s돌 %1$d점을 따냅니다.</item>
+    </plurals>
+    <string name="explain_takes_ko">패를 따냅니다. %1$s은 바로 되딸 수 없습니다.</string>
+    <plurals name="explain_rescues">
+        <item quantity="other">잡힐 수 있던 %2$s돌 %1$d점을 살립니다.</item>
+    </plurals>
+    <plurals name="explain_atari">
+        <item quantity="other">%2$s돌 %1$d점을 단수로 몹니다. 활로가 하나만 남습니다.</item>
+    </plurals>
+    <string name="explain_joins">%2$s의 돌 무리 %1$d개를 하나로 잇습니다.</string>
+    <string name="explain_cuts">%2$s의 돌 무리 %1$d개가 이어질 수 있던 자리를 차지합니다.</string>
+    <string name="explain_sacrifice">이 돌은 바로 잡힐 수 있습니다. 버리는 돌(사석)입니다.</string>
+    <string name="explain_line_both">예상 수순에서 %1$s이 %2$d점, %3$s이 %4$d점을 따냅니다.</string>
+    <plurals name="explain_line_one_side">
+        <item quantity="other">예상 수순에서 %2$s이 %1$d점을 따냅니다.</item>
+    </plurals>
+
+    <plurals name="explain_kills">
+        <item quantity="other">△ 표시된 %2$s돌 %1$d점은 잡힐 것으로 예상됩니다. %3$s이 이곳에 먼저 두면 살 가능성이 더 높습니다.</item>
+    </plurals>
+    <plurals name="explain_saves">
+        <item quantity="other">△ 표시된 %2$s돌 %1$d점은 살 것으로 예상됩니다. %3$s이 이곳에 먼저 두면 잡힐 가능성이 더 높습니다.</item>
+    </plurals>
+    <string name="explain_gains_area">칠해진 %2$d곳은 %1$s의 집이 될 것으로 예상됩니다. %3$s이 이곳에 먼저 두면 그렇게 되기 어렵습니다.</string>
+    <plurals name="explain_worth">
+        <item quantity="other">이곳을 먼저 두는 가치는 약 %1$d집입니다.</item>
+    </plurals>
+    <string name="explain_worth_little">이곳은 누가 먼저 두어도 차이가 1집이 안 됩니다.</string>
+    <string name="explain_opponent_same">%1$s도 같은 자리를 노립니다. 이곳에서 %1$s의 최선도 %2$s입니다.</string>
+    <string name="explain_opponent_would_pass">%1$s은 이곳에서 얻을 것이 없습니다. 이곳에 먼저 둘 수 있어도 패스하는 편이 낫습니다.</string>
+    <string name="explain_opponent_other">%1$s이 다른 곳에 두면, 이곳에서 %2$s의 최선은 %3$s입니다.</string>
+
+    <string name="explain_about_as_good">%1$s (%2$s)도 거의 같은 가치입니다.</string>
+    <string name="explain_next_both">다음으로 좋은 수 %1$s (%2$s)는 %3$s집 손해이고 승률이 %4$s 낮습니다.</string>
+    <string name="explain_next_points">다음으로 좋은 수 %1$s (%2$s)는 %3$s집 손해입니다.</string>
+    <string name="explain_next_winrate">다음으로 좋은 수 %1$s (%2$s)는 승률이 %3$s 낮습니다.</string>
+    <string name="explain_best_both">%1$s (%2$s)가 %3$s집 더 좋고 승률이 %4$s 더 높습니다.</string>
+    <string name="explain_best_points">%1$s (%2$s)가 %3$s집 더 좋습니다.</string>
+    <string name="explain_best_winrate">%1$s (%2$s)의 승률이 %3$s 더 높습니다.</string>
+</resources>

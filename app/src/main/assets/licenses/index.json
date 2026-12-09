@@ -1,0 +1,100 @@
+{
+  "comment": "The software inside the app, shown on the About screen. To add one: put its licence text into this folder and add an entry here. The texts are copies of the licence files under engine/third_party and vision/third_party - copy them again after updating a library.",
+  "licenses": [
+    {
+      "name": "KataGo",
+      "usedFor": "The Go engine that finds the best moves",
+      "file": "katago.txt"
+    },
+    {
+      "name": "KataGo neural networks",
+      "usedFor": "The trained networks the engine thinks with",
+      "file": "katago-networks.txt"
+    },
+    {
+      "name": "Eigen",
+      "usedFor": "Fast arithmetic for the engine",
+      "file": "eigen.txt"
+    },
+    {
+      "name": "TCLAP",
+      "usedFor": "Part of KataGo: reads its start options",
+      "file": "katago-tclap.txt"
+    },
+    {
+      "name": "JSON for Modern C++",
+      "usedFor": "Part of KataGo: reads and writes the engine's messages",
+      "file": "katago-json.txt"
+    },
+    {
+      "name": "ghc::filesystem",
+      "usedFor": "Part of KataGo: file handling",
+      "file": "katago-filesystem.txt"
+    },
+    {
+      "name": "half",
+      "usedFor": "Part of KataGo: half-precision numbers",
+      "file": "katago-half.txt"
+    },
+    {
+      "name": "SHA-2 by Aaron D. Gifford",
+      "usedFor": "Part of KataGo: checksums",
+      "file": "katago-sha2.txt"
+    },
+    {
+      "name": "OpenCV",
+      "usedFor": "Image processing for reading a board from a photo",
+      "file": "opencv.txt"
+    },
+    {
+      "name": "Berkeley SoftFloat",
+      "usedFor": "Part of OpenCV: exact arithmetic",
+      "file": "opencv-softfloat.txt"
+    },
+    {
+      "name": "oneTBB",
+      "usedFor": "Part of OpenCV: running work on several processor cores",
+      "file": "opencv-tbb.txt"
+    },
+    {
+      "name": "Intel ITT API",
+      "usedFor": "Part of OpenCV: performance measuring hooks",
+      "file": "opencv-ittnotify.txt"
+    },
+    {
+      "name": "cpufeatures",
+      "usedFor": "Part of OpenCV: finds out what the processor can do",
+      "file": "opencv-cpufeatures.txt"
+    },
+    {
+      "name": "Carotene (NVIDIA)",
+      "usedFor": "Part of OpenCV on phones with ARM processors",
+      "file": "opencv-carotene.txt"
+    },
+    {
+      "name": "KleidiCV (Arm)",
+      "usedFor": "Part of OpenCV on phones with ARM processors",
+      "file": "apache-2.0.txt"
+    },
+    {
+      "name": "Intel IPP",
+      "usedFor": "Part of OpenCV on Intel and AMD processors (emulators)",
+      "file": "opencv-ipp.txt"
+    },
+    {
+      "name": "CGobanRecog",
+      "usedFor": "Finds the board and the stones in a photo; from ChinChangYang's KataGo fork",
+      "file": "gobanrecog.txt"
+    },
+    {
+      "name": "AndroidX, Jetpack Compose, CameraX",
+      "usedFor": "The app's screens, camera and settings",
+      "file": "apache-2.0.txt"
+    },
+    {
+      "name": "Kotlin and kotlinx libraries",
+      "usedFor": "The language the app is written in",
+      "file": "apache-2.0.txt"
+    }
+  ]
+}

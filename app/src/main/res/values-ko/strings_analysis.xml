@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analysis_scan">바둑판 촬영</string>
+    <string name="analysis_settings">설정</string>
+    <string name="analysis_share">국면 공유</string>
+    <string name="analysis_undo">무르기</string>
+    <string name="analysis_pass">한 수 쉼</string>
+    <string name="analysis_edit">바둑판 편집</string>
+    <string name="analysis_black_to_play">흑 차례</string>
+    <string name="analysis_white_to_play">백 차례</string>
+    <string name="analysis_score_black">흑이 %1$s집 우세</string>
+    <string name="analysis_score_white">백이 %1$s집 우세</string>
+    <string name="analysis_score_even">형세가 팽팽합니다</string>
+    <string name="analysis_progress">수읽기 중… %2$d회 중 %1$d회</string>
+    <string name="analysis_done">완료 · 탐색 %1$d회</string>
+    <string name="analysis_think_deeper">더 깊이 읽기</string>
+    <string name="analysis_search_failed">분석이 중단되었습니다. %1$s</string>
+    <string name="analysis_best_moves_black">흑의 좋은 수</string>
+    <string name="analysis_best_moves_white">백의 좋은 수</string>
+    <string name="analysis_visits">탐색 %1$d회</string>
+    <string name="analysis_variation">예상 진행: %1$s</string>
+    <string name="analysis_play_move">이 수 두기</string>
+    <string name="analysis_illegal_move">그곳에는 둘 수 없습니다.</string>
+
+    <string name="welcome_title">바둑판을 보여 주세요</string>
+    <string name="welcome_text">바둑판을 사진으로 찍으면 앱 안의 인공지능이 가장 좋은 수를 찾아 줍니다. 모든 계산은 인터넷 없이 휴대전화 안에서 이루어집니다.</string>
+    <string name="welcome_tap_hint">바둑판을 눌러 직접 돌을 놓을 수도 있습니다.</string>
+
+    <string name="engine_unpacking">엔진을 준비하고 있습니다. 처음 한 번만 필요합니다…</string>
+    <string name="engine_loading">신경망을 불러오는 중…</string>
+    <string name="engine_no_network">이 앱 빌드에는 신경망이 들어 있지 않아 분석할 수 없습니다.</string>
+    <string name="engine_failed_title">엔진을 시작하지 못했습니다</string>
+    <string name="engine_retry">다시 시도</string>
+
+    <string name="edit_hint">바둑판을 눌러 돌을 놓거나 지우세요.</string>
+    <string name="edit_black">흑돌</string>
+    <string name="edit_white">백돌</string>
+    <string name="edit_erase">지우기</string>
+    <string name="edit_size">%1$d×%1$d</string>
+    <string name="edit_clear">모두 지우기</string>
+    <string name="edit_done">완료</string>
+    <string name="edit_clear_title">바둑판을 비울까요?</string>
+    <string name="edit_clear_text">모든 돌이 지워집니다.</string>
+</resources>

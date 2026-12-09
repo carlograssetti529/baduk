@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts used all over the app. Each screen has its own file: strings_analysis.xml, strings_scan.xml ... -->
+    <string name="app_name">Baduk Lens</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="black">Black</string>
+    <string name="white">White</string>
+</resources>

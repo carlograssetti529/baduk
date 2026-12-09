@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the About screen (feature/about). -->
+    <string name="about_title">About</string>
+    <!-- %1$s = version number -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_offline">Baduk Lens works without the internet. The Go engine and its neural networks are inside the app; your photos and positions never leave the phone.</string>
+    <string name="about_engine">Engine</string>
+    <!-- %1$s = KataGo version, %2$s = network file name -->
+    <string name="about_engine_ready">KataGo %1$s is running with the network %2$s.</string>
+    <string name="about_engine_starting">Starting with the network %1$s…</string>
+    <string name="about_engine_failed">The engine is not running: %1$s</string>
+    <string name="about_engine_stopped">The engine is not running.</string>
+    <string name="about_licenses">Software inside this app</string>
+    <string name="about_close">Close</string>
+    <string name="about_log">Engine log</string>
+    <string name="about_log_refresh">Refresh</string>
+    <string name="about_log_empty">The engine has not written anything yet.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Launcher icon in one colour, for "themed icons" (Android 13+): the launcher paints it in the user's colour.
+    Same drawing as branding/icon-monochrome.svg.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- stone with the lens ring and one reflection cut out -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M36,54a18,18 0 1,0 36,0a18,18 0 1,0 -36,0zM42.1,54a11.9,11.9 0 1,0 23.8,0a11.9,11.9 0 1,0 -23.8,0zM44.5,54a9.5,9.5 0 1,0 19,0a9.5,9.5 0 1,0 -19,0zM48.2,50.2a2.3,2.3 0 1,0 4.6,0a2.3,2.3 0 1,0 -4.6,0z" />
+
+    <!-- viewfinder corners -->
+    <path
+        android:pathData="M32,41.5V32H41.5M66.5,32H76V41.5M76,66.5V76H66.5M41.5,76H32V66.5"
+        android:strokeColor="#000000"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

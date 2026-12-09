@@ -1,0 +1,7 @@
+{"id":"v1","action":"query_version"}
+{"id":"q2","initialStones":[["B","C3"],["W","G7"]],"moves":[["B","E5"]],"initialPlayer":"B","rules":"korean","komi":6.5,"boardXSize":9,"boardYSize":9,"maxVisits":400,"includeOwnership":true,"reportDuringSearchEvery":0.2,"overrideSettings":{"analysisPVLen":6}}
+{"id":"bad1","moves":[],"rules":"nonsense","komi":6.5,"boardXSize":19,"boardYSize":19}
+{"id":"bad2","initialStones":[["B","Z99"]],"moves":[],"rules":"korean","komi":6.5,"boardXSize":19,"boardYSize":19}
+{"id":"q3","initialStones":[],"moves":[],"initialPlayer":"B","rules":"chinese","komi":7.5,"boardXSize":19,"boardYSize":19,"maxVisits":100000,"unknownField":1}
+{"id":"t1","action":"terminate","terminateId":"q3"}
+{"id":"c1","action":"clear_cache"}

@@ -1,0 +1,23 @@
+These files are the board recogniser "CGobanRecog", copied from:
+
+repository: https://github.com/ChinChangYang/KataGo
+branch: ios-dev
+commit: a6e8b9c2524973456ce354c1bb0559e6f8e6ef60
+date: 2026-11-27
+path: ios/KataGo iOS/KataGoUICore (the CGobanRecog sources in that Swift package)
+
+Licence: see LICENSE in this folder.
+
+Local changes (re-apply them after copying a newer version):
+
+1. gr_run.cpp, function recognize_image, the "failed:low_confidence" branch: three added lines
+   (marked "BADUK LENS LOCAL CHANGE"):
+       result.corners = det.corners;
+       result.board_size = det.board_size;
+       result.board = cls.board;
+   Upstream reports the grid's corners, the board size and the stones only for a successful read.
+   The app also wants them when the stones were too uncertain: it then takes a second look at the
+   stones itself (jni/flat_board_jni.cpp, internal/SecondLook.kt) and shows the result to the user
+   with the doubtful points marked, instead of saying "could not read the board".
+
+Nothing else is changed. ../cli/main.cpp is upstream's gobanrecog-cli/main.cpp, unchanged.

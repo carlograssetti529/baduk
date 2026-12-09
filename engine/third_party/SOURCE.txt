@@ -21,6 +21,6 @@ To move to a newer version:
  1. Replace the folder with the new release (download the source archive, or clone and then delete
     .git and .gitignore as above). Update the version in this file.
  2. Compile and store the libraries again - docs/BUILDING.md, section 5:
-        gradlew updatePrebuiltNative -Pbaduk.nativeFromSource=true
+        tools\update-native-libs.bat
     The build does not notice changes in third_party/ by itself.
  3. Check ../cmake/katago_flags.cmake and the licence texts in app/src/main/assets/licenses/.

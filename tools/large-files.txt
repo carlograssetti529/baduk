@@ -1,0 +1,5 @@
+# Files that are stored in pieces because Git hosting sites refuse single files above 100 MB.
+# One line per file:   <file>|<number of pieces>|<size in bytes>|<SHA-256>
+# tools\join-large-files.bat puts them together (build-apk.bat does that by itself);
+# tools\split-large-files.ps1 cuts them up again and fills in the numbers.
+gradle/wrapper/gradle-9.4.1-bin.zip|2|137878901|2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb

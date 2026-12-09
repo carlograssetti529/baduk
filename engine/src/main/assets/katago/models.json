@@ -1,0 +1,25 @@
+{
+  "comment": "The neural networks packed into the app. The first entry that is present in assets/katago/models/ is the default. The files are in the project already - nothing is downloaded. 'url' and 'sha256' say where each file came from and what its checksum is. See engine/README.md.",
+  "models": [
+    {
+      "id": "strong",
+      "title": "Strong",
+      "summary": "18-block network. Finds the best moves; slower.",
+      "file": "kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+      "bytes": 97898094,
+      "sha256": "9d7a6afed8ff5b74894727e156f04f0cd36060a24824892008fbb6e0cba51f1d",
+      "url": "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz",
+      "recommendedVisits": 100
+    },
+    {
+      "id": "fast",
+      "title": "Fast",
+      "summary": "10-block network. Answers quickly; weaker.",
+      "file": "kata1-b10c128-s1141046784-d204142634.txt.gz",
+      "bytes": 14466254,
+      "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+      "url": "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b10c128-s1141046784-d204142634.txt.gz",
+      "recommendedVisits": 400
+    }
+  ]
+}

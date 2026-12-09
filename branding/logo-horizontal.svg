@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Baduk Lens - horizontal logo: the icon and the name. The icon part is the same drawing as icon.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 96" width="990" height="288">
+  <svg x="12" y="12" width="72" height="72" viewBox="18 18 72 72">
+  <defs>
+    <clipPath id="shape"><rect x="18" y="18" width="72" height="72" rx="16.5"/></clipPath>
+    <linearGradient id="wood" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1CB89"/>
+      <stop offset="1" stop-color="#D7A257"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="54" cy="54" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF6DE" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFF6DE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="55.3" cy="56.6" r="21.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B1206" stop-opacity="0.5"/>
+      <stop offset="0.7" stop-color="#1B1206" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#1B1206" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="stone" cx="47.5" cy="46.2" r="29.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5E6A68"/>
+      <stop offset="0.38" stop-color="#27322F"/>
+      <stop offset="1" stop-color="#080E0D"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="44.8" y1="43.8" x2="63.2" y2="64.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7BEFD6"/>
+      <stop offset="1" stop-color="#0A8A72"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="51.2" cy="50.8" r="10.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22756A"/>
+      <stop offset="0.55" stop-color="#0B2623"/>
+      <stop offset="1" stop-color="#040908"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#shape)">
+  <!-- kaya wood -->
+  <rect width="108" height="108" fill="url(#wood)"/>
+  <rect width="108" height="108" fill="url(#glow)"/>
+  <!-- board lines, 22 apart, one crossing exactly in the middle -->
+  <path d="M10 0V108M32 0V108M54 0V108M76 0V108M98 0V108M0 10H108M0 32H108M0 54H108M0 76H108M0 98H108"
+        fill="none" stroke="#3B2A14" stroke-opacity="0.48" stroke-width="1.2"/>
+  <!-- soft shadow of the stone on the board -->
+  <circle cx="55.3" cy="56.6" r="21.2" fill="url(#shadow)"/>
+  <!-- the black stone -->
+  <circle cx="54" cy="54" r="18" fill="url(#stone)"/>
+  <path d="M40.8 46.8A15 15 0 0 1 46.8 40.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- the camera lens inside the stone: jade ring, dark glass, reflections -->
+  <circle cx="54" cy="54" r="10.7" fill="none" stroke="url(#ring)" stroke-width="2.4"/>
+  <circle cx="54" cy="54" r="7.9" fill="url(#glass)"/>
+  <circle cx="54" cy="54" r="4.6" fill="none" stroke="#31C9AC" stroke-opacity="0.45" stroke-width="0.75"/>
+  <ellipse cx="50.5" cy="50.2" rx="2.3" ry="1.4" transform="rotate(-38 50.5 50.2)" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="57.3" cy="57.9" r="0.85" fill="#FFFFFF" fill-opacity="0.4"/>
+  <!-- viewfinder corners, drawn on the board lines around the stone -->
+  <path d="M32 41.5V32H41.5M66.5 32H76V41.5M76 66.5V76H66.5M41.5 76H32V66.5"
+        fill="none" stroke="#14201F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </svg>
+  <text x="100" y="62" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.5">
+    <tspan fill="#14201F">Baduk</tspan><tspan fill="#0C8F77" dx="9">Lens</tspan>
+  </text>
+</svg>

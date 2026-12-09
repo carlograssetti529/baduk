@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the drawn board (ui/board). -->
+
+    <!-- Read aloud by screen readers. %1$d = board size, %2$d = black stones, %3$d = white stones. -->
+    <string name="board_description">Go board, %1$d by %1$d lines, %2$d black and %3$d white stones</string>
+</resources>

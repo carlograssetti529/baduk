@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Baduk Lens - launcher icon, single-colour layer for themed icons -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <!-- one colour only: the launcher tints it (Android 13+ themed icons) -->
+  <path fill-rule="evenodd" fill="#000000"
+        d="M36 54a18 18 0 1 0 36 0a18 18 0 1 0 -36 0zM42.1 54a11.9 11.9 0 1 0 23.8 0a11.9 11.9 0 1 0 -23.8 0zM44.5 54a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0zM48.2 50.2a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0z"/>
+  <path d="M32 41.5V32H41.5M66.5 32H76V41.5M76 66.5V76H66.5M41.5 76H32V66.5"
+        fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

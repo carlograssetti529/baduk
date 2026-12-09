@@ -1,0 +1,69 @@
+# engine - the Go engine inside the app
+
+This module is [KataGo](https://github.com/lightvector/KataGo) v1.18.2 (C++), built for Android
+with its CPU back end (Eigen), plus a small Kotlin layer. It runs entirely on the phone.
+
+## How the app uses it
+
+```kotlin
+val engine = AnalysisEngines.create(context)          // one for the whole app
+engine.start(engine.models.first())                    // loads a network; engine.state tells how far it is
+engine.analyze(AnalysisRequest(position)).collect { result -> ... }   // better and better results
+```
+
+`AnalysisEngine.kt` is the whole public surface. Everything in `internal/` is private to the module.
+
+## What is where
+
+| Path | What |
+|---|---|
+| `src/main/kotlin/.../AnalysisEngine.kt` | The interface the app uses. |
+| `src/main/kotlin/.../internal/KataGoEngine.kt` | Starting, stopping, state. |
+| `.../internal/EngineSession.kt`, `QueryRegistry.kt` | One run of the engine; which answer belongs to which question. |
+| `.../internal/EngineConfigFile.kt` | The settings KataGo is started with (threads, memory). |
+| `.../internal/ModelCatalog.kt`, `ModelInstaller.kt` | The list of networks; copying one out of the APK on first use. |
+| `src/main/cpp/` | The bridge between Kotlin and KataGo: KataGo's analysis engine runs in a thread and "talks" through two queues of text lines instead of a console. |
+| `src/main/assets/katago/models.json`, `models/` | The neural networks. |
+| `third_party/KataGo`, `third_party/eigen` | Sources, unchanged. |
+| `cmake/` | Which KataGo files are compiled, and with which options. |
+| `prebuilt/lib/<processor>/libkatago_jni.so` | The compiled library that a normal build packs. |
+
+The text protocol itself (what is asked, what is answered) is in the `core` module:
+`core/src/main/kotlin/com/baduklens/core/analysis/`.
+
+## Changing the neural network
+
+The networks are ordinary KataGo network files from https://katagotraining.org/networks/ .
+
+1. Put the file into `src/main/assets/katago/models/`.
+2. Add an entry to `src/main/assets/katago/models.json`:
+   - `id` - a short name; the user's choice is saved under it
+   - `title`, `summary` - shown in the settings if the app has no translated text for the `id`
+     (translations: `app/.../feature/settings/ModelNames.kt`)
+   - `file` - the file name
+   - `bytes` - the file's size
+   - `recommendedVisits` - a sensible number of playouts on a phone (bigger networks: fewer)
+   - `url`, `sha256` - where the file came from and its checksum, for your own records
+3. The first entry is the default network.
+
+A bigger network is stronger per playout but slower: on a phone's CPU the 18-block network manages
+only a few playouts per second, the 10-block network several times more. The APK grows by the
+size of the file.
+
+Good to know: Android's packaging unpacks every asset whose name ends in `.gz`. Inside the APK the
+network `x.bin.gz` is therefore `x.bin`. KataGo reads both, and `ModelCatalog` knows about it.
+
+## Changing the C++ code
+
+A normal build packs `prebuilt/lib`. After changing C++ code (here or in `third_party`), compile
+and store new libraries - `docs/BUILDING.md`, section 5:
+
+```
+tools\update-native-libs.bat
+```
+
+It needs no internet: the compiler (NDK) and CMake are in the project (`toolchain/`). On Linux and
+macOS, with your own NDK: `gradlew updatePrebuiltNative -Pbaduk.nativeFromSource=true`.
+
+`prebuilt/sources.sha256` is a checksum of the C++ sources the libraries were built from. The build
+compares it with the sources and warns when they differ.
