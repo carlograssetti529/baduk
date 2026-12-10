@@ -31,8 +31,9 @@ import com.baduklens.app.R
 import com.baduklens.app.ui.components.BrandMark
 
 /**
- * Everything the home screen shows, as cards: the learner's day, the course and the analysis.
- * They are one above the other on an upright phone, and in two columns where the screen is wide enough.
+ * Everything the home screen shows, as cards: the learner's day, the course, the teaching game
+ * and the analysis. They are one above the other on an upright phone, and in two columns where
+ * the screen is wide enough.
  */
 @Composable
 internal fun HomeContent(state: HomeUiState, actions: HomeActions) {
@@ -45,12 +46,12 @@ internal fun HomeContent(state: HomeUiState, actions: HomeActions) {
                 if (sideBySide) {
                     Row(Modifier.widthIn(max = 1000.dp).then(scroll), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { LearningCards(state, actions) }
-                        AnalyseCard(actions, Modifier.weight(1f))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { BoardCards(state, actions) }
                     }
                 } else {
                     Column(Modifier.widthIn(max = 640.dp).then(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         LearningCards(state, actions)
-                        AnalyseCard(actions)
+                        BoardCards(state, actions)
                     }
                 }
             }
@@ -68,6 +69,13 @@ private fun LearningCards(state: HomeUiState, actions: HomeActions) {
     if (today != null && today.canTrain) TodayCard(today, actions)
     CourseCard(state, actions)
     if (today != null && !today.canTrain) TodayCard(today, actions)
+}
+
+/** What is done on a whole board: a game against the engine, and the analysis of a real game. */
+@Composable
+private fun BoardCards(state: HomeUiState, actions: HomeActions) {
+    state.play?.let { PlayCard(it, actions) }
+    AnalyseCard(actions)
 }
 
 /** The bar at the top: logo, name and settings. [slim] saves height when the phone lies on its side. */

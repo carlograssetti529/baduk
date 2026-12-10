@@ -10,6 +10,8 @@ data class TrainingUiState(
     val count: Int = 0,
     /** An exercise is drawn by the same parts as a step of a lesson. */
     val exercise: StepUi? = null,
+    /** Set when the exercise is a position from the learner's own game: its words are not in [exercise], the screen makes them. */
+    val own: OwnGameNote? = null,
     /** After the last exercise: how it went. */
     val end: TrainingEnd? = null,
 )

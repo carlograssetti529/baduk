@@ -25,6 +25,12 @@ finished, with the exam questions about them. An exercise answered right comes b
 then after 3, 7, 16 and 35 days; a mistake brings it back at the end of the session and the next
 day. A daily goal (5 to 30 exercises) and the count of days in a row keep the habit going.
 
+**Teaching games** - play the engine on a board of 9, 13 or 19 lines, even or with up to 9 stones
+ahead. As a *teacher* it plays honest moves and gives a few points back while it is ahead, so the
+game stays close; at *full strength* it plays its best move every time. After the game the app
+counts it and shows the learner's three biggest mistakes, each with the move that was better.
+Those positions go into the daily training and come back until the learner finds the move.
+
 **Analyse your own games:**
 
 1. **Scan** - take a photo of a board (or pick one from the gallery, or share one from another app).
@@ -69,7 +75,7 @@ The code is kept in many small files, one job each, on purpose - please keep it 
 | Folder | What is in it |
 |---|---|
 | `app/` | The screens (Kotlin, Jetpack Compose), and the lessons of the course (`app/src/main/assets/course/`). |
-| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves, reading lessons and judging answers, the rules of the daily training. |
+| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves, reading lessons and judging answers, the rules of the daily training, the teaching game and its review. |
 | `engine/` | KataGo (C++), the two neural networks, and the Kotlin code that talks to the engine. |
 | `vision/` | Reading a board from a photo (C++ with OpenCV) and its Kotlin code. |
 | `gradle/` | The Gradle distribution (in two pieces), the list of versions, and two build scripts. |

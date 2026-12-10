@@ -16,6 +16,8 @@ class HomeActions(
     val onTrain: () -> Unit = {},
     /** The learner chooses their daily goal: this many exercises a day. */
     val onGoal: (Int) -> Unit = {},
+    /** Opens the teaching game against the engine. */
+    val onPlay: () -> Unit = {},
     /** Opens the camera, to read a board from a photo. */
     val onScan: () -> Unit = {},
     /** Opens the board with the engine's advice. */

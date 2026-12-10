@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the teaching game (feature/play) and of its card on the home screen
+        (feature/home/PlayCard.kt). How the engine plays and what counts as a mistake is not
+        here but in core/play (see docs/ARCHITECTURE.md).
+    -->
+    <string name="play_title">Teaching game</string>
+
+    <!-- The page on which the learner chooses a game. -->
+    <string name="play_intro">Play a whole game against the engine inside the app. Afterwards it shows you your biggest mistakes, and they come back in your daily training until you know the better move.</string>
+    <string name="play_board">Board</string>
+    <!-- %1$d = lines of the board -->
+    <string name="play_board_size">%1$d×%1$d</string>
+    <string name="play_board_small">A short game: the best board to start with.</string>
+    <string name="play_board_medium">A game of medium length.</string>
+    <string name="play_board_full">The full board: a long game.</string>
+    <string name="play_handicap">Stones ahead</string>
+    <string name="play_handicap_none">Even game</string>
+    <string name="play_handicap_first">You move first, and White gets no extra points</string>
+    <plurals name="play_handicap_stones">
+        <item quantity="one">%d stone ahead</item>
+        <item quantity="other">%d stones ahead</item>
+    </plurals>
+    <string name="play_handicap_text">A handicap makes the game fair: you start with stones on the board. Take more if the engine beats you, fewer if you beat it.</string>
+    <string name="play_handicap_fewer">Fewer stones</string>
+    <string name="play_handicap_more">More stones</string>
+    <string name="play_colour">Your colour</string>
+    <string name="play_colour_handicap">With stones ahead you play Black.</string>
+    <string name="play_opponent">Opponent</string>
+    <string name="play_opponent_teacher">Teacher</string>
+    <string name="play_opponent_teacher_text">When it is ahead it gives points back, so one mistake does not decide the game and it stays close to the end.</string>
+    <string name="play_opponent_full">Full strength</string>
+    <string name="play_opponent_full_text">It always plays the best move it finds.</string>
+    <string name="play_start">Start the game</string>
+
+    <!-- While a game is played. -->
+    <!-- %1$d = the number of the move that is played next -->
+    <string name="play_move">Move %1$d</string>
+    <string name="play_your_turn_black">Your turn. You play Black.</string>
+    <string name="play_your_turn_white">Your turn. You play White.</string>
+    <string name="play_engine_thinking">The engine is thinking…</string>
+    <string name="play_engine_passed">The engine passed: it sees nothing left that is worth a move. If you think so too, pass as well, and the board is counted. Or play on.</string>
+    <string name="play_resign">Give up</string>
+    <string name="play_resign_title">Give up this game?</string>
+    <string name="play_resign_text">The engine wins. You still get the review of your moves.</string>
+    <string name="play_resign_no">Play on</string>
+    <string name="play_search_failed">The engine did not find an answer.</string>
+
+    <!-- After a game. %1$s = points, for example "3.5" -->
+    <string name="play_won_by">You won by %1$s points</string>
+    <string name="play_lost_by">You lost by %1$s points</string>
+    <string name="play_draw">A draw</string>
+    <string name="play_won_resign">You won: the engine gave up</string>
+    <string name="play_lost_resign">You gave up this game</string>
+    <string name="play_counting">The engine is counting the board…</string>
+    <string name="play_counted_text">The engine counted the board as it stands. The shaded areas show which side owns what.</string>
+    <string name="play_review_title">Your biggest mistakes</string>
+    <string name="play_review_running">The engine is looking through your moves…</string>
+    <string name="play_review_failed">The engine could not finish the review.</string>
+    <string name="play_review_none">The engine found no big mistake in your moves. Well played! Next time take fewer stones ahead, or play the engine at full strength.</string>
+    <!-- %1$d = the number of the move in the game, %2$s = points, for example "7.0" -->
+    <string name="play_mistake_title">Move %1$d: about %2$s points lost</string>
+    <string name="play_mistake_legend">× is your move, the ring is the engine\'s move.</string>
+    <string name="play_mistake_legend_pass">You passed here. The ring is the engine\'s move.</string>
+    <string name="play_mistake_study">See why</string>
+    <string name="play_review_training">These positions are in your daily training now. It asks you for the better move until you know it.</string>
+    <string name="play_train">Daily training</string>
+    <string name="play_new_game">New game</string>
+
+    <!-- The card on the home screen. -->
+    <string name="home_play_title">Play a teaching game</string>
+    <string name="home_play_text">Play the engine with a handicap that fits you. It reviews your game and turns your biggest mistakes into exercises.</string>
+    <string name="home_play_start">Play</string>
+    <string name="home_play_continue">Continue your game</string>
+    <string name="home_play_review">See your last game</string>
+</resources>

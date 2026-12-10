@@ -20,6 +20,9 @@ internal object Routes {
     /** The daily training: exercises of the finished lessons, asked again. */
     const val TRAINING = "training"
 
+    /** The teaching game: a whole game against the engine, and its review. */
+    const val PLAY = "play"
+
     /** The board and the engine's advice. */
     const val ANALYSIS = "analysis"
 

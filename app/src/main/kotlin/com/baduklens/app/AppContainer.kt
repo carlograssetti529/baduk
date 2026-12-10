@@ -12,6 +12,10 @@ import com.baduklens.app.data.course.AssetCourseFiles
 import com.baduklens.app.data.course.CourseRepository
 import com.baduklens.app.data.course.DataStoreProgressRepository
 import com.baduklens.app.data.course.ProgressRepository
+import com.baduklens.app.data.play.DataStoreMistakeBook
+import com.baduklens.app.data.play.FileTeachingGameStore
+import com.baduklens.app.data.play.MistakeBook
+import com.baduklens.app.data.play.TeachingGameStore
 import com.baduklens.app.data.training.DataStoreTrainingRepository
 import com.baduklens.app.data.training.TrainingRepository
 import com.baduklens.engine.AnalysisEngine
@@ -66,6 +70,15 @@ class AppContainer(context: Context) {
 
     /** The day as the training counts days: since 1970-01-01, by the phone's clock and time zone. */
     val today: () -> Long = { LocalDate.now().toEpochDay() }
+
+    /** The teaching game against the engine that the learner is playing, kept between visits. */
+    val teachingGame: TeachingGameStore = FileTeachingGameStore(File(appContext.filesDir, "teaching-game.txt"), appScope)
+
+    /** The learner's mistakes from their own games: the daily training asks them again. */
+    val mistakes: MistakeBook = DataStoreMistakeBook(appContext)
+
+    /** The time in milliseconds since 1970. It names a new teaching game. */
+    val now: () -> Long = System::currentTimeMillis
 }
 
 /** For view-model factories: the [AppContainer] of the running app. */

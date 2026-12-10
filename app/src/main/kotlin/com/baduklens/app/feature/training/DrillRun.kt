@@ -15,7 +15,8 @@ import com.baduklens.core.model.Point
  *
  * The training does not have rules of its own for an exercise. An exercise of a lesson behaves
  * as it does in its lesson ([LessonRun]: try again, hint, show the answer); a question of an exam
- * as it does in the exam ([ExamRun]: one try, then the explanation).
+ * as it does in the exam ([ExamRun]: one try, then the explanation) - and so does a position
+ * from the learner's own game.
  */
 sealed interface DrillRun {
     val item: DrillItem
@@ -42,7 +43,7 @@ sealed interface DrillRun {
 
     companion object {
         fun start(item: DrillItem): DrillRun =
-            if (item.fromExam) {
+            if (item.oneTry) {
                 ExamRun(item, ExamSession(listOf(Asked(ExamQuestion(item.step), item.source, item.level))))
             } else {
                 LessonRun(item, LessonSession.start(Lesson(item.source, listOf(item.step))))
@@ -78,7 +79,7 @@ data class LessonRun(override val item: DrillItem, val session: LessonSession, v
         if (next === session) this else copy(session = next, slipped = slipped || helped || next.verdict == Verdict.WRONG)
 }
 
-/** A question of an exam: one try, and "I don't know" in place of a hint. */
+/** A question of an exam, or a position from the learner's own game: one try, and "I don't know" in place of a hint. */
 data class ExamRun(override val item: DrillItem, val session: ExamSession) : DrillRun {
     override val isOver: Boolean get() = session.verdict != null
     override val clean: Boolean? get() = session.verdict?.let { it == Verdict.RIGHT }

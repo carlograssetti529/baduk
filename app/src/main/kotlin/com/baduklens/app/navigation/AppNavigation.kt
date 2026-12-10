@@ -17,6 +17,7 @@ import com.baduklens.app.feature.exam.ExamScreen
 import com.baduklens.app.feature.home.HomeScreen
 import com.baduklens.app.feature.learn.LearnScreen
 import com.baduklens.app.feature.lesson.LessonScreen
+import com.baduklens.app.feature.play.PlayScreen
 import com.baduklens.app.feature.scan.ScanScreen
 import com.baduklens.app.feature.settings.SettingsScreen
 import com.baduklens.app.feature.training.TrainingScreen
@@ -42,12 +43,21 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
                 onLearn = { navController.open(Routes.LEARN) },
                 onLevelTest = { navController.open(Routes.exam(ExamPapers.LEVEL_TEST)) },
                 onTrain = { navController.open(Routes.TRAINING) },
+                onPlay = { navController.open(Routes.PLAY) },
                 onScan = { navController.open(Routes.SCAN) },
                 onBoard = { navController.open(Routes.ANALYSIS) },
                 onSettings = { navController.open(Routes.SETTINGS) },
             )
         }
         courseScreens(navController)
+        composable(Routes.PLAY) {
+            PlayScreen(
+                onBack = { navController.goBack() },
+                // "See why": the mistake is on the analysis board by now. "Back" there leads to the review again.
+                onStudy = { navController.open(Routes.ANALYSIS) },
+                onTrain = { navController.open(Routes.TRAINING) },
+            )
+        }
         composable(Routes.ANALYSIS) {
             AnalysisScreen(
                 onBack = { navController.goBack() },

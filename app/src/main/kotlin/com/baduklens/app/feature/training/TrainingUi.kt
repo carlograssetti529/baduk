@@ -16,12 +16,20 @@ internal object TrainingUi {
         number = session.index + 1,
         count = session.queue.size,
         exercise = exercise(session.run, words[session.run.item.wordsKey], session.isLastItem),
+        own = session.run.item.own?.let(OwnGameDrill::note),
     )
 
-    /** The exercise as its lesson or its exam shows it; only the buttons under it are those of the training. */
+    /**
+     * The exercise as its lesson or its exam shows it; only the buttons under it are those of the
+     * training. A position from the learner's own game is shown like a question of an exam, with
+     * the marks of the game on its board; its words are made on the screen (see `OwnGameWords.kt`).
+     */
     fun exercise(run: DrillRun, texts: LessonTexts?, isLast: Boolean): StepUi = when (run) {
         is LessonRun -> LessonUi.of(run.session, texts ?: NO_WORDS).step!!.copy(canGoBack = false, isLast = isLast)
-        is ExamRun -> ExamUi.question(run.session, texts).copy(isLast = isLast)
+        is ExamRun -> {
+            val asked = ExamUi.question(run.session, texts).copy(isLast = isLast)
+            run.item.own?.let { OwnGameDrill.shown(asked, it) } ?: asked
+        }
     }
 
     /**

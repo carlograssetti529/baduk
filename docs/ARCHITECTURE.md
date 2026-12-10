@@ -8,8 +8,9 @@
      engine  |  vision     engine: KataGo + networks      vision: board from a photo
           \  |  /          (C++ and Kotlin)               (C++ with OpenCV, and Kotlin)
             core           plain Kotlin, no Android: board, rules, SGF, engine protocol, move facts,
-                           the learning course (reading lessons, judging answers), and the rules
-                           of the daily training (repetition, daily goal, days in a row)
+                           the learning course (reading lessons, judging answers), the rules of
+                           the daily training (repetition, daily goal, days in a row), and the
+                           teaching game (setup, how the teacher chooses a move, the review)
 ```
 
 - `core` knows nothing about Android. Its tests run in a second.
@@ -24,6 +25,8 @@
 ```
 home ─┬─> lesson                 the next lesson, step by step
       ├─> training               the daily training: finished exercises, asked again
+      ├─> play ─┬─> analysis     a teaching game against the engine; "See why" studies a mistake
+      │         └─> training     the mistakes of the game are exercises of the training
       ├─> learn ─┬─> lesson      the lessons of a level
       │          └─> exam        the exam at the end of the level
       ├─> exam                   the level test: "which level fits me?"
@@ -72,8 +75,10 @@ button leads where.
 **... the daily training is done** (`app/feature/training`, `app/data/training`, `core/training`)
 
 1. The training has no exercises of its own. `TrainingDeck` collects what it can ask: the
-   exercises of the lessons the learner has finished, and the exam questions about those lessons
-   (their `from` line). Every one has a name (`DrillKeys`): `<lesson>/<step>` or `<exam>#<question>`.
+   mistakes of the learner's own teaching games first (`OwnGameDrill` makes an exercise of each:
+   "find the better move", one try), then the exercises of the lessons the learner has finished,
+   and the exam questions about those lessons (their `from` line). Every one has a name
+   (`DrillKeys`): `game:<game>-<move>`, `<lesson>/<step>` or `<exam>#<question>`.
 2. Under that name `TrainingRepository` remembers a `Review` (core): a box from 1 to 5 and the day
    the exercise is due again (a DataStore file of its own, "training"). `DrillPicker` (core) picks
    the ten exercises of a session: what is due first, three places for exercises never asked,
@@ -93,6 +98,39 @@ button leads where.
    went wrong comes back in the training (`ExamViewModel`).
 6. The home screen shows the day: `HomeUi` makes a `TodayUi` (solved today, goal, days in a row,
    exercises waiting), `TodayCard` draws it with `ui/components/DayGoal.kt`.
+
+**... a teaching game is played** (`app/feature/play`, `app/data/play`, `core/play`)
+
+1. The setup page makes a `GameSetup` (core): the board (9, 13 or 19 lines), what the learner gets
+   ahead (nothing; the first move without komi; 2 to 9 stones, placed by `HandicapStones`), the
+   colour, and the opponent - a teacher, or the engine at full strength. "Start" makes a
+   `TeachingGame` (core): the moves, how the game ended, and what the engine thought of every
+   position it searched (a `Judgement` per position).
+2. The game lives in `TeachingGameStore`, which writes it to a file after every change
+   (`TeachingGameText`, core). A game survives leaving the screen and closing the app; the home
+   screen offers to go on with it (`HomeUi.playOffer`).
+3. `PlayViewModel` turns the saved game, the settings and the engine's state into a `Work`: the
+   position the engine has to deal with. New work stops the running search. `GameThinker` does it:
+   - **the engine's turn** - one search, then `EngineTurn` (core) chooses. At full strength it
+     plays its first choice. The teacher does so too while the game is even or the learner is
+     ahead; while it is ahead itself it plays the weakest move that still looks natural and gives
+     back a few points at most. So a mistake of the learner is not the end of the game.
+   - **the learner's turn** - a quiet search of the position, so that the review knows what the
+     position was worth. If the learner moves before it has finished, the rough result is kept.
+   - **the game is over** - the count and the review, see 5.
+   The engine works for a game only while the play screen is open.
+4. Every tap goes to the game, which answers with its next state (`play`, `pass`, `undo`,
+   `resign`). Two passes end the game. It is counted from the engine's forecast of the final
+   position, rounded to the nearest score a real game can have (`GameResult.counted`).
+5. The review (`GameReview`, core): a move of the learner is rated by the engine's number for the
+   position before it and for the position after it. The three moves that lost most - three
+   points or more - become `Mistake`s: the position, the move that was played, and the engine's
+   better moves. A position the engine had no time for is searched properly first
+   (`nextToJudge`). Then `GameThinker` writes the mistakes into the `MistakeBook` (a DataStore
+   file of its own, "mistakes"; the newest 60 are kept).
+6. `PlayUi` turns the game and the engine's work into a `PlayUiState`. The result page shows every
+   mistake as a small board picture (`MistakePictures`); "See why" puts its position into
+   `GameStore` and opens the analysis screen, and the daily training asks it as an exercise.
 
 **... a photo is scanned** (`app/feature/scan`, `vision`)
 
@@ -162,6 +200,16 @@ button leads where.
 | the pages of the training screen | `app/.../feature/training/TrainingContent.kt`, `TrainingEndView.kt` |
 | the "Today" card of the home screen, the dialog for the daily goal | `app/.../feature/home/TodayCard.kt`, `GoalDialog.kt`, `ui/components/DayGoal.kt` |
 | how the training is stored on the phone | `app/.../data/training/` (`TrainingKeys.kt`; never rename a stored name) |
+| the boards and handicaps a teaching game offers, the komi of a handicap game | `core/.../play/GameSetup.kt`, `HandicapStones.kt` |
+| how the teacher chooses its move (points given back per move, what counts as a natural move), when the engine gives up | `core/.../play/EngineTurn.kt` |
+| what the review calls a mistake (points lost, how many mistakes, which moves are right answers) | `core/.../play/GameReview.kt` |
+| how a finished game is counted | `core/.../play/GameResult.kt`, `TeachingGame.kt` (`result`) |
+| how long the engine thinks in a game, the shortest wait before its answer | `app/.../feature/play/Thinking.kt` (`GameSearch`), `GameThinker.kt` |
+| the pages of the play screen: setup, game, result with the review | `app/.../feature/play/` (`SetupPage.kt`, `SetupChoices.kt`, `GamePage.kt`, `GameButtons.kt`, `ResultPage.kt`, `ReviewSection.kt`) |
+| what is drawn on the picture of a mistake | `app/.../feature/play/MistakePictures.kt` |
+| how a mistake of a game becomes an exercise of the training, and its words | `app/.../feature/training/OwnGameDrill.kt`, `OwnGameWords.kt` |
+| how a game and its mistakes are stored on the phone, how many mistakes are kept | `core/.../play/TeachingGameText.kt`, `MistakeText.kt` (add parts at the end only), `app/.../data/play/` (`MistakeLines.KEPT`) |
+| the card of the teaching game on the home screen | `app/.../feature/home/PlayCard.kt`, `HomeUi.kt` (`playOffer`) |
 | the home screen, the question "where do you want to start?" | `app/.../feature/home/` |
 | the list of lessons | `app/.../feature/learn/` |
 | how a lesson file is read, a new kind of step | `core/.../course/` (`LessonParser.kt`, `StepDraft.kt`, `DiagramParser.kt`); the checks: `LessonChecks.kt` |
@@ -216,7 +264,8 @@ Every screen under `feature/` has the same parts:
 Because drawing code only gets plain data, most logic can be tested without a phone.
 
 Where building the state takes more than a few lines, it has a file of its own without any
-Android in it (`LessonUi.kt`, `HomeUi.kt`, `LearnUi.kt`, `ExamUi.kt`, `BoardMarks.kt`), and that file has the tests.
+Android in it (`LessonUi.kt`, `HomeUi.kt`, `LearnUi.kt`, `ExamUi.kt`, `PlayUi.kt`, `BoardMarks.kt`), and that
+file has the tests.
 
 ## Languages
 
@@ -274,10 +323,10 @@ and the engine's own words after a failure. A failure is first said in the user'
 
 | Module | Command | What is tested |
 |---|---|---|
-| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session) |
+| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session), the teaching game (setups and handicap stones, the teacher's move, rating the learner's moves, the review and its mistakes, the saved text) |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
-| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting; the daily training from the first exercise to the result, what it stores, and that it finds every exercise of the course |
+| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting; the daily training from the first exercise to the result, what it stores, and that it finds every exercise of the course; a teaching game from the setup to the review against a scripted engine, what is saved of it, and its mistakes as exercises of the training |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts
 and the screens themselves are tested by hand on a phone or an emulator.

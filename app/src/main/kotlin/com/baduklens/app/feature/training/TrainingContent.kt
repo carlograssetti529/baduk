@@ -25,7 +25,7 @@ import com.baduklens.app.feature.lesson.WideStep
 internal fun TrainingContent(state: TrainingUiState, actions: TrainingActions) {
     BoxWithConstraints {
         val wide = maxWidth > maxHeight
-        val exercise = state.exercise.takeIf { state.status == TrainingStatus.EXERCISES }
+        val exercise = state.exercise.takeIf { state.status == TrainingStatus.EXERCISES }?.let { ownGameWords(it, state.own) }
         Scaffold(
             topBar = {
                 ProgressTopBar(

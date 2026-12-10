@@ -2,15 +2,21 @@ package com.baduklens.app.feature.home
 
 import com.baduklens.app.data.course.CourseFakes
 import com.baduklens.app.data.course.CourseProgress
+import com.baduklens.app.data.play.Mistakes
+import com.baduklens.app.data.play.SavedGame
 import com.baduklens.app.data.training.TrainingProgress
 import com.baduklens.app.feature.training.TrainingFixtures
 import com.baduklens.app.feature.training.TrainingFixtures.TODAY
 import com.baduklens.core.course.CourseLevel
+import com.baduklens.core.model.Stone
+import com.baduklens.core.play.GameSetup
+import com.baduklens.core.play.TeachingGame
 import com.baduklens.core.training.Review
 import com.baduklens.core.training.TrainingStats
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HomeUiTest {
@@ -64,6 +70,27 @@ class HomeUiTest {
         val today = runBlocking { HomeUi.of(TrainingFixtures.repository(), "en", progress, training, TODAY) }.today!!
         assertEquals(0, today.solved)
         assertEquals(0, today.streak)
+    }
+
+    @Test
+    fun `a mistake from a game of their own gives the learner something to train`() {
+        val progress = CourseProgress(level = CourseLevel.BEGINNER)
+        val today = runBlocking {
+            HomeUi.of(TrainingFixtures.repository(), "en", progress, TrainingProgress(), TODAY, own = listOf(Mistakes.capture()))
+        }.today!!
+
+        assertTrue("no lesson is finished, but the game left an exercise", today.canTrain)
+        assertEquals(1, today.waiting)
+    }
+
+    @Test
+    fun `the card of the teaching game offers what is saved on the phone`() {
+        val game = TeachingGame.start(GameSetup(), now = 1_000L)
+
+        assertNull("nothing is offered until the phone has answered", HomeUi.playOffer(null))
+        assertEquals(PlayOffer.NEW, HomeUi.playOffer(SavedGame(null)))
+        assertEquals(PlayOffer.CONTINUE, HomeUi.playOffer(SavedGame(game)))
+        assertEquals(PlayOffer.REVIEW, HomeUi.playOffer(SavedGame(game.resign(Stone.BLACK))))
     }
 
     @Test

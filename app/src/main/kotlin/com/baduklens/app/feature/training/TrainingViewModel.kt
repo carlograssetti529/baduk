@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.baduklens.app.appContainer
 import com.baduklens.app.data.course.CourseRepository
 import com.baduklens.app.data.course.ProgressRepository
+import com.baduklens.app.data.play.MistakeBook
 import com.baduklens.app.data.training.TrainingRepository
 import com.baduklens.core.course.LessonTexts
 import com.baduklens.core.model.Point
@@ -34,6 +35,8 @@ class TrainingViewModel(
     private val course: CourseRepository,
     private val courseProgress: ProgressRepository,
     private val training: TrainingRepository,
+    /** The learner's mistakes from their own games: they are asked before anything else that is new. */
+    private val mistakes: MistakeBook,
     private val today: () -> Long,
     private val seed: () -> Long = System::nanoTime,
 ) : ViewModel() {
@@ -76,7 +79,7 @@ class TrainingViewModel(
 
     /** Picks the exercises of a session and shows the first one - with its words, so that no exercise appears without its question. */
     private suspend fun start(language: String) {
-        val items = TrainingDeck.of(course, courseProgress.progress.first().done)
+        val items = TrainingDeck.of(course, courseProgress.progress.first().done, mistakes.mistakes.first())
         deck = items.map { it.key }
         val byKey = items.associateBy { it.key }
         val queue = DrillPicker.pick(deck, training.progress.first().reviews, today(), SESSION_SIZE, seed()).mapNotNull(byKey::get)
@@ -87,9 +90,12 @@ class TrainingViewModel(
         stage.value = Stage(TrainingSession(queue))
     }
 
-    /** The words of the lessons and exams the exercises of [queue] are from, by [DrillItem.wordsKey]. */
+    /**
+     * The words of the lessons and exams the exercises of [queue] are from, by [DrillItem.wordsKey].
+     * A position from the learner's own game has none: the screen makes its words.
+     */
     private suspend fun wordsOf(queue: List<DrillItem>, language: String): Map<String, LessonTexts> =
-        queue.distinctBy { it.wordsKey }.mapNotNull { item ->
+        queue.filter { it.own == null }.distinctBy { it.wordsKey }.mapNotNull { item ->
             val texts = if (item.fromExam) course.examTexts(item.source, language) else course.texts(item.source, language)
             texts?.let { item.wordsKey to it }
         }.toMap()
@@ -145,7 +151,7 @@ class TrainingViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val container = appContainer()
-                TrainingViewModel(container.course, container.courseProgress, container.training, container.today)
+                TrainingViewModel(container.course, container.courseProgress, container.training, container.mistakes, container.today)
             }
         }
     }

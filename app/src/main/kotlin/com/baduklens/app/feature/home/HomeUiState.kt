@@ -14,7 +14,21 @@ data class HomeUiState(
     val hasLevelTest: Boolean = false,
     /** The learner's day in the daily training; `null` for a new learner, who has no level yet. */
     val today: TodayUi? = null,
+    /** What the card of the teaching game offers; `null` until the phone has said whether a game is saved. */
+    val play: PlayOffer? = null,
 )
+
+/** What waits on the play screen. */
+enum class PlayOffer {
+    /** No game is saved: a new one. */
+    NEW,
+
+    /** The game the learner left in the middle. */
+    CONTINUE,
+
+    /** The last game is over: its result and its review. */
+    REVIEW,
+}
 
 enum class HomeStatus {
     LOADING,
@@ -53,7 +67,7 @@ data class TodayUi(
     val streak: Int,
     /** Exercises that wait in the daily training today. */
     val waiting: Int,
-    /** `false` until the learner has finished a lesson: before that the training has nothing to ask. */
+    /** `false` until the learner has finished a lesson or has a mistake from a game of their own: before that the training has nothing to ask. */
     val canTrain: Boolean,
     /** The daily goals the learner can choose from. */
     val goals: List<Int> = TrainingStats.GOALS,

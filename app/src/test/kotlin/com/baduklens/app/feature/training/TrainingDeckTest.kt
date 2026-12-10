@@ -1,8 +1,10 @@
 package com.baduklens.app.feature.training
 
+import com.baduklens.app.data.play.Mistakes
 import com.baduklens.app.feature.training.TrainingFixtures.deck
 import com.baduklens.core.course.CourseLevel
 import com.baduklens.core.course.PageStep
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,5 +57,21 @@ class TrainingDeckTest {
     @Test
     fun `a lesson the course does not have gives nothing`() {
         assertEquals(emptyList<DrillItem>(), deck("no-such-lesson"))
+    }
+
+    @Test
+    fun `the learner's own mistakes come before the exercises of the lessons`() {
+        val own = listOf(Mistakes.capture(gameId = 2_000L, moveNumber = 12), Mistakes.capture(gameId = 1_000L, moveNumber = 7))
+        val deck = runBlocking { TrainingDeck.of(TrainingFixtures.repository(), setOf("numbers"), own) }
+
+        assertEquals(listOf("game:1jk-12", "game:rs-7", "numbers/sum", "first-exam#count"), deck.map { it.key })
+        assertEquals(own, deck.mapNotNull { it.own })
+    }
+
+    @Test
+    fun `own mistakes are trained although no lesson is finished`() {
+        val deck = runBlocking { TrainingDeck.of(TrainingFixtures.repository(), emptySet(), listOf(Mistakes.capture())) }
+
+        assertEquals(listOf("game:rs-7"), deck.map { it.key })
     }
 }

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the teaching game (feature/play) and of its card on the home screen
+        (feature/home/PlayCard.kt). How the engine plays and what counts as a mistake is not
+        here but in core/play (see docs/ARCHITECTURE.md).
+    -->
+    <string name="play_title">Partida de enseñanza</string>
+
+    <!-- The page on which the learner chooses a game. -->
+    <string name="play_intro">Juega una partida entera contra el motor que lleva la aplicación. Al terminar te muestra tus mayores errores, y vuelven en tu entrenamiento diario hasta que te sepas la jugada mejor.</string>
+    <string name="play_board">Tablero</string>
+    <!-- %1$d = lines of the board -->
+    <string name="play_board_size">%1$d×%1$d</string>
+    <string name="play_board_small">Una partida corta: el mejor tablero para empezar.</string>
+    <string name="play_board_medium">Una partida de duración media.</string>
+    <string name="play_board_full">El tablero completo: una partida larga.</string>
+    <string name="play_handicap">Piedras de ventaja</string>
+    <string name="play_handicap_none">Partida igualada</string>
+    <string name="play_handicap_first">Juegas primero y Blanco no recibe puntos de compensación</string>
+    <plurals name="play_handicap_stones">
+        <item quantity="one">%d piedra de ventaja</item>
+        <item quantity="many">%d piedras de ventaja</item>
+        <item quantity="other">%d piedras de ventaja</item>
+    </plurals>
+    <string name="play_handicap_text">La ventaja iguala la partida: empiezas con piedras ya colocadas en el tablero. Pon más si el motor te gana y menos si le ganas tú.</string>
+    <string name="play_handicap_fewer">Menos piedras</string>
+    <string name="play_handicap_more">Más piedras</string>
+    <string name="play_colour">Tu color</string>
+    <string name="play_colour_handicap">Con piedras de ventaja juegas con Negro.</string>
+    <string name="play_opponent">Rival</string>
+    <string name="play_opponent_teacher">Profesor</string>
+    <string name="play_opponent_teacher_text">Cuando va por delante devuelve puntos: un error no decide la partida y el final sigue reñido.</string>
+    <string name="play_opponent_full">A toda su fuerza</string>
+    <string name="play_opponent_full_text">Juega siempre la mejor jugada que encuentra.</string>
+    <string name="play_start">Empezar la partida</string>
+
+    <!-- While a game is played. -->
+    <!-- %1$d = the number of the move that is played next -->
+    <string name="play_move">Jugada %1$d</string>
+    <string name="play_your_turn_black">Te toca. Juegas con Negro.</string>
+    <string name="play_your_turn_white">Te toca. Juegas con Blanco.</string>
+    <string name="play_engine_thinking">El motor está pensando…</string>
+    <string name="play_engine_passed">El motor ha pasado: no ve nada más que merezca una jugada. Si piensas lo mismo, pasa tú también y se cuenta el tablero. O sigue jugando.</string>
+    <string name="play_resign">Abandonar</string>
+    <string name="play_resign_title">¿Abandonar esta partida?</string>
+    <string name="play_resign_text">Gana el motor. Aun así recibirás el repaso de tus jugadas.</string>
+    <string name="play_resign_no">Seguir jugando</string>
+    <string name="play_search_failed">El motor no encontró respuesta.</string>
+
+    <!-- After a game. %1$s = points, for example "3.5" -->
+    <string name="play_won_by">Has ganado por %1$s puntos</string>
+    <string name="play_lost_by">Has perdido por %1$s puntos</string>
+    <string name="play_draw">Empate</string>
+    <string name="play_won_resign">Has ganado: el motor ha abandonado</string>
+    <string name="play_lost_resign">Has abandonado esta partida</string>
+    <string name="play_counting">El motor está contando el tablero…</string>
+    <string name="play_counted_text">El motor ha contado el tablero tal como está. Las zonas sombreadas muestran de quién es cada parte.</string>
+    <string name="play_review_title">Tus mayores errores</string>
+    <string name="play_review_running">El motor está repasando tus jugadas…</string>
+    <string name="play_review_failed">El motor no pudo terminar el repaso.</string>
+    <string name="play_review_none">El motor no ha encontrado ningún error grande en tus jugadas. ¡Bien jugado! La próxima vez ponte menos piedras de ventaja, o juega contra el motor a toda su fuerza.</string>
+    <!-- %1$d = the number of the move in the game, %2$s = points, for example "7.0" -->
+    <string name="play_mistake_title">Jugada %1$d: unos %2$s puntos perdidos</string>
+    <string name="play_mistake_legend">× es tu jugada; el anillo, la jugada del motor.</string>
+    <string name="play_mistake_legend_pass">Aquí pasaste. El anillo es la jugada del motor.</string>
+    <string name="play_mistake_study">Ver por qué</string>
+    <string name="play_review_training">Estas posiciones ya están en tu entrenamiento diario. Te preguntará la jugada mejor hasta que te la sepas.</string>
+    <string name="play_train">Entrenamiento diario</string>
+    <string name="play_new_game">Nueva partida</string>
+
+    <!-- The card on the home screen. -->
+    <string name="home_play_title">Juega una partida de enseñanza</string>
+    <string name="home_play_text">Juega contra el motor con la ventaja que te convenga. Repasa tu partida y convierte tus mayores errores en ejercicios.</string>
+    <string name="home_play_start">Jugar</string>
+    <string name="home_play_continue">Seguir tu partida</string>
+    <string name="home_play_review">Ver tu última partida</string>
+</resources>

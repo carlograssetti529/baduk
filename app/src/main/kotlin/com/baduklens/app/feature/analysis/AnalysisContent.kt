@@ -13,13 +13,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.ui.board.GoBoardView
+import com.baduklens.app.ui.components.NoticeEffect
 
 /**
  * The whole analysis screen, drawn from [state]. It has two arrangements:
@@ -29,13 +29,12 @@ import com.baduklens.app.ui.board.GoBoardView
 @Composable
 fun AnalysisContent(state: AnalysisUiState, actions: AnalysisActions) {
     val snackbar = remember { SnackbarHostState() }
-    val illegalMove = stringResource(R.string.analysis_illegal_move)
-    LaunchedEffect(state.notice) {
-        if (state.notice == Notice.ILLEGAL_MOVE) {
-            actions.onNoticeShown()
-            snackbar.showSnackbar(illegalMove)
-        }
-    }
+    NoticeEffect(
+        wanted = state.notice == Notice.ILLEGAL_MOVE,
+        message = stringResource(R.string.analysis_illegal_move),
+        host = snackbar,
+        onShown = actions.onNoticeShown,
+    )
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth > maxHeight

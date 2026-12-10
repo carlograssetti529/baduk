@@ -3,7 +3,8 @@
     <!--
         Texts of the daily training (feature/training) and of the learner's day on the home
         screen (feature/home/TodayCard.kt). The exercises themselves are those of the lessons
-        and of the exams, in assets/course (see docs/COURSE.md).
+        and of the exams, in assets/course (see docs/COURSE.md) - and the learner's own
+        mistakes from their teaching games, whose words are at the end of this file.
     -->
     <string name="training_title">Daily training</string>
     <!-- %1$d = the exercise on the screen, %2$d = exercises of the session -->
@@ -56,4 +57,10 @@
     <string name="today_goal_regular">Regular</string>
     <string name="today_goal_serious">Serious</string>
     <string name="today_goal_intense">Intense</string>
+
+    <!-- An exercise made of a mistake in the learner's own teaching game. %1$d = the number of the move in that game, %2$s = points, for example "7.0" -->
+    <string name="training_own_ask">From your own game, move %1$d. You played at × and lost about %2$s points. Find the better move.</string>
+    <string name="training_own_ask_pass">From your own game, move %1$d. You passed here and lost about %2$s points. Find the move you missed.</string>
+    <string name="training_own_right">This is a move the engine recommends here.</string>
+    <string name="training_own_wrong">The ring shows the move the engine recommends. This position comes back until you know it.</string>
 </resources>

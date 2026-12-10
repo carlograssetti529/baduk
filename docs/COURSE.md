@@ -282,6 +282,12 @@ and every question under the ids of its exam and the question (`beginner-exam#la
 **Do not rename an id that has been released.** Nothing breaks, but the learners' phones take a
 renamed exercise for a new one, and a renamed lesson for one that was never done.
 
+The training also asks positions that are in no file of the course: the mistakes of the learner's
+own teaching games. The review of a game names up to three of them, and each becomes an exercise
+- the position before the mistake, "find the better move" - with one try, like a question of an
+exam. The phone remembers it under the game and the number of the move (`game:rs-37`). Its few
+words are texts of the app, not of the course: `training_own_*` in `strings_training.xml`.
+
 How often an exercise comes back, how many a session asks and the daily goals are in the code:
 [ARCHITECTURE.md](ARCHITECTURE.md), "Where to change what".
 
@@ -338,7 +344,8 @@ The parsers and the problem logic have their own tests in `core` (`core/src/test
 | reading an exam file and checking it | `core/.../course/Exam.kt`, `ExamChecks.kt` |
 | an exam on the screen, and the level test | `app/.../feature/exam/` - see below |
 | the daily training: which exercises it asks, when they come back, the daily goal | `app/.../feature/training/`, `app/.../data/training/`, `core/.../training/` - see [ARCHITECTURE.md](ARCHITECTURE.md) |
-| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml`, `strings_exam.xml`, `strings_training.xml` |
+| a teaching game against the engine, its review, the mistakes it gives the training | `app/.../feature/play/`, `app/.../data/play/`, `core/.../play/` - see [ARCHITECTURE.md](ARCHITECTURE.md) |
+| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml`, `strings_exam.xml`, `strings_training.xml`, `strings_play.xml` |
 
 Inside `feature/lesson/`:
 

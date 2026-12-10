@@ -3,8 +3,10 @@ package com.baduklens.app.feature.home
 import com.baduklens.app.data.course.CoursePath
 import com.baduklens.app.data.course.CourseProgress
 import com.baduklens.app.data.course.CourseRepository
+import com.baduklens.app.data.play.SavedGame
 import com.baduklens.app.data.training.TrainingProgress
 import com.baduklens.app.feature.training.TrainingDeck
+import com.baduklens.core.play.Mistake
 import com.baduklens.core.training.DrillPicker
 
 /** Puts the course, its words, the learner's progress and their training together into what the home screen shows. */
@@ -13,6 +15,7 @@ internal object HomeUi {
     /**
      * @param language the language of the words: "en", "es" or "ko".
      * @param today the day, as `LocalDate.toEpochDay()` counts it.
+     * @param own the learner's mistakes from their own games: the training asks them too.
      */
     suspend fun of(
         course: CourseRepository,
@@ -20,6 +23,7 @@ internal object HomeUi {
         progress: CourseProgress,
         training: TrainingProgress = TrainingProgress(),
         today: Long = 0,
+        own: List<Mistake> = emptyList(),
     ): HomeUiState {
         val outline = course.outline()
         if (outline.levels.isEmpty()) return HomeUiState(HomeStatus.NO_COURSE)
@@ -43,11 +47,27 @@ internal object HomeUi {
             total = level.lessonIds.size,
             next = next,
         )
-        return HomeUiState(HomeStatus.LEARNING, place = place, hasLevelTest = hasLevelTest, today = todayOf(course, progress, training, today))
+        return HomeUiState(HomeStatus.LEARNING, place = place, hasLevelTest = hasLevelTest, today = todayOf(course, progress, training, today, own))
     }
 
-    private suspend fun todayOf(course: CourseRepository, progress: CourseProgress, training: TrainingProgress, today: Long): TodayUi {
-        val deck = TrainingDeck.of(course, progress.done).map { it.key }
+    /** What the card of the teaching game offers for the [saved] game; `null` while the phone has not been asked. */
+    fun playOffer(saved: SavedGame?): PlayOffer? {
+        val game = (saved ?: return null).game
+        return when {
+            game == null -> PlayOffer.NEW
+            game.isOver -> PlayOffer.REVIEW
+            else -> PlayOffer.CONTINUE
+        }
+    }
+
+    private suspend fun todayOf(
+        course: CourseRepository,
+        progress: CourseProgress,
+        training: TrainingProgress,
+        today: Long,
+        own: List<Mistake>,
+    ): TodayUi {
+        val deck = TrainingDeck.of(course, progress.done, own).map { it.key }
         val stats = training.stats
         return TodayUi(
             solved = stats.solvedOn(today),

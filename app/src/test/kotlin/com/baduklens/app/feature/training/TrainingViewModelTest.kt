@@ -1,6 +1,7 @@
 package com.baduklens.app.feature.training
 
 import com.baduklens.app.data.course.FakeCourseProgress
+import com.baduklens.app.data.play.FakeMistakeBook
 import com.baduklens.app.data.training.FakeTraining
 import com.baduklens.app.data.training.TrainingProgress
 import com.baduklens.app.feature.training.TrainingFixtures.TODAY
@@ -40,7 +41,7 @@ class TrainingViewModelTest {
 
     /** The view model for a learner who has finished the lessons [done], with the screen watching it in English. */
     private fun TestScope.open(vararg done: String): TrainingViewModel {
-        val model = TrainingViewModel(TrainingFixtures.repository(), FakeCourseProgress.beginner(*done), training, { TODAY }, { 7L })
+        val model = TrainingViewModel(TrainingFixtures.repository(), FakeCourseProgress.beginner(*done), training, FakeMistakeBook(), { TODAY }, { 7L })
         backgroundScope.launch(dispatcher) { model.state.collect {} }
         model.onLanguage("en")
         return model

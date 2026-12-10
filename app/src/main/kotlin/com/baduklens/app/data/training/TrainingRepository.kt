@@ -39,4 +39,7 @@ object DrillKeys {
 
     /** A question of an exam. */
     fun ofExam(examId: String, questionId: String): String = "$examId#$questionId"
+
+    /** A mistake from one of the learner's own games (see `Mistake.id`). No lesson and no exam has a ":" in its name. */
+    fun ofOwnGame(mistakeId: String): String = "game:$mistakeId"
 }

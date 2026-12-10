@@ -3,7 +3,8 @@
     <!--
         Texts of the daily training (feature/training) and of the learner's day on the home
         screen (feature/home/TodayCard.kt). The exercises themselves are those of the lessons
-        and of the exams, in assets/course (see docs/COURSE.md).
+        and of the exams, in assets/course (see docs/COURSE.md) - and the learner's own
+        mistakes from their teaching games, whose words are at the end of this file.
     -->
     <string name="training_title">매일 연습</string>
     <!-- %1$d = the exercise on the screen, %2$d = exercises of the session -->
@@ -52,4 +53,10 @@
     <string name="today_goal_regular">꾸준히</string>
     <string name="today_goal_serious">열심히</string>
     <string name="today_goal_intense">집중해서</string>
+
+    <!-- An exercise made of a mistake in the learner's own teaching game. %1$d = the number of the move in that game, %2$s = points, for example "7.0" -->
+    <string name="training_own_ask">내 대국의 %1$d번째 수입니다. ×에 두어 약 %2$s집을 손해 보았습니다. 더 좋은 수를 찾아보세요.</string>
+    <string name="training_own_ask_pass">내 대국의 %1$d번째 수입니다. 여기서 패스해서 약 %2$s집을 손해 보았습니다. 놓친 수를 찾아보세요.</string>
+    <string name="training_own_right">엔진이 여기서 권하는 수입니다.</string>
+    <string name="training_own_wrong">동그라미가 엔진이 권하는 수입니다. 이 장면은 익힐 때까지 다시 나옵니다.</string>
 </resources>
