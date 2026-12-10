@@ -1,0 +1,79 @@
+title: Examen de Experto
+about: Comprueba lo que enseña el nivel Experto: sente y gote en el final de la partida, el buen uso del grosor y cómo se decide una lucha de ko.
+
+[sente]
+ask: ¿Qué significa que una jugada es sente?
+1: Que es la jugada más grande del tablero
+2: Que tu rival tiene que responderla, así que conservas la iniciativa
+3: Que es una jugada en la primera línea
+explain: Una jugada sente amenaza algo que tu rival no puede permitir. La respuesta le cuesta una jugada, y tú quedas libre para jugar en otro sitio. Una jugada tras la cual el que queda libre es tu rival es gote.
+
+[order]
+ask: ¿Qué tipo de jugada del final suele jugarse primero?
+1: Las jugadas gote más grandes
+2: Tus propias jugadas sente
+3: Las jugadas que son sente para los dos jugadores
+explain: Las jugadas que son sente para los dos jugadores. Quien llega primero gana puntos sin perder el turno, así que ninguno puede permitirse esperar. Después vienen tus propias jugadas sente, luego las de sente inverso y las gote grandes, y al final las gote pequeñas.
+
+[reverse]
+ask: A tu rival le queda una jugada sente en el tablero. Tú juegas ahí primero y terminas en gote. ¿Qué has jugado?
+1: Una jugada de sente inverso, que vale aproximadamente el doble que una simple jugada gote del mismo tamaño
+2: Una simple jugada gote, que vale lo mismo que cualquier otra de ese tamaño
+3: Una jugada malgastada
+explain: Esto es sente inverso. Has hecho tus puntos y, además, le has quitado a tu rival una jugada que podía jugar gratis. Por eso vale aproximadamente el doble que una simple jugada gote del mismo tamaño.
+
+[hane-count]
+ask: La primera línea de arriba sigue abierta entre los dos muros. ¿Cuántos puntos gana el jugador que consigue jugar ahí primero?
+1: Dos puntos
+2: Tres puntos
+3: Cuatro puntos
+explain: Dos puntos. El jugador que entra primero conserva un punto más de su propio territorio, y su rival tiene un punto menos que en el otro resultado. Uno y uno son dos.
+
+[wall-use]
+ask: Tienes un muro fuerte que mira hacia el centro. ¿Cuál es la mejor forma de usarlo?
+1: Cercar territorio justo delante de él
+2: Empujar las piedras de tu rival hacia él y atacarlas
+3: Añadirle una piedra más para hacerlo aún más fuerte
+explain: El grosor es para atacar. Un grupo empujado a lo largo de un muro fuerte no consigue ni territorio ni ojos, y las jugadas que lo persiguen construyen tu posición en otra parte. Una piedra justo delante de tu propio muro es una piedra malgastada.
+
+[approach-far]
+ask: Le toca a Blanco. Blanco quiere evitar que el lado de arriba sea de Negro. ¿Qué punto es mejor, a o b?
+1: a
+2: b
+explain: El punto a. Se aproxima a la esquina lejos del muro, donde Blanco tiene sitio para asentarse. Una piedra en b quedaría justo delante del muro, sin sitio para una base, y Negro la atacaría enseguida. Mantente lejos del grosor.
+
+[attack-side]
+ask: Blanco ha jugado la piedra marcada, muy adentro, delante del muro de Negro. Le toca a Negro. ¿Desde qué lado debe atacar Negro: a o b?
+1: a
+2: b
+explain: Desde b. Le quita a Blanco el sitio de la izquierda, así que la piedra solo puede huir hacia el muro, y al mismo tiempo construye la esquina superior izquierda de Negro. Una piedra en a quedaría delante del propio muro de Negro, donde Negro ya es fuerte, y Blanco se asentaría cómodamente por la izquierda.
+
+[cutting-wall]
+ask: Un muro largo tiene un punto de corte. ¿Qué significa eso?
+1: Que no es grosor: es un objetivo
+2: Nada. Un muro largo siempre es fuerte
+3: Que es grosor mientras mire hacia el centro
+explain: Un muro con un punto de corte no es grosor. Tu rival puede cortarlo y atacar las dos mitades, y entonces el muro no gana nada. Revisa los puntos débiles de tu muro antes de contar con él.
+
+[ko-threat]
+ask: ¿Qué es una amenaza de ko?
+1: Cualquier jugada justo al lado del ko
+2: Una jugada que captura el ko enseguida
+3: Una jugada en otra parte que tu rival tiene que responder, para que puedas volver a tomar el ko
+explain: Cuando tu rival ha tomado un ko, no puedes volver a tomarlo enseguida. Así que juegas en otra parte una jugada que amenaza algo más grande que el ko. Si tu rival la responde, ya se ha jugado una jugada entre medias, y puedes capturar el ko otra vez.
+
+[ko-ignore]
+ask: Tu rival juega una amenaza de ko que te costaría cinco puntos si no la respondieras. Terminar el ko te daría doce puntos. ¿Qué haces?
+1: Responder la amenaza
+2: Terminar el ko
+explain: Terminar el ko. Compara los dos tamaños: lo que pierdes si no respondes la amenaza y lo que ganas en el ko. Doce es más que cinco, así que dejas que tu rival cumpla su amenaza.
+
+[ko-count]
+ask: ¿Qué deberías hacer antes de empezar una lucha de ko?
+1: Jugar enseguida todos tus ataris, para no dejar nada pendiente
+2: Contar las amenazas de ko de los dos jugadores
+explain: Contar las amenazas. Una lucha de ko la gana el jugador que tiene más amenazas lo bastante grandes. Un atari jugado sin necesidad es una amenaza de ko tirada a la basura.
+
+[find-threat]
+ask: Blanco acaba de tomar el ko de abajo, y las dos piedras marcadas de Negro están en atari. Negro no puede volver a tomar el ko enseguida: necesita una amenaza de ko. Toca el punto donde Negro amenaza algo grande.
+explain: Las cinco piedras blancas de arriba a la derecha solo tenían dos libertades. La jugada de Negro en el borde es atari a las cinco, y Blanco difícilmente puede ignorarlo. Cuando Blanco haya respondido, Negro podrá volver a tomar el ko.

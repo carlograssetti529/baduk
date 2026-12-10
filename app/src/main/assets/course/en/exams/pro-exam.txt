@@ -1,0 +1,74 @@
+title: Pro exam
+about: Checks what the Pro level teaches: how to study your own games with the engine, how to read its numbers, and the early 3-3 invasion.
+
+[small-difference]
+ask: The engine's favourite move leads by 2.1 points. The move you played leads by 1.9 points. What does that tell you?
+1: Your move was a mistake, and you should learn the engine's move
+2: The two moves are equally good in practice
+explain: A difference of 0.2 points is smaller than the engine's own uncertainty: the numbers move a little each time it thinks. In a human game the two moves are worth the same. Look for the moves that lost much more.
+
+[real-mistake]
+ask: From which loss on is a move a real mistake that is worth understanding?
+1: Half a point
+2: One point
+3: Three points or more
+explain: Three points or more. A move that loses half a point is as good as the best move for any human player. Spend your study time on the big losses.
+
+[before-engine]
+ask: You have played a serious game. What should you do before you ask the engine about it?
+1: Think for yourself: where did the game turn, and which move were you least sure about?
+2: Nothing. The engine knows better anyway
+3: Enter the whole game, move by move
+explain: Think first. Your own judgement is what you are training. When you have named the turning point and your doubtful moves yourself, the engine's answer shows you exactly where your judgement was right and where it was not.
+
+[understand]
+ask: The engine suggests a move, and you do not see why it is better than yours. What is the most useful next step?
+1: Learn the move by heart
+2: Play it on the board, then the answer you expected, and look at how the engine replies
+3: Keep to your own move: engines do not play like people
+explain: Play it out. After one or two moves you usually see what you missed: a weak group, a cutting point, a bigger area elsewhere. A move you have only copied will not help you in your next game.
+
+[deeper]
+ask: When is it worth letting the engine think longer about a position?
+1: For every move of the game
+2: Never. More playouts change nothing
+3: For a sharp fight, or a position the whole game depends on
+explain: A quick look is enough for most positions. More playouts give a steadier answer, and that matters in sharp fights and at the turning points of a game. They rarely change the verdict on a big mistake.
+
+[points-or-chance]
+ask: The engine shows the chance to win and the lead in points. Which one should you follow when you look for your mistakes?
+1: The lead in points
+2: The chance to win
+explain: Follow the points. They tell you how much a move gave away, whatever the state of the game. The chance to win hardly moves when one side is far ahead, even after a real mistake.
+
+[three-mistakes]
+ask: How many of your mistakes should you try to understand after each game?
+1: None. Playing the next game teaches more
+2: Every one of them, move by move
+3: The few biggest ones, about three
+explain: The biggest few. Your own biggest mistakes show exactly what you need to learn next, and three of them truly understood after every game is a training plan that works at every level. Nobody remembers twenty corrections at once.
+
+[invasion-trade]
+ask: White invades at the 3-3 point under Black's 4-4 stone, and both sides play the usual moves. What does each side get?
+1: White gets the corner, and Black gets a wall on the outside
+2: White gets a wall, and Black gets the corner
+3: Black captures the invading stone
+explain: White lives in the corner with a handful of points, and very often gets the next move elsewhere as well. Black gets a wall. How much the wall is worth depends on the rest of the board.
+
+[which-block]
+ask: White has invaded at the 3-3 point. Black already has the marked stone on the top side. Which block is better, a or b?
+1: a
+2: b
+explain: The block at b. White then extends down the left side, and Black's wall faces the marked stone, so wall and stone work together. After a, White would extend along the top, straight towards the marked stone, and spoil the side Black wanted.
+
+[when-invade]
+ask: Black has a 4-4 stone, and strong white stones already stand on both sides of that corner. Is the 3-3 invasion attractive for White?
+1: Yes. The wall Black gets will face white strength and achieve little
+2: No. A wall is always worth more than a corner
+explain: Yes. A wall earns its points by attacking, and by building together with other stones of its colour. Facing strong white stones it can do neither, and White has taken the corner for almost nothing.
+
+[wall-value]
+ask: What did the engines show about the walls a player gets in exchange for the 3-3 invasion?
+1: They are worth even more than players had thought
+2: Players used to value them too highly
+explain: Players used to value such walls too highly. For generations the early invasion was thought to give away too much strength. Then the engines played it again and again, and they kept winning.

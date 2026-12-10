@@ -52,6 +52,8 @@ data class StepUi(
     val canGoOn: Boolean = false,
     /** The last step of the lesson: "Next" becomes "Finish". */
     val isLast: Boolean = false,
+    /** In an exam: the learner may say "I don't know" instead of answering. */
+    val canSkip: Boolean = false,
 )
 
 /** One answer of a quiz. [number] counts from 1. */

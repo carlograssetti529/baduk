@@ -6,10 +6,12 @@ import com.baduklens.core.model.Stone
 import com.baduklens.core.notation.GtpCoordinates
 
 /**
- * One step of a lesson file while it is being read: [add] takes its lines one by one, [build] makes
- * the step. The words a step can have are listed in docs/COURSE.md.
+ * One step of a lesson or an exam while its file is being read: [add] takes its lines one by one,
+ * [build] makes the step. The words a step can have are listed in docs/COURSE.md.
+ *
+ * @param owner the file the step is in, for the messages: "lesson liberties", "exam beginner-exam".
  */
-internal class StepDraft(private val kind: String, private val id: String, private val lessonId: String, private val line: Int) {
+internal class StepDraft(private val kind: String, private val id: String, private val owner: String, private val line: Int) {
     private var boardSize = 0
     private var shown: ShownPart? = null
     private val rows = ArrayList<String>()
@@ -21,6 +23,10 @@ internal class StepDraft(private val kind: String, private val id: String, priva
     private var options = 0
     private var answer = 0
 
+    /** In an exam: the lesson that teaches what the question asks ("from liberties"). */
+    var origin: String? = null
+        private set
+
     /** How many rows of the board picture are still to come. */
     val rowsMissing: Int
         get() = if (boardSize == 0) 0 else (shown?.lines ?: boardSize) - rows.size
@@ -31,7 +37,7 @@ internal class StepDraft(private val kind: String, private val id: String, priva
 
     /** Takes one line of the step: its first [word] and the [rest] of its words. */
     fun add(word: String, rest: List<String>, lineNumber: Int) {
-        fun fail(why: String): Nothing = throw CourseFormatException("lesson $lessonId, line $lineNumber: $why")
+        fun fail(why: String): Nothing = throw CourseFormatException("$owner, line $lineNumber: $why")
         fun only(vararg kinds: String) {
             if (kind !in kinds) fail("\"$word\" belongs to a ${kinds.joinToString(" or ")} step, not to a $kind step")
         }
@@ -44,6 +50,7 @@ internal class StepDraft(private val kind: String, private val id: String, priva
                 else -> fail("write \"to-play black\" or \"to-play white\"")
             }
             "ring" -> ringed += rest
+            "from" -> origin = rest.singleOrNull() ?: fail("\"from\" needs the name of one lesson")
             "goal" -> {
                 only("play")
                 goal = rest.singleOrNull()?.let(ProblemGoal::withId)
@@ -146,7 +153,7 @@ internal class StepDraft(private val kind: String, private val id: String, priva
         }
     }
 
-    private fun fail(why: String): Nothing = throw CourseFormatException("lesson $lessonId, step \"$id\" (line $line): $why")
+    private fun fail(why: String): Nothing = throw CourseFormatException("$owner, step \"$id\" (line $line): $why")
 
     /** A line of play as the file has it: the points as written, whether the line is right, and the name of its mistake. */
     private class WrittenLine(val points: List<String>, val isRight: Boolean, val name: String? = null)

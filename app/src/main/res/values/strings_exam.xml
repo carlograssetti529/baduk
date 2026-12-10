@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the exams (feature/exam): the test at the end of a level, and the level test.
+        The questions themselves are not here but in assets/course/exams (see docs/COURSE.md).
+    -->
+    <string name="exam_level_test_title">Level test</string>
+    <string name="exam_level_test_about">Find out where to start. The questions begin easy and get harder, level by level. The test stops when they become too hard for now.</string>
+    <!-- %1$d = the question on the screen, %2$d = questions of the sitting -->
+    <string name="exam_question">Question %1$d of %2$d</string>
+    <string name="exam_question_number">Question %1$d</string>
+    <string name="exam_intro_questions">Questions: %1$d</string>
+    <string name="exam_intro_questions_up_to">Questions: up to %1$d</string>
+    <string name="exam_intro_needed">Right answers needed to pass: %1$d</string>
+    <string name="exam_intro_rules">You have one try at each question, and there are no hints. After every answer you see the solution.</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="exam_intro_best">Your best result so far: %1$d of %2$d</string>
+    <string name="exam_intro_passed">You have passed this exam. Best result: %1$d of %2$d</string>
+    <string name="exam_start">Start</string>
+    <string name="exam_skip">I don\'t know</string>
+    <string name="exam_passed">Passed!</string>
+    <string name="exam_failed">Not passed yet</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="exam_score">%1$d of %2$d answers right</string>
+    <string name="exam_needed">You need %1$d right answers to pass.</string>
+    <string name="exam_passed_text">You know what this level teaches. Go on with the next one.</string>
+    <string name="exam_failed_text">Look at the lessons below again, then take the exam once more. Every sitting picks its questions anew.</string>
+    <string name="exam_repeat">Lessons to look at again</string>
+    <string name="exam_all_right">Every answer was right.</string>
+    <string name="exam_again">Take the exam again</string>
+    <string name="exam_leave_title">Leave the exam?</string>
+    <string name="exam_leave_text">Your answers so far will be lost.</string>
+    <string name="exam_leave">Leave</string>
+    <string name="exam_stay">Go on</string>
+    <string name="exam_missing">This exam could not be opened.</string>
+    <!-- %1$s = the name of a level, for example "Intermediate" -->
+    <string name="exam_level_result">Your level: %1$s</string>
+    <!-- %1$s = the name of a level, %2$d = right answers, %3$d = questions -->
+    <string name="exam_level_row">%1$s: %2$d of %3$d</string>
+    <string name="exam_level_text">Start with the lessons of this level. The easier levels stay open, in case you want to fill a gap.</string>
+    <string name="exam_level_all">You answered the questions of every level well. Start with the Pro lessons, and study your own games with the engine.</string>
+    <string name="exam_level_start">Start at this level</string>
+    <string name="exam_level_keep">Not now</string>
+
+    <!-- On the list of lessons: the exam at the end of a level. -->
+    <string name="learn_exam">Exam</string>
+    <string name="learn_exam_take">Take the exam</string>
+    <string name="learn_exam_again">Take it again</string>
+    <!-- %1$d = questions, %2$d = right answers needed -->
+    <string name="learn_exam_questions">%1$d questions · %2$d right answers to pass</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="learn_exam_best">Best result so far: %1$d of %2$d</string>
+    <string name="learn_exam_passed">Passed with %1$d of %2$d</string>
+
+    <!-- On the home screen: the way to the level test. -->
+    <string name="home_level_test">Check my level</string>
+    <string name="home_level_test_offer">Not sure? Take the level test</string>
+</resources>

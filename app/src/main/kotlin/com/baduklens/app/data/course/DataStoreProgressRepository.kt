@@ -24,7 +24,13 @@ internal class DataStoreProgressRepository(private val context: Context) : Progr
     override val progress: Flow<CourseProgress> = context.courseStore.data
         // An unreadable file must not break the app: start again with nothing done.
         .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
-        .map { stored -> CourseProgress(done = stored[DONE].orEmpty(), level = stored[LEVEL]?.let(CourseLevel::withId)) }
+        .map { stored ->
+            CourseProgress(
+                done = stored[DONE].orEmpty(),
+                level = stored[LEVEL]?.let(CourseLevel::withId),
+                exams = ExamScore.readAll(stored[EXAMS].orEmpty()),
+            )
+        }
         .distinctUntilChanged()
 
     override suspend fun markDone(lessonId: String) {
@@ -35,8 +41,16 @@ internal class DataStoreProgressRepository(private val context: Context) : Progr
         context.courseStore.edit { stored -> stored[LEVEL] = level.id }
     }
 
+    override suspend fun saveExam(examId: String, score: ExamScore) {
+        context.courseStore.edit { stored ->
+            val before = ExamScore.readAll(stored[EXAMS].orEmpty())
+            if (score.isBetterThan(before[examId])) stored[EXAMS] = ExamScore.writeAll(before + (examId to score))
+        }
+    }
+
     private companion object {
         val DONE = stringSetPreferencesKey("done_lessons")
+        val EXAMS = stringSetPreferencesKey("exam_scores")
         val LEVEL = stringPreferencesKey("level")
     }
 }

@@ -1,0 +1,129 @@
+# The exam at the end of the Expert level. How to write an exam: docs/COURSE.md.
+
+exam expert-exam
+ask 8
+pass 80
+
+quiz sente
+from sente-and-gote
+options 3
+answer 2
+
+quiz order
+from sente-and-gote
+options 3
+answer 3
+
+quiz reverse
+from sente-and-gote
+options 3
+answer 1
+
+quiz hane-count
+from sente-and-gote
+board 9
+  . . . . . . . . .
+  . . X X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+options 3
+answer 1
+
+quiz wall-use
+from thickness
+options 3
+answer 2
+
+quiz approach-far
+from thickness
+board 19
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . a . . . . . . b . . X O . .
+  . . . X . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . X . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . O . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+to-play white
+options 2
+answer 1
+
+quiz attack-side
+from thickness
+board 19
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . b . . W . . a . . X O . .
+  . . . X . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . X O . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . X . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . O . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . .
+options 2
+answer 2
+
+quiz cutting-wall
+from thickness
+options 3
+answer 1
+
+quiz ko-threat
+from ko-fights
+options 3
+answer 3
+
+quiz ko-ignore
+from ko-fights
+options 2
+answer 2
+
+quiz ko-count
+from ko-fights
+options 2
+answer 2
+
+tap find-threat
+from ko-fights
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  O O . . . O O X X X X X .
+  O X . . . O . O O O O O .
+  . . . . . O O X X X X X .
+  . . . . . . . . . . . . .
+  . . . O O O O O X X . . .
+  . . O X X X X X X X . . .
+  . . . O O O O O X X . . .
+  . . . . . . . . . X . . .
+  . . . . . . . . . X . . .
+  . . . . . O O O O X O O .
+  . . . . . O . B B W . O .
+right N10

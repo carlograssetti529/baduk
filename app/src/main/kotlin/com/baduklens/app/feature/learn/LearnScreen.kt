@@ -31,23 +31,30 @@ import com.baduklens.app.R
 import com.baduklens.app.ui.text.courseLanguage
 import com.baduklens.core.course.CourseLevel
 
-/** The lessons of one level, chapter by chapter, with the learner's progress. */
+/** The lessons of one level, chapter by chapter, with the learner's progress, and the level's exam at the end. */
 @Composable
 fun LearnScreen(
     onBack: () -> Unit,
     onOpenLesson: (String) -> Unit,
+    onOpenExam: (String) -> Unit,
     viewModel: LearnViewModel = viewModel(factory = LearnViewModel.Factory),
 ) {
     val language = courseLanguage()
     LaunchedEffect(viewModel, language) { viewModel.onLanguage(language) }
 
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LearnContent(state, onBack, viewModel::onLevel, onOpenLesson)
+    LearnContent(state, onBack, viewModel::onLevel, onOpenLesson, onOpenExam)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun LearnContent(state: LearnUiState, onBack: () -> Unit, onLevel: (CourseLevel) -> Unit, onOpenLesson: (String) -> Unit) {
+internal fun LearnContent(
+    state: LearnUiState,
+    onBack: () -> Unit,
+    onLevel: (CourseLevel) -> Unit,
+    onOpenLesson: (String) -> Unit,
+    onOpenExam: (String) -> Unit,
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -74,6 +81,7 @@ internal fun LearnContent(state: LearnUiState, onBack: () -> Unit, onLevel: (Cou
                 ) {
                     LevelHeader(state, onLevel)
                     state.chapters.forEach { chapter -> ChapterCard(chapter, onOpenLesson) }
+                    state.exam?.let { ExamCard(it, onOpenExam) }
                 }
             }
         }

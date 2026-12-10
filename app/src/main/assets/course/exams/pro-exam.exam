@@ -1,0 +1,72 @@
+# The exam at the end of the Pro level. How to write an exam: docs/COURSE.md.
+
+exam pro-exam
+ask 8
+pass 80
+
+quiz small-difference
+from study-with-the-engine
+options 2
+answer 2
+
+quiz real-mistake
+from study-with-the-engine
+options 3
+answer 3
+
+quiz before-engine
+from study-with-the-engine
+options 3
+answer 1
+
+quiz understand
+from study-with-the-engine
+options 3
+answer 2
+
+quiz deeper
+from study-with-the-engine
+options 3
+answer 3
+
+quiz points-or-chance
+from study-with-the-engine
+options 2
+answer 1
+
+quiz three-mistakes
+from study-with-the-engine
+options 3
+answer 3
+
+quiz invasion-trade
+from three-three-invasion
+options 3
+answer 1
+
+quiz which-block
+from three-three-invasion
+board 19 top-left 11
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . O b . . . . . . .
+  . . a X . . . . . B .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+options 2
+answer 2
+
+quiz when-invade
+from three-three-invasion
+options 2
+answer 1
+
+quiz wall-value
+from three-three-invasion
+options 2
+answer 2

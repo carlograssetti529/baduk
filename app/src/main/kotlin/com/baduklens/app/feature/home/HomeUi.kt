@@ -12,10 +12,11 @@ internal object HomeUi {
         val outline = course.outline()
         if (outline.levels.isEmpty()) return HomeUiState(HomeStatus.NO_COURSE)
         val names = course.names(language)
+        val hasLevelTest = outline.examIds.isNotEmpty()
 
         if (progress.level == null) {
             val offers = outline.levels.map { LevelOffer(it.level, names.level(it.level) ?: it.level.id, names.levelAbout(it.level).orEmpty()) }
-            return HomeUiState(HomeStatus.CHOOSE_LEVEL, levels = offers)
+            return HomeUiState(HomeStatus.CHOOSE_LEVEL, levels = offers, hasLevelTest = hasLevelTest)
         }
 
         val nextId = CoursePath.nextLesson(outline, progress)
@@ -30,6 +31,6 @@ internal object HomeUi {
             total = level.lessonIds.size,
             next = next,
         )
-        return HomeUiState(HomeStatus.LEARNING, place = place)
+        return HomeUiState(HomeStatus.LEARNING, place = place, hasLevelTest = hasLevelTest)
     }
 }

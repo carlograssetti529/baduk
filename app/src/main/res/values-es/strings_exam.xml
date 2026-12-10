@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the exams (feature/exam): the test at the end of a level, and the level test.
+        The questions themselves are not here but in assets/course/exams (see docs/COURSE.md).
+    -->
+    <string name="exam_level_test_title">Prueba de nivel</string>
+    <string name="exam_level_test_about">Descubre por dónde empezar. Las preguntas empiezan fáciles y se vuelven más difíciles, nivel a nivel. La prueba se detiene cuando ya son demasiado difíciles por ahora.</string>
+    <!-- %1$d = the question on the screen, %2$d = questions of the sitting -->
+    <string name="exam_question">Pregunta %1$d de %2$d</string>
+    <string name="exam_question_number">Pregunta %1$d</string>
+    <string name="exam_intro_questions">Preguntas: %1$d</string>
+    <string name="exam_intro_questions_up_to">Preguntas: hasta %1$d</string>
+    <string name="exam_intro_needed">Respuestas correctas para aprobar: %1$d</string>
+    <string name="exam_intro_rules">Tienes un solo intento por pregunta y no hay pistas. Después de cada respuesta verás la solución.</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="exam_intro_best">Tu mejor resultado hasta ahora: %1$d de %2$d</string>
+    <string name="exam_intro_passed">Ya has aprobado este examen. Mejor resultado: %1$d de %2$d</string>
+    <string name="exam_start">Empezar</string>
+    <string name="exam_skip">No lo sé</string>
+    <string name="exam_passed">¡Aprobado!</string>
+    <string name="exam_failed">Todavía no aprobado</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="exam_score">%1$d de %2$d respuestas correctas</string>
+    <string name="exam_needed">Necesitas %1$d respuestas correctas para aprobar.</string>
+    <string name="exam_passed_text">Dominas lo que enseña este nivel. Sigue con el siguiente.</string>
+    <string name="exam_failed_text">Repasa las lecciones de abajo y vuelve a hacer el examen. Cada intento elige sus preguntas de nuevo.</string>
+    <string name="exam_repeat">Lecciones para repasar</string>
+    <string name="exam_all_right">Todas las respuestas fueron correctas.</string>
+    <string name="exam_again">Repetir el examen</string>
+    <string name="exam_leave_title">¿Salir del examen?</string>
+    <string name="exam_leave_text">Se perderán tus respuestas.</string>
+    <string name="exam_leave">Salir</string>
+    <string name="exam_stay">Seguir</string>
+    <string name="exam_missing">No se pudo abrir este examen.</string>
+    <!-- %1$s = the name of a level, for example "Intermediate" -->
+    <string name="exam_level_result">Tu nivel: %1$s</string>
+    <!-- %1$s = the name of a level, %2$d = right answers, %3$d = questions -->
+    <string name="exam_level_row">%1$s: %2$d de %3$d</string>
+    <string name="exam_level_text">Empieza por las lecciones de este nivel. Los niveles más fáciles siguen abiertos, por si quieres repasar algo.</string>
+    <string name="exam_level_all">Has respondido bien a las preguntas de todos los niveles. Empieza por las lecciones Pro y estudia tus propias partidas con el motor.</string>
+    <string name="exam_level_start">Empezar en este nivel</string>
+    <string name="exam_level_keep">Ahora no</string>
+
+    <!-- On the list of lessons: the exam at the end of a level. -->
+    <string name="learn_exam">Examen</string>
+    <string name="learn_exam_take">Hacer el examen</string>
+    <string name="learn_exam_again">Repetirlo</string>
+    <!-- %1$d = questions, %2$d = right answers needed -->
+    <string name="learn_exam_questions">%1$d preguntas · %2$d respuestas correctas para aprobar</string>
+    <!-- %1$d = right answers, %2$d = questions -->
+    <string name="learn_exam_best">Mejor resultado hasta ahora: %1$d de %2$d</string>
+    <string name="learn_exam_passed">Aprobado con %1$d de %2$d</string>
+
+    <!-- On the home screen: the way to the level test. -->
+    <string name="home_level_test">Comprobar mi nivel</string>
+    <string name="home_level_test_offer">¿No lo tienes claro? Haz la prueba de nivel</string>
+</resources>

@@ -16,6 +16,7 @@ import com.baduklens.app.ui.text.courseLanguage
 fun HomeScreen(
     onOpenLesson: (String) -> Unit,
     onLearn: () -> Unit,
+    onLevelTest: () -> Unit,
     onScan: () -> Unit,
     onBoard: () -> Unit,
     onSettings: () -> Unit,
@@ -25,11 +26,12 @@ fun HomeScreen(
     LaunchedEffect(viewModel, language) { viewModel.onLanguage(language) }
 
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val actions = remember(viewModel, onOpenLesson, onLearn, onScan, onBoard, onSettings) {
+    val actions = remember(viewModel, onOpenLesson, onLearn, onLevelTest, onScan, onBoard, onSettings) {
         HomeActions(
             onLevel = viewModel::onLevel,
             onOpenLesson = onOpenLesson,
             onLearn = onLearn,
+            onLevelTest = onLevelTest,
             onScan = onScan,
             onBoard = onBoard,
             onSettings = onSettings,

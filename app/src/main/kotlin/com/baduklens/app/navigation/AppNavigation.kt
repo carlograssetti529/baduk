@@ -12,6 +12,8 @@ import androidx.navigation.compose.rememberNavController
 import com.baduklens.app.data.SharedPhotoInbox
 import com.baduklens.app.feature.about.AboutScreen
 import com.baduklens.app.feature.analysis.AnalysisScreen
+import com.baduklens.app.feature.exam.ExamPapers
+import com.baduklens.app.feature.exam.ExamScreen
 import com.baduklens.app.feature.home.HomeScreen
 import com.baduklens.app.feature.learn.LearnScreen
 import com.baduklens.app.feature.lesson.LessonScreen
@@ -37,6 +39,7 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
             HomeScreen(
                 onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
                 onLearn = { navController.open(Routes.LEARN) },
+                onLevelTest = { navController.open(Routes.exam(ExamPapers.LEVEL_TEST)) },
                 onScan = { navController.open(Routes.SCAN) },
                 onBoard = { navController.open(Routes.ANALYSIS) },
                 onSettings = { navController.open(Routes.SETTINGS) },
@@ -74,12 +77,13 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
     }
 }
 
-/** The list of lessons and a lesson. */
+/** The list of lessons, a lesson and an exam. */
 private fun NavGraphBuilder.courseScreens(navController: NavHostController) {
     composable(Routes.LEARN) {
         LearnScreen(
             onBack = { navController.goBack() },
             onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
+            onOpenExam = { id -> navController.open(Routes.exam(id)) },
         )
     }
     composable(Routes.LESSON) {
@@ -89,13 +93,23 @@ private fun NavGraphBuilder.courseScreens(navController: NavHostController) {
             onOpenLesson = { id ->
                 navController.navigate(Routes.lesson(id)) { popUpTo(Routes.LESSON) { inclusive = true } }
             },
-            onAllLessons = {
-                navController.navigate(Routes.LEARN) {
-                    popUpTo(Routes.HOME)
-                    launchSingleTop = true
-                }
-            },
+            onAllLessons = { navController.openLessonList() },
         )
+    }
+    composable(Routes.EXAM) {
+        ExamScreen(
+            onBack = { navController.goBack() },
+            onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
+            onAllLessons = { navController.openLessonList() },
+        )
+    }
+}
+
+/** Shows the list of lessons with nothing but the home screen behind it. */
+private fun NavHostController.openLessonList() {
+    navigate(Routes.LEARN) {
+        popUpTo(Routes.HOME)
+        launchSingleTop = true
     }
 }
 

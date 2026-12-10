@@ -1,8 +1,11 @@
-# The course, in the order the learner meets it. One entry per line: a level, a chapter, a lesson.
+# The course, in the order the learner meets it. One entry per line: a level, a chapter, a lesson,
+# and at the end of a level its exam.
 #
 # A lesson's boards and answers are in  lessons/<level>/<lesson>.lesson
 # its words, once per language, in      <language>/<level>/<lesson>.txt
 # and the names of levels and chapters  <language>/names.txt
+# An exam's questions are in            exams/<exam>.exam
+# and its words in                      <language>/exams/<exam>.txt
 #
 # How to write a lesson: docs/COURSE.md. The tests (CourseContentTest) check every file listed here.
 
@@ -26,6 +29,7 @@ lesson net
 chapter your-first-game
 lesson territory
 lesson first-moves
+exam beginner-exam
 
 level intermediate
 chapter living-shapes
@@ -37,6 +41,7 @@ lesson capturing-races
 lesson seki
 chapter opening
 lesson opening-principles
+exam intermediate-exam
 
 level expert
 chapter endgame
@@ -44,9 +49,11 @@ lesson sente-and-gote
 chapter whole-board
 lesson thickness
 lesson ko-fights
+exam expert-exam
 
 level pro
 chapter study
 lesson study-with-the-engine
 chapter modern-opening
 lesson three-three-invasion
+exam pro-exam

@@ -24,8 +24,8 @@
     <string name="lesson_show_answer">정답 보기</string>
     <string name="lesson_right">정답입니다!</string>
     <string name="lesson_wrong">다시 생각해 보세요</string>
-    <string name="lesson_you_play_black">흑을 잡았습니다. 바둑판을 눌러 돌을 놓으세요.</string>
-    <string name="lesson_you_play_white">백을 잡았습니다. 바둑판을 눌러 돌을 놓으세요.</string>
+    <string name="lesson_you_play_black">여러분이 흑입니다. 바둑판을 눌러 돌을 놓으세요.</string>
+    <string name="lesson_you_play_white">여러분이 백입니다. 바둑판을 눌러 돌을 놓으세요.</string>
     <string name="lesson_tap_board">바둑판을 눌러 답하세요.</string>
     <string name="lesson_answer_play">정답 자리를 동그라미로 표시했습니다. 그곳에 두어 보세요.</string>
     <string name="lesson_answer_tap">정답 자리를 동그라미로 표시했습니다.</string>

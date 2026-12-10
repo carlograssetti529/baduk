@@ -12,6 +12,8 @@ class LessonActions(
     val onHint: () -> Unit = {},
     val onRetry: () -> Unit = {},
     val onShowAnswer: () -> Unit = {},
+    /** In an exam: "I don't know". */
+    val onSkip: () -> Unit = {},
     /** One step back. */
     val onPrevious: () -> Unit = {},
     /** One step on; after the last step it finishes the lesson. */

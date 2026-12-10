@@ -7,8 +7,10 @@ package com.baduklens.core.course
  *     chapter first-steps
  *     lesson the-board
  *     lesson liberties
+ *     exam beginner-exam
  *
- * One entry per line, in the order the learner meets them. A line that starts with "#" is a comment.
+ * One entry per line, in the order the learner meets them; a level has at most one exam.
+ * A line that starts with "#" is a comment.
  */
 object CourseIndexParser {
 
@@ -20,6 +22,8 @@ object CourseIndexParser {
         var chapters: LinkedHashMap<String, MutableList<String>>? = null
         var lessons: MutableList<String>? = null
         val lessonsSeen = HashSet<String>()
+        val exams = LinkedHashMap<CourseLevel, String>()
+        var levelNow: CourseLevel? = null
 
         text.removePrefix("﻿").lines().forEachIndexed { index, raw ->
             val line = raw.trim()
@@ -35,6 +39,7 @@ object CourseIndexParser {
                     if (level in levels) fail("level \"$name\" is listed twice")
                     chapters = LinkedHashMap<String, MutableList<String>>().also { levels[level] = it }
                     lessons = null
+                    levelNow = level
                 }
                 "chapter" -> {
                     val ofLevel = chapters ?: fail("a chapter needs a level before it")
@@ -46,12 +51,17 @@ object CourseIndexParser {
                     if (!lessonsSeen.add(name)) fail("lesson \"$name\" is listed twice")
                     ofChapter.add(name)
                 }
-                else -> fail("unknown word \"$kind\"; expected level, chapter or lesson")
+                "exam" -> {
+                    val ofLevel = levelNow ?: fail("an exam needs a level before it")
+                    if (name in exams.values) fail("exam \"$name\" is listed twice")
+                    if (exams.put(ofLevel, name) != null) fail("level \"${ofLevel.id}\" has two exams")
+                }
+                else -> fail("unknown word \"$kind\"; expected level, chapter, lesson or exam")
             }
         }
         return CourseOutline(
             levels.map { (level, itsChapters) ->
-                LevelOutline(level, itsChapters.map { (id, itsLessons) -> ChapterOutline(id, itsLessons.toList()) })
+                LevelOutline(level, itsChapters.map { (id, itsLessons) -> ChapterOutline(id, itsLessons.toList()) }, exams[level])
             },
         )
     }

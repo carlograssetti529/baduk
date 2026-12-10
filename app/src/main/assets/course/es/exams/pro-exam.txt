@@ -1,0 +1,74 @@
+title: Examen de Pro
+about: Comprueba lo que enseña el nivel Pro: cómo estudiar tus propias partidas con el motor, cómo leer sus números y la invasión temprana en 3-3.
+
+[small-difference]
+ask: La jugada favorita del motor va 2,1 puntos por delante. La jugada que tú jugaste va 1,9 puntos por delante. ¿Qué te dice eso?
+1: Que tu jugada fue un error y deberías aprenderte la del motor
+2: Que en la práctica las dos jugadas son igual de buenas
+explain: Una diferencia de 0,2 puntos es menor que la propia incertidumbre del motor: los números cambian un poco cada vez que piensa. En una partida entre personas las dos jugadas valen lo mismo. Busca las jugadas que perdieron mucho más.
+
+[real-mistake]
+ask: ¿A partir de qué pérdida una jugada es un error de verdad que merece la pena entender?
+1: Medio punto
+2: Un punto
+3: Tres puntos o más
+explain: Tres puntos o más. Una jugada que pierde medio punto es, para cualquier persona, tan buena como la mejor. Dedica tu tiempo de estudio a las pérdidas grandes.
+
+[before-engine]
+ask: Has jugado una partida seria. ¿Qué deberías hacer antes de preguntar al motor?
+1: Pensar por tu cuenta: ¿dónde cambió la partida y de qué jugada estabas menos seguro?
+2: Nada. El motor sabe más de todas formas
+3: Introducir la partida entera, jugada a jugada
+explain: Piensa primero. Lo que estás entrenando es tu propio juicio. Cuando hayas señalado tú mismo el momento decisivo y tus jugadas dudosas, la respuesta del motor te muestra exactamente dónde acertó tu juicio y dónde no.
+
+[understand]
+ask: El motor sugiere una jugada, y no ves por qué es mejor que la tuya. ¿Cuál es el paso más útil?
+1: Aprenderte la jugada de memoria
+2: Jugarla en el tablero, después la respuesta que esperabas, y mirar cómo contesta el motor
+3: Quedarte con tu jugada: los motores no juegan como las personas
+explain: Juégala. Después de una o dos jugadas normalmente ves lo que se te escapó: un grupo débil, un punto de corte, una zona más grande en otro sitio. Una jugada que solo has copiado no te ayudará en tu próxima partida.
+
+[deeper]
+ask: ¿Cuándo merece la pena dejar que el motor piense más tiempo una posición?
+1: En todas las jugadas de la partida
+2: Nunca. Más visitas no cambian nada
+3: En una lucha complicada, o en una posición de la que depende toda la partida
+explain: Para la mayoría de las posiciones basta un vistazo rápido. Más visitas dan una respuesta más estable, y eso importa en las luchas complicadas y en los momentos decisivos de una partida. Rara vez cambian el veredicto sobre un error grande.
+
+[points-or-chance]
+ask: El motor muestra la probabilidad de ganar y la ventaja en puntos. ¿En cuál deberías fijarte cuando buscas tus errores?
+1: En la ventaja en puntos
+2: En la probabilidad de ganar
+explain: Fíjate en los puntos. Te dicen cuánto regaló una jugada, esté como esté la partida. La probabilidad de ganar apenas se mueve cuando un bando va muy por delante, ni siquiera después de un error de verdad.
+
+[three-mistakes]
+ask: ¿Cuántos de tus errores deberías intentar entender después de cada partida?
+1: Ninguno. Jugar la siguiente partida enseña más
+2: Todos, jugada a jugada
+3: Los pocos más grandes, unos tres
+explain: Los pocos más grandes. Tus errores más grandes muestran exactamente lo que necesitas aprender ahora, y tres de ellos bien entendidos después de cada partida son un plan de entrenamiento que funciona en todos los niveles. Nadie recuerda veinte correcciones a la vez.
+
+[invasion-trade]
+ask: Blanco invade en el punto 3-3 bajo la piedra de Negro en 4-4, y los dos juegan las jugadas habituales. ¿Qué consigue cada bando?
+1: Blanco consigue la esquina, y Negro un muro por fuera
+2: Blanco consigue un muro, y Negro la esquina
+3: Negro captura la piedra invasora
+explain: Blanco vive en la esquina con unos cuantos puntos, y muy a menudo se queda además con la siguiente jugada en otro sitio. Negro consigue un muro. Cuánto vale ese muro depende del resto del tablero.
+
+[which-block]
+ask: Blanco ha invadido en el punto 3-3. Negro ya tiene la piedra marcada en el lado de arriba. ¿Qué bloqueo es mejor, a o b?
+1: a
+2: b
+explain: El bloqueo en b. Entonces Blanco se extiende por el lado izquierdo, y el muro de Negro mira hacia la piedra marcada: muro y piedra trabajan juntos. Después de a, Blanco se extendería por arriba, directo hacia la piedra marcada, y estropearía el lado que Negro quería.
+
+[when-invade]
+ask: Negro tiene una piedra en 4-4, y a los dos lados de esa esquina ya hay piedras blancas fuertes. ¿Le resulta atractiva a Blanco la invasión en 3-3?
+1: Sí. El muro que consiga Negro mirará hacia la fuerza blanca y logrará poco
+2: No. Un muro siempre vale más que una esquina
+explain: Sí. Un muro se gana sus puntos atacando, y construyendo junto con otras piedras de su color. Frente a piedras blancas fuertes no puede hacer ninguna de las dos cosas, y Blanco se ha llevado la esquina casi gratis.
+
+[wall-value]
+ask: ¿Qué demostraron los motores sobre los muros que un jugador recibe a cambio de la invasión en 3-3?
+1: Que valen todavía más de lo que se pensaba
+2: Que los jugadores los valoraban demasiado
+explain: Los jugadores valoraban demasiado esos muros. Durante generaciones se pensó que la invasión temprana regalaba demasiada fuerza. Luego los motores la jugaron una y otra vez, y siguieron ganando.

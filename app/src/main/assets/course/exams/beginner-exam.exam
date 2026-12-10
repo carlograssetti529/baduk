@@ -1,0 +1,339 @@
+# The exam at the end of the Beginner level. How to write an exam: docs/COURSE.md.
+#
+# "ask" questions are picked for each sitting, in a new order every time; "pass" is the share of
+# right answers, in per cent, that passes. "from" names the lesson a question is about: the result
+# page sends the learner back to it after a wrong answer.
+
+exam beginner-exam
+ask 15
+pass 80
+
+quiz points
+from the-board
+options 3
+answer 1
+
+quiz side-liberties
+from liberties
+board 9
+  . . . . X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+quiz edge-pair
+from liberties
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X . . . . . . . .
+  X . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 1
+
+tap fewest
+from liberties
+board 9
+  . . . . . . . . .
+  . . X . . . . . .
+  . . . . . . O . .
+  . . . . . O X O .
+  . . . . . . . . .
+  . . . . . . . . .
+  . O . . . . . . .
+  O X X . . . . . .
+  . . . . . . . . .
+right G6
+
+play capture-edge
+from capture
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X . . . . . . . .
+  O X . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal capture
+
+play capture-three
+from capture
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X . . .
+  . . X O O O X . .
+  . . . X . X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal capture
+
+tap in-atari
+from atari
+board 9
+  . . . . . . . . .
+  . . . . . . O . .
+  . . X . . . . . .
+  . X O X . . . . .
+  . . . . . . . . .
+  . . . . . . X . .
+  . . . . . . O X .
+  . . . . . . . . .
+  . . . . . . . . .
+right C6
+
+play save
+from atari
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O O . . . .
+  . . O X X . . . .
+  . . . O O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal save
+
+play give-atari
+from atari
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . X
+  . . . . . . . . O
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal atari
+
+play connect
+from connect-and-cut
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O X . . .
+  . . . . X 1 . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+tap cut
+from connect-and-cut
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O . . . . .
+  . . . O . . . . .
+  . . . O X . . . .
+  . . . . O O O . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right D4
+
+play double-atari
+from double-atari
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . X . . .
+  . . . . 1 O . . .
+  . . . X O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz no-liberty
+from forbidden-moves
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O . . . .
+  . . . O a O . . .
+options 2
+answer 2
+
+play inside
+from forbidden-moves
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . X X .
+  . . . . . X O O X
+  . . . . . X O . O
+goal capture
+
+quiz ko-back
+from ko
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X O . . . .
+  . . X * X O . . .
+to-play white
+options 2
+answer 1
+
+play ko-take
+from ko
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O X . . .
+  . . . O . O X . .
+goal capture
+
+tap alive
+from two-eyes
+board 9
+  . X O . O X . X .
+  X X O . O X X X X
+  O O . . O O O O O
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right F9 H9 F8 G8 H8 J8
+
+play two-eyes
+from two-eyes
+board 9
+  . . . . O X . 1 .
+  . . . . O X X X X
+  . . . . . O O O O
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong G9 H9
+wrong J9 H9
+
+play kill
+from two-eyes
+board 9
+  . . . . . . . . .
+  X X . . . . . . .
+  O O X . . . . . .
+  . O X . . . . . .
+  1 O X . . . . . .
+  . O X . . . . . .
+  O O X . . . . . .
+  X X . . . . . . .
+  . . . . . . . . .
+wrong A6 A5
+wrong A4 A5
+
+play ladder
+from ladder
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . X . . .
+  . . . . 1 O X . .
+  . . . 5 4 2 X . .
+  . . . . . 3 . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong F5 E6
+
+quiz ladder-breaker
+from ladder
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . X . . .
+  . . . . . O X . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . W . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 2
+answer 2
+
+play net
+from net
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . . . O X . .
+  . . . . . . X . .
+  . . W . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line E4 E5 D5 F4 F3
+
+quiz count
+from territory
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X O O O O O O
+  . . X X X X X X X
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 3
+
+quiz dead-stone
+from territory
+options 3
+answer 3
+
+quiz order
+from first-moves
+options 3
+answer 2

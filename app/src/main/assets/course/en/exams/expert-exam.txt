@@ -1,0 +1,79 @@
+title: Expert exam
+about: Checks what the Expert level teaches: sente and gote in the endgame, the right use of thickness, and how a ko fight is decided.
+
+[sente]
+ask: What does it mean when a move is sente?
+1: It is the biggest move on the board
+2: Your opponent has to answer it, so you keep the initiative
+3: It is a move on the first line
+explain: A sente move threatens something your opponent cannot allow. The answer costs your opponent a move, and you are free to play elsewhere next. A move after which your opponent is free instead is gote.
+
+[order]
+ask: Which kind of endgame move should usually be played first?
+1: The biggest gote moves
+2: Your own sente moves
+3: The moves that are sente for both players
+explain: The moves that are sente for both players. Whoever gets there first gains points without losing a turn, so neither player can afford to wait. After them come your own sente moves, then reverse sente and the big gote moves, and the small gote moves last.
+
+[reverse]
+ask: Your opponent has a sente move left on the board. You play there first, and you end in gote. What have you played?
+1: A reverse sente move, worth about twice a plain gote move of the same size
+2: A plain gote move, worth what any gote move of that size is worth
+3: A wasted move
+explain: This is reverse sente. You made your points, and you also took away a move your opponent could have played for free. That is why it is worth about twice as much as a plain gote move of the same size.
+
+[hane-count]
+ask: The first line at the top is still open between the two walls. How many points better off is the player who gets to play there first?
+1: Two points
+2: Three points
+3: Four points
+explain: Two points. The player who pushes in first keeps one more point of the own territory, and the opponent has one point less than in the other result. One and one make two.
+
+[wall-use]
+ask: You have a strong wall that faces the centre. What is the best way to use it?
+1: Fence in territory right in front of it
+2: Drive your opponent's stones towards it and attack them
+3: Add one more stone to make it even stronger
+explain: Thickness is for attacking. A group that is driven along a strong wall gets neither territory nor eyes, and the moves that chase it build your position elsewhere. A stone right in front of your own wall is a wasted stone.
+
+[approach-far]
+ask: It is White's move. White wants to keep the top side from becoming Black's. Which point is better, a or b?
+1: a
+2: b
+explain: The point a. It approaches the corner far away from the wall, where White has room to settle. A stone at b would stand right in front of the wall with no room for a base, and Black would attack it at once. Keep away from thickness.
+
+[attack-side]
+ask: White has played the marked stone deep in front of Black's wall. It is Black's move. From which side should Black attack: a or b?
+1: a
+2: b
+explain: From b. It takes away White's room on the left, so the stone can only run towards the wall, and it builds Black's top left corner at the same time. A stone at a would stand in front of Black's own wall, where Black is strong already, and White would settle comfortably on the left.
+
+[cutting-wall]
+ask: A long wall has a cutting point in it. What does that mean?
+1: It is not thick: it is a target
+2: Nothing. A long wall is always strong
+3: It is thick as long as it faces the centre
+explain: A wall with a cutting point is not thickness. Your opponent can cut it and attack the halves, and then the wall earns nothing. Check your wall for weak points before you rely on it.
+
+[ko-threat]
+ask: What is a ko threat?
+1: Any move right next to the ko
+2: A move that captures the ko at once
+3: A move elsewhere that your opponent has to answer, so that you may take the ko back
+explain: After your opponent has taken a ko, you may not take it back at once. So you play a move elsewhere that threatens something bigger than the ko. If your opponent answers it, a move has been played in between, and you may capture the ko again.
+
+[ko-ignore]
+ask: Your opponent plays a ko threat that would cost you five points if you ignored it. Ending the ko would win you twelve points. What do you do?
+1: Answer the threat
+2: End the ko
+explain: End the ko. Compare the two sizes: what you lose if you ignore the threat, and what you win in the ko. Twelve is more than five, so you let your opponent carry out the threat.
+
+[ko-count]
+ask: What should you do before you start a ko fight?
+1: Play all your ataris at once, so that nothing is left hanging
+2: Count the ko threats of both players
+explain: Count the threats. A ko fight is won by the player who has more threats that are big enough. An atari played without need is a ko threat thrown away.
+
+[find-threat]
+ask: White has just taken the ko at the bottom, and Black's two marked stones are in atari. Black may not take the ko back at once: Black needs a ko threat. Tap the point where Black threatens something big.
+explain: The five white stones at the top right had only two liberties. Black's move on the edge is atari on all five, and White can hardly ignore that. When White has answered, Black may take the ko back.

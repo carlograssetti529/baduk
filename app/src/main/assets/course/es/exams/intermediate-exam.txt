@@ -1,0 +1,89 @@
+title: Examen de Intermedio
+about: Comprueba lo que enseña el nivel Intermedio: formas de ojo que viven y que mueren, ojos falsos, la retrocaptura, las carreras de captura, el seki y los principios de la apertura.
+
+[bent-three]
+ask: Juega Negro. Haz que el grupo de la esquina viva.
+explain: El espacio de Negro son tres puntos doblados alrededor de la esquina. El punto de la esquina toca a los otros dos, así que es el punto vital: una piedra negra ahí deja dos ojos separados. Si Blanco juega ahí primero, Negro solo consigue uno.
+
+[straight-four]
+ask: El grupo negro tiene cuatro puntos vacíos en fila. Le toca a Blanco. ¿Puede Blanco matar el grupo?
+1: Sí, con una jugada en uno de los puntos del medio
+2: No, el grupo ya está vivo tal como está
+explain: No. Cuatro puntos en fila tienen dos puntos centrales. Cuando Blanco ocupa uno, Negro ocupa el otro y tiene dos ojos. Por eso esta forma está viva sin jugar nada más, y Negro puede jugar en otro sitio.
+
+[pyramid]
+ask: Juega Negro. Mata el grupo blanco.
+explain: El espacio de Blanco son cuatro puntos en forma de T. El punto del medio toca a los otros tres. Con una piedra negra ahí, ninguna jugada blanca consigue dos ojos. Si Blanco ocupa ese punto, tiene en cambio tres ojos.
+
+[bulky-five]
+ask: Juega Negro. Mata el grupo blanco de la esquina.
+explain: Blanco tiene cinco puntos vacíos: un cuadrado de cuatro con uno más al lado. Uno de los cinco toca a tres de los otros, y ese es el punto vital. Después de la piedra negra ahí, Blanco solo puede hacer un ojo. Con cualquier otra jugada, Blanco ocupa ese punto y vive.
+
+[false-eye]
+ask: El grupo negro de arriba parece tener dos ojos, pero uno de ellos es falso. Toca el ojo falso.
+explain: La piedra negra del extremo izquierdo solo está unida a las demás a través de ese punto vacío. Cuando Blanco le da atari, Negro tiene que conectar ahí, y el ojo queda relleno. El otro ojo es de verdad: todas las piedras que lo rodean están conectadas con firmeza.
+
+[protect-eye]
+ask: Juega Blanco. El grupo blanco necesita dos ojos de verdad. Encuentra la jugada que lo asegura.
+explain: La piedra blanca del extremo izquierdo de la primera línea solo estaba unida a su grupo a través del ojo que tiene al lado. La jugada de Blanco la conecta con firmeza, así que ese ojo es de verdad, y con dos ojos de verdad Blanco está vivo. Si Negro juega en ese punto, el ojo se vuelve falso y Blanco muere.
+
+[diagonals]
+ask: Un ojo en el centro del tablero tiene cuatro puntos en diagonal a su lado. ¿Cuántos necesita tu rival para que el ojo sea falso?
+1: Uno
+2: Dos
+3: Tres
+explain: Dos. En el centro del tablero, el dueño del ojo necesita tres de los cuatro puntos diagonales. En el borde un ojo solo tiene dos de esos puntos y necesita los dos, y en la esquina decide el único que hay.
+
+[snapback]
+ask: Juega Negro. Captura las dos piedras blancas marcadas.
+explain: Negro entrega primero una piedra en el borde. Blanco puede capturarla, pero entonces a las tres piedras blancas les queda una sola libertad: el punto donde estaba la piedra negra. Negro vuelve a jugar ahí y se lleva las tres. Esto es una retrocaptura. Un atari por el otro lado solo dejaría que Blanco conectara.
+
+[snapback-count]
+ask: Negro sacrifica una piedra en a, y Blanco la captura. ¿Cuántas piedras blancas puede capturar Negro después?
+1: Una
+2: Dos
+3: Tres
+explain: Tres. Para capturar la piedra de a, Blanco tiene que jugar justo a su lado. Después, las dos piedras marcadas y la nueva forman un solo grupo con una única libertad: el propio punto a. Negro vuelve a jugar ahí y se lleva las tres. Eso es la retrocaptura.
+
+[race-count]
+ask: Los dos grupos del centro están en una carrera de captura. Le toca a Blanco. ¿Quién gana?
+1: Blanco, que juega primero
+2: Negro
+3: Nadie: acaba en seki
+explain: Negro. Cuenta las libertades: el grupo de Blanco tiene dos y el de Negro tiene tres. Blanco quita una, Negro quita una, Blanco quita otra, y entonces Negro captura. Jugar primero no basta cuando tienes una libertad menos.
+
+[race-shared]
+ask: Juega Negro. Los dos grupos del centro están en una carrera de captura y comparten la libertad de a. Gana la carrera.
+explain: Cada grupo tenía tres libertades propias por fuera, y los dos compartían el punto a. Rellenar una libertad compartida le quita también una libertad a tu propio grupo. Por eso Negro rellena primero las libertades de fuera de Blanco y juega a al final, como jugada de captura.
+
+[seki-move]
+ask: Le toca a Blanco. ¿Dónde debería jugar?
+1: En a
+2: En b
+3: En otro sitio del tablero
+explain: En otro sitio. Los dos grupos del centro comparten sus dos únicas libertades, a y b. Quien juega en una de ellas pone su propio grupo en atari, y el otro jugador lo captura. Esto es un seki: nadie lo toca, y los dos grupos viven.
+
+[seki-points]
+ask: La partida termina con un seki en el tablero. ¿Para quién son los puntos vacíos que hay entre los dos grupos?
+1: Para nadie
+2: Para el jugador que jugó el último
+3: Cada jugador se lleva la mitad
+explain: Para nadie. Las piedras de un seki se quedan en el tablero y no son prisioneras, y los puntos vacíos que hay entre ellas no cuentan para ningún bando.
+
+[lines]
+ask: En la apertura, ¿qué línea se llama la línea del territorio?
+1: La segunda línea
+2: La tercera línea
+3: La cuarta línea
+explain: La tercera línea. Una piedra ahí sujeta con seguridad el territorio que tiene debajo. La cuarta línea es la línea de la influencia: llega más lejos hacia el centro, pero el rival puede colarse por debajo. La segunda línea es demasiado baja para la apertura.
+
+[urgent]
+ask: Es la apertura. Un grupo de tu rival en el lado no tiene base, y puedes atacarlo. También hay un punto grande libre en otra parte. ¿Qué suele ser mejor?
+1: El ataque: lo urgente va antes que lo grande
+2: El punto grande: primero el territorio
+3: Una jugada en el centro
+explain: El ataque. Un grupo sin base tiene que huir, y mientras lo persigues ganas territorio y fuerza con cada jugada. El punto grande puede esperar. Lo urgente va antes que lo grande.
+
+[enclose]
+ask: Juega Negro. Asegura la esquina con un cierre.
+explain: Un cierre es una segunda piedra a dos o tres líneas de la primera a lo largo del lado, en la tercera o la cuarta línea. Las dos piedras sujetan juntas la esquina y miran hacia los dos lados.

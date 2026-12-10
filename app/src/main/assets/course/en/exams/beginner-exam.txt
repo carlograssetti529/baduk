@@ -1,0 +1,126 @@
+title: Beginner exam
+about: Checks everything the Beginner level teaches: liberties and capturing, the special rules, two eyes, ladders and nets, and counting the game.
+
+[points]
+ask: Where are the stones placed?
+1: On the points where two lines cross
+2: Inside the squares, like chess pieces
+3: Anywhere on a line
+explain: On the points where lines cross. That includes the points on the edge and in the corners. A stone stays where it was placed, unless it is captured.
+
+[side-liberties]
+ask: How many liberties does the black stone on the edge have?
+1: Two
+2: Three
+3: Four
+explain: Three. A stone on the edge has one neighbouring point less than a stone in the middle: beyond the edge there is nothing.
+
+[edge-pair]
+ask: How many liberties do these two black stones have together?
+1: Four
+2: Five
+3: Six
+explain: Four. Stones that touch share their liberties: one point above the pair, one below it, and one beside each stone. In the middle of the board the same pair would have six.
+
+[fewest]
+ask: There are three black groups on the board. Tap a stone of the group with the fewest liberties.
+explain: The black stone between the three white stones has one liberty left: the point below it. The single stone at the top has four liberties, and so have the two stones at the bottom left.
+
+[capture-edge]
+ask: Black to play. Capture the white stone.
+explain: The white stone on the edge had one liberty left, the point below it. A black stone there takes that last liberty, and the white stone comes off the board.
+
+[capture-three]
+ask: Black to play. Capture the three white stones.
+explain: The three stones are one group, and the group had a single liberty left: the point below its middle stone. Stones that are connected are captured together.
+
+[in-atari]
+ask: One white stone is in atari. Tap it.
+explain: Atari means: one liberty left. The white stone with black stones on three sides has only the point below it. The white stone at the bottom right still has two liberties, and the one at the top has four.
+
+[save]
+ask: Black's two stones are in atari. Save them.
+explain: The two stones had one liberty left, the point to their right. By extending there the group grows to three stones with three liberties. For the moment it is safe.
+
+[give-atari]
+ask: Black to play. Put the white stone in atari.
+explain: The white stone on the edge had two liberties: the point beside it and the point below it. A black stone on either of them leaves it with one, and that is atari.
+
+[connect]
+ask: White threatens to cut Black's two stones apart. Connect them.
+explain: The two black stones only touched at a corner. The empty point next to both of them was the cutting point. With a black stone there, the three stones are one group and cannot be separated.
+
+[cut]
+ask: White's stones are not connected yet. Tap the point where Black cuts them apart.
+explain: The upper white stones and the lower ones touch only at a corner. One of the two points beside that corner is Black's already. A black stone on the other one separates White into two groups, and each of them has to look after itself.
+
+[double-atari]
+ask: Black to play. Find the move that puts two white stones in atari at the same time.
+explain: The black stone takes a liberty from both white stones at once, and each has only one left. White can save one of them, and Black captures the other. That is a double atari.
+
+[no-liberty]
+ask: May Black play at a?
+1: Yes
+2: No
+explain: No. A black stone at a would have no liberty, and it would not capture anything. Such a move is forbidden.
+
+[inside]
+ask: Black to play. Capture white stones.
+explain: The empty point between the white stones looks forbidden: a black stone has no liberty there. But the move takes the last liberty of the white stones. They come off the board first, and then the black stone has liberties. A move that captures is allowed even on a point without liberties.
+
+[ko-back]
+ask: Black has just captured a white stone. It stood on the ringed point. What may White do now?
+1: Play somewhere else first, and capture back after that
+2: Capture back at once on the ringed point
+explain: This is a ko: capturing back at once would bring the very same position again, so the rule forbids it. White has to play one move somewhere else first. After that White may capture.
+
+[ko-take]
+ask: Black to play. Capture a white stone.
+explain: The white stone on the first line had one liberty, and Black took it. The black stone that captured has only one liberty itself, and White could take it on the very same point: this shape is a ko. White may not capture back at once, though. First White has to play somewhere else.
+
+[alive]
+ask: Black has two groups at the top. One is alive, the other can be captured. Tap a stone of the group that is alive.
+explain: The group on the right has two separate eyes. White can never play on both of them at once, so the group cannot be captured. The group on the left has only one eye and no other liberty: White plays into the eye and takes all three stones.
+
+[two-eyes]
+ask: Black to play. Make the group alive.
+explain: The group had three empty points in a row. The middle one is the vital point: a black stone there splits the space into two separate eyes. Any other move lets White take the middle, and then one eye is all Black can get.
+
+[kill]
+ask: Black to play. Stop the white group from making two eyes.
+explain: White's space is three points in a row along the edge, and the middle point decides everything. With a black stone on it, White can no longer split the space into two eyes, and the group is dead. If White gets the middle, White lives.
+
+[ladder]
+ask: Black to play. Catch the white stone in a ladder: play Black's first three moves.
+explain: Each black move is atari from the side where White wants to run. White can extend, but only to two liberties, and the next atari takes one away again. The stones run in a zigzag to the edge and are captured there.
+
+[ladder-breaker]
+ask: Black wants to catch the upper white stone in a ladder. The marked white stone is waiting further down. Does the ladder work?
+1: Yes
+2: No
+explain: No. The zigzag of the ladder runs straight to the marked stone. When the fleeing stones reach it they connect, and then they have too many liberties to be caught. Black's chasing stones are left behind with cutting points. Read a ladder to its end before you start it.
+
+[net]
+ask: Black wants to capture the upper white stone. A ladder does not work: the marked stone would break it. Find the other way, and play it out.
+explain: The first black move is not an atari. It closes the door one step away: a net. Whichever way White pushes, Black blocks, and the white stones run out of liberties inside the net.
+
+[count]
+ask: The game is over. How many points of territory does White have?
+1: 14
+2: 18
+3: 23
+explain: 23. White owns the two full rows at the top, nine points each, and five more empty points in the row below them. Territory is counted point by point: every empty point that only one colour surrounds.
+
+[dead-stone]
+ask: The game is over. A single white stone still stands inside Black's territory. It cannot make two eyes, and it cannot get out. What happens to it?
+1: It stays, and White gets a point for it
+2: The game goes on until Black has captured it
+3: It is dead: it is taken off the board as a prisoner
+explain: Stones that cannot avoid capture are dead. When the game is over they are simply taken off the board and count as prisoners. Black does not have to spend moves on capturing them.
+
+[order]
+ask: The board is empty. In which order do good players usually take the big points?
+1: The centre, then the sides, then the corners
+2: The corners, then the sides, then the centre
+3: The sides, then the corners, then the centre
+explain: Corners first. In a corner two edges already help to fence in territory, on the side one edge helps, and in the centre none. That is why the first moves of a game go to the corners.

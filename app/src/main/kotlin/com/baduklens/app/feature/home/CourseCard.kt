@@ -43,8 +43,13 @@ internal fun CourseCard(state: HomeUiState, actions: HomeActions, modifier: Modi
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             CardTitle()
             when {
-                state.status == HomeStatus.CHOOSE_LEVEL -> LevelChoices(state.levels, actions.onLevel)
-                state.place != null -> Place(state.place, actions)
+                state.status == HomeStatus.CHOOSE_LEVEL -> {
+                    LevelChoices(state.levels, actions.onLevel)
+                    if (state.hasLevelTest) {
+                        TextButton(onClick = actions.onLevelTest) { Text(stringResource(R.string.home_level_test_offer)) }
+                    }
+                }
+                state.place != null -> Place(state.place, state.hasLevelTest, actions)
                 else -> Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             }
         }
@@ -63,7 +68,7 @@ private fun CardTitle() {
 /** The learner's level with their progress in it, and the next lesson with the button that opens it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Place(place: LearnerPlace, actions: HomeActions) {
+private fun Place(place: LearnerPlace, hasLevelTest: Boolean, actions: HomeActions) {
     Text(place.levelName, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
     ProgressLine(place.done, place.total, stringResource(R.string.learn_progress, place.done, place.total))
 
@@ -89,5 +94,6 @@ private fun Place(place: LearnerPlace, actions: HomeActions) {
             Text(stringResource(if (place.done > 0) R.string.home_continue else R.string.home_start))
         }
         TextButton(onClick = actions.onLearn) { Text(stringResource(R.string.home_all_lessons)) }
+        if (hasLevelTest) TextButton(onClick = actions.onLevelTest) { Text(stringResource(R.string.home_level_test)) }
     }
 }

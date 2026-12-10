@@ -1,0 +1,126 @@
+title: Examen de Principiante
+about: Comprueba todo lo que enseña el nivel Principiante: libertades y capturas, las reglas especiales, los dos ojos, escaleras y redes, y el recuento de la partida.
+
+[points]
+ask: ¿Dónde se colocan las piedras?
+1: En los puntos donde se cruzan dos líneas
+2: Dentro de las casillas, como las piezas de ajedrez
+3: En cualquier parte de una línea
+explain: En los puntos donde se cruzan las líneas. También cuentan los puntos del borde y de las esquinas. Una piedra se queda donde se colocó, salvo que la capturen.
+
+[side-liberties]
+ask: ¿Cuántas libertades tiene la piedra negra del borde?
+1: Dos
+2: Tres
+3: Cuatro
+explain: Tres. Una piedra en el borde tiene un punto vecino menos que una piedra en el centro: más allá del borde no hay nada.
+
+[edge-pair]
+ask: ¿Cuántas libertades tienen estas dos piedras negras juntas?
+1: Cuatro
+2: Cinco
+3: Seis
+explain: Cuatro. Las piedras que se tocan comparten sus libertades: un punto encima de la pareja, otro debajo y uno al lado de cada piedra. En el centro del tablero la misma pareja tendría seis.
+
+[fewest]
+ask: Hay tres grupos negros en el tablero. Toca una piedra del grupo que tiene menos libertades.
+explain: A la piedra negra que está entre las tres blancas le queda una sola libertad: el punto de debajo. La piedra suelta de arriba tiene cuatro libertades, y las dos piedras de abajo a la izquierda también.
+
+[capture-edge]
+ask: Juega Negro. Captura la piedra blanca.
+explain: A la piedra blanca del borde le quedaba una libertad, el punto de debajo. Una piedra negra ahí le quita esa última libertad, y la piedra blanca sale del tablero.
+
+[capture-three]
+ask: Juega Negro. Captura las tres piedras blancas.
+explain: Las tres piedras forman un grupo, y al grupo le quedaba una sola libertad: el punto bajo su piedra central. Las piedras conectadas se capturan juntas.
+
+[in-atari]
+ask: Una piedra blanca está en atari. Tócala.
+explain: Atari significa que queda una sola libertad. A la piedra blanca que tiene piedras negras en tres lados solo le queda el punto de debajo. La piedra blanca de abajo a la derecha todavía tiene dos libertades, y la de arriba tiene cuatro.
+
+[save]
+ask: Las dos piedras de Negro están en atari. Sálvalas.
+explain: A las dos piedras les quedaba una libertad, el punto a su derecha. Al extender ahí, el grupo pasa a tener tres piedras y tres libertades. Por ahora está a salvo.
+
+[give-atari]
+ask: Juega Negro. Pon la piedra blanca en atari.
+explain: La piedra blanca del borde tenía dos libertades: el punto de al lado y el de debajo. Una piedra negra en cualquiera de los dos la deja con una sola, y eso es atari.
+
+[connect]
+ask: Blanco amenaza con cortar las dos piedras de Negro. Conéctalas.
+explain: Las dos piedras negras solo se tocaban en diagonal. El punto vacío vecino de ambas era el punto de corte. Con una piedra negra ahí, las tres forman un solo grupo y ya no se pueden separar.
+
+[cut]
+ask: Las piedras de Blanco todavía no están conectadas. Toca el punto donde Negro las corta.
+explain: Las piedras blancas de arriba y las de abajo solo se tocan en diagonal. Uno de los dos puntos junto a esa diagonal ya es de Negro. Una piedra negra en el otro separa a Blanco en dos grupos, y cada uno tendrá que valerse por sí mismo.
+
+[double-atari]
+ask: Juega Negro. Encuentra la jugada que pone dos piedras blancas en atari al mismo tiempo.
+explain: La piedra negra quita una libertad a las dos piedras blancas a la vez, y a cada una le queda solo una. Blanco puede salvar una, y Negro captura la otra. Eso es un doble atari.
+
+[no-liberty]
+ask: ¿Puede Negro jugar en a?
+1: Sí
+2: No
+explain: No. Una piedra negra en a no tendría ninguna libertad y no capturaría nada. Esa jugada está prohibida.
+
+[inside]
+ask: Juega Negro. Captura piedras blancas.
+explain: El punto vacío entre las piedras blancas parece prohibido: una piedra negra no tiene ahí ninguna libertad. Pero la jugada quita la última libertad a las piedras blancas. Primero salen ellas del tablero, y entonces la piedra negra sí tiene libertades. Una jugada que captura está permitida incluso en un punto sin libertades.
+
+[ko-back]
+ask: Negro acaba de capturar una piedra blanca. Estaba en el punto del anillo. ¿Qué puede hacer Blanco ahora?
+1: Jugar antes en otro sitio, y volver a capturar después
+2: Volver a capturar enseguida en el punto del anillo
+explain: Esto es un ko: volver a capturar enseguida repetiría exactamente la misma posición, y la regla lo prohíbe. Blanco tiene que jugar antes en otro sitio. Después sí puede capturar.
+
+[ko-take]
+ask: Juega Negro. Captura una piedra blanca.
+explain: La piedra blanca de la primera línea tenía una libertad, y Negro se la quitó. La piedra negra que captura tiene a su vez una sola libertad, y Blanco podría capturarla en ese mismo punto: esta forma es un ko. Pero Blanco no puede volver a capturar enseguida. Antes tiene que jugar en otro sitio.
+
+[alive]
+ask: Negro tiene dos grupos arriba. Uno está vivo y el otro puede ser capturado. Toca una piedra del grupo que está vivo.
+explain: El grupo de la derecha tiene dos ojos separados. Blanco nunca puede jugar en los dos a la vez, así que el grupo no puede ser capturado. El grupo de la izquierda tiene un solo ojo y ninguna otra libertad: Blanco juega dentro del ojo y se lleva las tres piedras.
+
+[two-eyes]
+ask: Juega Negro. Haz que el grupo viva.
+explain: El grupo tenía tres puntos vacíos en fila. El del medio es el punto vital: una piedra negra ahí divide el espacio en dos ojos separados. Con cualquier otra jugada Blanco ocupa el medio, y Negro ya solo consigue un ojo.
+
+[kill]
+ask: Juega Negro. Impide que el grupo blanco haga dos ojos.
+explain: El espacio de Blanco son tres puntos en fila a lo largo del borde, y el punto del medio lo decide todo. Con una piedra negra ahí, Blanco ya no puede dividir el espacio en dos ojos, y el grupo está muerto. Si Blanco ocupa el medio, vive.
+
+[ladder]
+ask: Juega Negro. Atrapa la piedra blanca en una escalera: juega las tres primeras jugadas de Negro.
+explain: Cada jugada negra es atari por el lado hacia el que Blanco quiere huir. Blanco puede extender, pero solo llega a dos libertades, y el siguiente atari le vuelve a quitar una. Las piedras huyen en zigzag hasta el borde y allí son capturadas.
+
+[ladder-breaker]
+ask: Negro quiere atrapar la piedra blanca de arriba en una escalera. La piedra blanca marcada espera más abajo. ¿Funciona la escalera?
+1: Sí
+2: No
+explain: No. El zigzag de la escalera va directo hacia la piedra marcada. Cuando las piedras que huyen llegan a ella, se conectan, y entonces tienen demasiadas libertades para ser atrapadas. Las piedras negras que perseguían se quedan atrás, llenas de puntos de corte. Lee una escalera hasta el final antes de empezarla.
+
+[net]
+ask: Negro quiere capturar la piedra blanca de arriba. La escalera no funciona: la piedra marcada la rompería. Encuentra la otra forma y juégala hasta el final.
+explain: La primera jugada negra no es un atari. Cierra la puerta a un paso de distancia: una red. Empuje Blanco por donde empuje, Negro bloquea, y las piedras blancas se quedan sin libertades dentro de la red.
+
+[count]
+ask: La partida ha terminado. ¿Cuántos puntos de territorio tiene Blanco?
+1: 14
+2: 18
+3: 23
+explain: 23. Blanco tiene las dos filas completas de arriba, de nueve puntos cada una, y cinco puntos vacíos más en la fila siguiente. El territorio se cuenta punto por punto: cada punto vacío rodeado por un solo color.
+
+[dead-stone]
+ask: La partida ha terminado. Queda una piedra blanca suelta dentro del territorio de Negro. No puede hacer dos ojos ni salir. ¿Qué pasa con ella?
+1: Se queda, y Blanco recibe un punto por ella
+2: La partida sigue hasta que Negro la capture
+3: Está muerta: se retira del tablero como prisionera
+explain: Las piedras que no pueden evitar la captura están muertas. Cuando la partida termina, simplemente se retiran del tablero y cuentan como prisioneras. Negro no tiene que gastar jugadas en capturarlas.
+
+[order]
+ask: El tablero está vacío. ¿En qué orden suelen ocupar los buenos jugadores los puntos grandes?
+1: El centro, después los lados, después las esquinas
+2: Las esquinas, después los lados, después el centro
+3: Los lados, después las esquinas, después el centro
+explain: Primero las esquinas. En una esquina dos bordes ayudan ya a cercar territorio, en el lado ayuda uno, y en el centro ninguno. Por eso las primeras jugadas de una partida van a las esquinas.

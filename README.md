@@ -15,6 +15,11 @@ right stone, or choose an answer. Every answer is explained, right or wrong. The
 what is done and offers the next lesson. Now 24 lessons with 73 exercises; a lesson is a few
 text files, so adding one needs no programming ([docs/COURSE.md](docs/COURSE.md)).
 
+**Exams** - every level ends with an exam: questions picked at random, one try each, the solution
+explained after every answer, and at the end the score and the lessons to look at again. A
+**level test** on the home screen asks questions of every level, easiest first, and tells a new
+user where to start. Now 64 exam questions.
+
 **Analyse your own games:**
 
 1. **Scan** - take a photo of a board (or pick one from the gallery, or share one from another app).

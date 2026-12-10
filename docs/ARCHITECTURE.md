@@ -22,7 +22,9 @@
 
 ```
 home ─┬─> lesson                 the next lesson, step by step
-      ├─> learn ──> lesson       the lessons of a level
+      ├─> learn ─┬─> lesson      the lessons of a level
+      │          └─> exam        the exam at the end of the level
+      ├─> exam                   the level test: "which level fits me?"
       ├─> scan ──> analysis      a board from a photo, then the engine's advice
       ├─> analysis ──> scan      the board set up by hand; the camera is one tap away
       └─> settings ──> about
@@ -47,6 +49,23 @@ button leads where.
 4. After the last step `ProgressRepository` stores the lesson as done (a DataStore file of its
    own, "course"). `CoursePath` works out from that which lesson comes next; the home screen
    and the list of lessons show it.
+
+**... an exam is sat** (`app/feature/exam`, `app/data/course`, `core/course`)
+
+1. An exam is text files too: `assets/course/exams/<exam>.exam` holds the questions, written like
+   the steps of a lesson, and `<language>/exams/<exam>.txt` their words ([COURSE.md](COURSE.md),
+   "Exams"). `ExamPapers` turns the exam's id into an `ExamPaper`: which questions there are, how
+   many a sitting asks and what passes. For the id `level-test` it builds a paper from the exams
+   of all levels.
+2. "Start" makes an `ExamSession` from the paper and a random seed: the questions of this
+   sitting, in their order. The seed is kept in the screen's saved state, so a sitting the system
+   interrupts goes on with the same questions (`ExamPaper.resume`).
+3. Every tap goes to the session. A question has one try; the session notes right or wrong, and
+   `ExamUi` shows the solution with the exam's explanation. A question is drawn by the parts of
+   the lesson screen (`StepLayouts.kt`), because it *is* a step.
+4. After the last question `ExamOutcomes` works out the result: the score, passed or not, and the
+   lessons of the wrong answers. `ProgressRepository.saveExam` keeps the best sitting. The level
+   test stores nothing; it names a level, and "Start at this level" makes that the learner's level.
 
 **... a photo is scanned** (`app/feature/scan`, `vision`)
 
@@ -103,6 +122,11 @@ button leads where.
 | when a step counts as solved, what "Try again" and "Show the answer" do | `app/.../feature/lesson/LessonSession.kt` |
 | what is drawn on a lesson's board | `app/.../feature/lesson/LessonBoard.kt` |
 | which lesson comes next, how progress is stored | `app/.../data/course/CoursePath.kt`, `DataStoreProgressRepository.kt` |
+| an exam question, how many questions a sitting asks, the pass mark | `app/src/main/assets/course/exams/` and `<language>/exams/` - text files, no code. [COURSE.md](COURSE.md), "Exams" |
+| what an answer in an exam does ("one try", "I don't know"), when a sitting is over | `app/.../feature/exam/ExamSession.kt` |
+| how the level test is put together, how many of 5 answers lead to the next level | `app/.../feature/exam/ExamPaper.kt` (`ExamPapers`) |
+| the result page of an exam, the lessons it sends the learner back to | `app/.../feature/exam/ExamOutcome.kt`, `ExamResultView.kt`, `ExamRepeatList.kt` |
+| how an exam file is read | `core/.../course/Exam.kt`; the checks: `ExamChecks.kt` |
 | the home screen, the question "where do you want to start?" | `app/.../feature/home/` |
 | the list of lessons | `app/.../feature/learn/` |
 | how a lesson file is read, a new kind of step | `core/.../course/` (`LessonParser.kt`, `StepDraft.kt`, `DiagramParser.kt`); the checks: `LessonChecks.kt` |
@@ -157,7 +181,7 @@ Every screen under `feature/` has the same parts:
 Because drawing code only gets plain data, most logic can be tested without a phone.
 
 Where building the state takes more than a few lines, it has a file of its own without any
-Android in it (`LessonUi.kt`, `HomeUi.kt`, `LearnUi.kt`, `BoardMarks.kt`), and that file has the tests.
+Android in it (`LessonUi.kt`, `HomeUi.kt`, `LearnUi.kt`, `ExamUi.kt`, `BoardMarks.kt`), and that file has the tests.
 
 ## Languages
 
@@ -218,7 +242,7 @@ and the engine's own words after a failure. A failure is first said in the user'
 | core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
-| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next |
+| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts
 and the screens themselves are tested by hand on a phone or an emulator.

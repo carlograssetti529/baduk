@@ -10,6 +10,8 @@ class HomeActions(
     val onOpenLesson: (String) -> Unit = {},
     /** Opens the list of all lessons. */
     val onLearn: () -> Unit = {},
+    /** Opens the level test. */
+    val onLevelTest: () -> Unit = {},
     /** Opens the camera, to read a board from a photo. */
     val onScan: () -> Unit = {},
     /** Opens the board with the engine's advice. */

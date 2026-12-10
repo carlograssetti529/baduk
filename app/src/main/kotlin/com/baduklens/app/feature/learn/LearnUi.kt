@@ -35,6 +35,13 @@ internal object LearnUi {
             done = CoursePath.doneIn(shown, progress),
             total = shown.lessonIds.size,
             chapters = chapters,
+            exam = shown.exam?.let { examRow(course, it, language, progress) },
         )
+    }
+
+    private suspend fun examRow(course: CourseRepository, id: String, language: String, progress: CourseProgress): ExamRow? {
+        val exam = course.exam(id) ?: return null
+        val texts = course.examTexts(id, language)
+        return ExamRow(id, texts?.title ?: id, texts?.about.orEmpty(), exam.asked, exam.neededOf(exam.asked), progress.exams[id])
     }
 }

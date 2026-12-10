@@ -1,5 +1,6 @@
 package com.baduklens.app.navigation
 
+import com.baduklens.app.feature.exam.ExamViewModel
 import com.baduklens.app.feature.lesson.LessonViewModel
 
 /** The names of the app's screens inside the navigation graph. */
@@ -12,6 +13,9 @@ internal object Routes {
 
     /** One lesson. Open it with [lesson]. */
     const val LESSON = "lesson/{${LessonViewModel.LESSON_ID}}"
+
+    /** An exam: the test at the end of a level, or the level test. Open it with [exam]. */
+    const val EXAM = "exam/{${ExamViewModel.EXAM_ID}}"
 
     /** The board and the engine's advice. */
     const val ANALYSIS = "analysis"
@@ -26,4 +30,7 @@ internal object Routes {
 
     /** The route of the lesson with this id (the ids are those of `assets/course/index.txt`). */
     fun lesson(id: String): String = "lesson/$id"
+
+    /** The route of the exam with this id (see `assets/course/index.txt`), or of the level test. */
+    fun exam(id: String): String = "exam/$id"
 }

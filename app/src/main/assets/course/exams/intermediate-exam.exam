@@ -1,0 +1,214 @@
+# The exam at the end of the Intermediate level. How to write an exam: docs/COURSE.md.
+
+exam intermediate-exam
+ask 10
+pass 80
+
+play bent-three
+from eye-shapes
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . O O
+  . . . . . . O X X
+  . . . . . O X X .
+  . . . . . O X . 1
+wrong J2 J1
+wrong H1 J1
+
+quiz straight-four
+from eye-shapes
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O O O . . .
+  X X X X X X O . .
+  X . . . . X O . .
+to-play white
+options 2
+answer 2
+
+play pyramid
+from eye-shapes
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X . . . . .
+  X O O O X . . . .
+  O O . O O X . . .
+  O . 1 . O X . . .
+wrong B1 C1
+wrong D1 C1
+wrong C2 C1
+
+play bulky-five
+from eye-shapes
+board 9
+  . . . . X O . 1 .
+  . . . . X O O . .
+  . . . . . X O O O
+  . . . . . . X X X
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong J9 H9
+wrong J8 H9
+wrong H8 H9
+wrong G9 H9
+
+tap false-eye
+from false-eyes
+board 9
+  . . . X . X . X O
+  . . O O X X X X O
+  . . . O O O O O O
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E9
+
+play protect-eye
+from false-eyes
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X X X X X X
+  . . X 1 O O O O X
+  . . . O . O . O X
+to-play white
+wrong C1 D2
+
+quiz diagonals
+from false-eyes
+options 3
+answer 2
+
+play snapback
+from snapback
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . X X X
+  . . . . . . X W .
+  . . . . . . X W .
+  . . . . . . X X O
+  . . . . . . . O O
+  . . . . . . . O .
+  . . . . . . . . .
+line J5 J6 J5
+wrong J6 J5
+
+quiz snapback-count
+from snapback
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X W W X . .
+  . . . X . a O . .
+  . . . . X O . . .
+  . . . . . . . . .
+options 3
+answer 3
+
+quiz race-count
+from capturing-races
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X . O O
+  X . O O X X . O O
+  X . O O X X . O O
+to-play white
+options 3
+answer 2
+
+play race-shared
+from capturing-races
+board 9
+  X . O O X X . O O
+  X . O O a X . O O
+  X . O O X X . O O
+  X X X X O O O O O
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line B7 G7 B8 G8 B9 G9 a
+line B7 G7 B9 G8 B8 G9 a
+line B8 G7 B7 G8 B9 G9 a
+line B8 G7 B9 G8 B7 G9 a
+line B9 G7 B7 G8 B8 G9 a
+line B9 G7 B8 G8 B7 G9 a
+wrong a G7
+
+quiz seki-move
+from seki
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O O X X X X
+  O O O X X O O X X
+  O O O X a O O X X
+  O O O X b O O X X
+to-play white
+options 3
+answer 3
+
+quiz seki-points
+from seki
+options 3
+answer 1
+
+quiz lines
+from opening-principles
+options 3
+answer 2
+
+quiz urgent
+from opening-principles
+options 3
+answer 1
+
+play enclose
+from opening-principles
+board 19 bottom-left 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E3 F3 E4 F4

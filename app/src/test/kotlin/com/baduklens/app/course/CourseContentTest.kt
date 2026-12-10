@@ -1,12 +1,10 @@
 package com.baduklens.app.course
 
 import com.baduklens.app.TextFiles
-import com.baduklens.app.data.AppLanguage
 import com.baduklens.core.course.CourseLevel
 import com.baduklens.core.course.CourseLibrary
 import com.baduklens.core.course.LessonChecks
 import java.io.File
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -21,13 +19,10 @@ import org.junit.Test
  */
 class CourseContentTest {
 
-    /** Unit tests run in the module's folder. */
-    private val folder = File("src/main/assets/course")
-    private val library = CourseLibrary { path -> File(folder, path).takeIf { it.isFile }?.readText() }
+    private val folder = CourseSource.folder
+    private val library = CourseSource.library()
     private val outline = library.outline()
-
-    /** The course speaks the languages of the app: "en", "es", "ko". */
-    private val languages = AppLanguage.entries.mapNotNull { it.tag }.map { Locale.forLanguageTag(it).language }
+    private val languages = CourseSource.languages
 
     @Test
     fun `every lesson of the table of contents is there and can be played by the rules`() {
@@ -98,6 +93,10 @@ class CourseContentTest {
             val level = outline.levelOf(id)!!
             known += CourseLibrary.lessonPath(level, id)
             languages.forEach { known += CourseLibrary.textsPath(it, level, id) }
+        }
+        for (id in outline.examIds) {
+            known += CourseLibrary.examPath(id)
+            languages.forEach { known += CourseLibrary.examTextsPath(it, id) }
         }
         val found = folder.walkTopDown().filter { it.isFile }.map { it.relativeTo(folder).invariantSeparatorsPath }.toSet()
         assertEquals("files the table of contents does not know", emptySet<String>(), found - known)

@@ -9,6 +9,8 @@ data class HomeUiState(
     val levels: List<LevelOffer> = emptyList(),
     /** Where the learner stands; `null` until they have chosen a level. */
     val place: LearnerPlace? = null,
+    /** The course has exams, so the learner can have their level tested. */
+    val hasLevelTest: Boolean = false,
 )
 
 enum class HomeStatus {

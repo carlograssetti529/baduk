@@ -1,0 +1,89 @@
+title: Intermediate exam
+about: Checks what the Intermediate level teaches: eye shapes that live and die, false eyes, the snapback, capturing races, seki, and the principles of the opening.
+
+[bent-three]
+ask: Black to play. Make the group in the corner alive.
+explain: Black's space is three points bent around the corner. The corner point touches both of the others, so it is the vital point: a black stone there leaves two separate eyes. If White plays there first, Black gets only one.
+
+[straight-four]
+ask: Black's group has four empty points in a row. It is White's turn. Can White kill the group?
+1: Yes, with a move on one of the middle points
+2: No, the group is alive as it stands
+explain: No. Four points in a row have two middle points. When White takes one of them, Black takes the other and has two eyes. So this shape is alive without another move, and Black can play elsewhere.
+
+[pyramid]
+ask: Black to play. Kill the white group.
+explain: White's space is four points in the shape of a T. The point in the middle touches all three others. With a black stone on it, no white move makes two eyes. If White gets that point, White has three eyes instead.
+
+[bulky-five]
+ask: Black to play. Kill the white group in the corner.
+explain: White has five empty points: a square of four with one more beside it. One of the five touches three of the others, and that is the vital point. After Black's stone there White can make only one eye. Anywhere else, White takes that point and lives.
+
+[false-eye]
+ask: Black's group at the top seems to have two eyes, but one of them is false. Tap the false eye.
+explain: The black stone on the far left is joined to the others only through that empty point. When White gives atari to the stone, Black has to connect there, and the eye is filled. The other eye is real: all the stones around it are solidly connected.
+
+[protect-eye]
+ask: White to play. The white group needs two real eyes. Find the move that makes it safe.
+explain: The white stone at the left end of the first line was joined to its group only through the eye next to it. White's move connects it solidly, so that eye is real, and with two real eyes White is alive. If Black plays on that point instead, the eye becomes false and White dies.
+
+[diagonals]
+ask: An eye in the middle of the board has four points diagonally next to it. How many of them does your opponent need to make the eye false?
+1: One
+2: Two
+3: Three
+explain: Two. In the middle of the board the owner of an eye needs three of the four diagonal points. On the edge an eye has only two such points and needs both, and in the corner the single one decides.
+
+[snapback]
+ask: Black to play. Capture the two marked white stones.
+explain: Black first gives up a stone on the edge. White can capture it, but then the three white stones have one liberty left: the point where the black stone stood. Black plays there again and takes all three. This is a snapback. An atari from the other side would only let White connect.
+
+[snapback-count]
+ask: Black throws in a stone at a, and White captures it. How many white stones can Black capture then?
+1: One
+2: Two
+3: Three
+explain: Three. To take the stone at a, White has to play right beside it. After that the two marked stones and the new one form one group with a single liberty: the point a itself. Black plays there again and takes all three. That is the snapback.
+
+[race-count]
+ask: The two groups in the middle are in a capturing race. It is White's turn. Who wins?
+1: White, who moves first
+2: Black
+3: Nobody: it becomes a seki
+explain: Black. Count the liberties: White's group has two, Black's has three. White takes one, Black takes one, White takes another, and then Black captures. Moving first is not enough when you are one liberty behind.
+
+[race-shared]
+ask: Black to play. The two groups in the middle are in a capturing race, and they share the liberty at a. Win the race.
+explain: Each group had three liberties of its own on the outside, and both shared the point a. Filling a shared liberty takes a liberty from your own group as well. So Black fills White's outside liberties first and plays a last, as the capturing move.
+
+[seki-move]
+ask: It is White's turn. Where should White play?
+1: At a
+2: At b
+3: Somewhere else on the board
+explain: Somewhere else. The two groups in the middle share their only two liberties, a and b. Whoever plays on one of them puts the own group in atari, and the other player captures it. This is a seki: nobody touches it, and both groups live.
+
+[seki-points]
+ask: The game ends with a seki on the board. Who gets the empty points between the two groups?
+1: Nobody
+2: The player who moved last
+3: Each player gets half of them
+explain: Nobody. The stones of a seki stay on the board and are not prisoners, and the empty points between them count for neither side.
+
+[lines]
+ask: In the opening, which line is called the line of territory?
+1: The second line
+2: The third line
+3: The fourth line
+explain: The third line. A stone there holds the territory below it safely. The fourth line is the line of influence: it reaches further towards the centre, but can be undercut. The second line is too low for the opening.
+
+[urgent]
+ask: It is the opening. One of your opponent's groups on the side has no base, and you can attack it. A big point elsewhere is open too. Which is usually better?
+1: The attack: urgent moves come before big ones
+2: The big point: territory comes first
+3: A move in the centre
+explain: The attack. A group without a base has to run, and while you chase it you gain territory and strength with every move. The big point can wait. Urgent comes before big.
+
+[enclose]
+ask: Black to play. Make the corner secure with an enclosure.
+explain: An enclosure is a second stone two or three lines along the side from the first, on the third or fourth line. The two stones hold the corner together and look out along both sides.

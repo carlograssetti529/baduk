@@ -17,8 +17,8 @@ import com.baduklens.core.rules.GoRules
 import com.baduklens.core.rules.MoveOutcome
 
 /**
- * The whole course as plain text, for proofreading: every board, and every line of every problem
- * played out to its last position. A person can see here what the rules cannot check - whether the
+ * The whole course as plain text, for proofreading: every board of every lesson and exam, and every
+ * line of every problem played out to its last position. A person can see here what the rules cannot check - whether the
  * "right" move really is right.
  */
 internal object CourseReviewSheet {
@@ -29,6 +29,15 @@ internal object CourseReviewSheet {
             appendLine("=".repeat(60))
             appendLine("LESSON $id")
             lesson.steps.forEach { append(describe(it)) }
+        }
+        for (id in library.outline().examIds) {
+            val exam = library.exam(id) ?: continue
+            appendLine("=".repeat(60))
+            appendLine("EXAM $id   (a sitting asks ${exam.asked} of ${exam.questions.size}; ${exam.neededOf(exam.asked)} right answers pass)")
+            exam.questions.forEach { question ->
+                append(describe(question.step))
+                appendLine("from lesson: ${question.lessonId}")
+            }
         }
     }
 

@@ -71,12 +71,18 @@ internal fun FeedbackPanel(feedback: Feedback, actions: LessonActions, modifier:
     }
 }
 
-/** "Back" and "Next". "Next" wakes up when the step is done; on the last step it is called "Finish". */
+/**
+ * "Back" and "Next". "Next" wakes up when the step is done; on the last step it is called "Finish".
+ * A question of an exam has "I don't know" in place of "Back".
+ */
 @Composable
 internal fun StepButtons(step: StepUi, actions: LessonActions, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (step.canGoBack) {
             OutlinedButton(onClick = actions.onPrevious) { Text(stringResource(R.string.lesson_previous)) }
+        }
+        if (step.canSkip) {
+            OutlinedButton(onClick = actions.onSkip) { Text(stringResource(R.string.exam_skip)) }
         }
         Spacer(Modifier.weight(1f))
         Button(onClick = actions.onNext, enabled = step.canGoOn) {

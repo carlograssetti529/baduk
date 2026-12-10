@@ -5,6 +5,7 @@ import com.baduklens.core.course.CourseFormatException
 import com.baduklens.core.course.CourseLibrary
 import com.baduklens.core.course.CourseNames
 import com.baduklens.core.course.CourseOutline
+import com.baduklens.core.course.Exam
 import com.baduklens.core.course.Lesson
 import com.baduklens.core.course.LessonTexts
 import kotlinx.coroutines.CoroutineDispatcher
@@ -32,6 +33,12 @@ class CourseRepository(files: CourseFiles, private val io: CoroutineDispatcher =
 
     /** The words of a lesson in [language], or in English if it is not translated. */
     suspend fun texts(id: String, language: String): LessonTexts? = read { library.texts(id, language) }
+
+    /** The questions of an exam; `null` if the course has no exam with this id. */
+    suspend fun exam(id: String): Exam? = read { library.exam(id) }
+
+    /** The words of an exam in [language], or in English if it is not translated. */
+    suspend fun examTexts(id: String, language: String): LessonTexts? = read { library.examTexts(id, language) }
 
     /**
      * A broken file must not stop the app: it is treated like a missing one.

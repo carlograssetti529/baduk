@@ -15,6 +15,8 @@ fun interface CourseFiles {
  *     lessons/<level>/<lesson>.lesson     the boards and answers of a lesson (no words)
  *     <language>/names.txt                the names of the levels and chapters
  *     <language>/<level>/<lesson>.txt     the words of a lesson
+ *     exams/<exam>.exam                   the questions of an exam (no words)
+ *     <language>/exams/<exam>.txt         the words of an exam
  *
  * What was read once is kept. A text that is missing in a language is taken from English.
  */
@@ -26,6 +28,7 @@ class CourseLibrary(private val files: CourseFiles) {
     private val lessons = ConcurrentHashMap<String, Lesson>()
     private val texts = ConcurrentHashMap<String, LessonTexts>()
     private val names = ConcurrentHashMap<String, CourseNames>()
+    private val exams = ConcurrentHashMap<String, Exam>()
 
     /** @throws CourseFormatException if the table of contents is missing or broken. */
     fun outline(): CourseOutline = outline
@@ -48,6 +51,25 @@ class CourseLibrary(private val files: CourseFiles) {
         return LessonTexts.parse(files.read(path).orEmpty(), path).also { texts[key] = it }
     }
 
+    /** The exam called [id]; `null` if the course has no such exam. */
+    fun exam(id: String): Exam? {
+        exams[id]?.let { return it }
+        if (id !in outline.examIds) return null
+        val path = examPath(id)
+        val exam = ExamParser.parse(files.read(path) ?: return null)
+        if (exam.id != id) throw CourseFormatException("$path is the exam \"${exam.id}\", not \"$id\"")
+        return exam.also { exams[id] = it }
+    }
+
+    /** The words of exam [id] in [language]; in English if that language does not have them. */
+    fun examTexts(id: String, language: String): LessonTexts? {
+        val key = "$language/exams/$id"
+        texts[key]?.let { return it }
+        if (id !in outline.examIds) return null
+        val path = sequenceOf(language, FALLBACK).map { examTextsPath(it, id) }.firstOrNull { files.read(it) != null } ?: return null
+        return LessonTexts.parse(files.read(path).orEmpty(), path).also { texts[key] = it }
+    }
+
     /** The names of the levels and chapters in [language]; in English if that language does not have them. */
     fun names(language: String): CourseNames {
         names[language]?.let { return it }
@@ -67,5 +89,9 @@ class CourseLibrary(private val files: CourseFiles) {
         fun textsPath(language: String, level: CourseLevel, id: String): String = "$language/${level.id}/$id.txt"
 
         fun namesPath(language: String): String = "$language/names.txt"
+
+        fun examPath(id: String): String = "exams/$id.exam"
+
+        fun examTextsPath(language: String, id: String): String = "$language/exams/$id.txt"
     }
 }

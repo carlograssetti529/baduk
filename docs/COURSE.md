@@ -9,8 +9,9 @@ answers on the board or by choosing an answer.
 
 Contents: [the files](#the-files) · [a lesson's boards](#the-lesson-file-boards-and-answers) ·
 [a lesson's words](#the-text-file-the-words) · [adding a lesson](#adding-a-lesson) ·
-[adding a language](#adding-a-language) · [what the tests check](#what-the-tests-check) ·
-[the code](#the-code) · [what is in the course](#what-is-in-the-course-now)
+[exams](#exams) · [adding a language](#adding-a-language) ·
+[what the tests check](#what-the-tests-check) · [the code](#the-code) ·
+[what is in the course](#what-is-in-the-course-now)
 
 ## The files
 
@@ -20,6 +21,8 @@ app/src/main/assets/course/
   lessons/<level>/<lesson>.lesson     the boards and answers of a lesson - no words
   en/names.txt                        the names of the levels and chapters, in English
   en/<level>/<lesson>.txt             the words of a lesson, in English
+  exams/<exam>.exam                   the questions of a level's exam - boards and answers
+  en/exams/<exam>.txt                 the words of an exam, in English
   es/...   ko/...                     the same in Spanish and in Korean
 ```
 
@@ -39,7 +42,10 @@ lesson the-board
 lesson liberties
 chapter working-together
 lesson connect-and-cut
+exam beginner-exam
 ```
+
+The `exam` line belongs to the level above it; a level has one exam or none ([Exams](#exams)).
 
 ## The lesson file: boards and answers
 
@@ -192,6 +198,71 @@ chapter.first-steps: First steps
 Nothing has to be changed in the code, and nothing is downloaded: the lessons are packed into the
 APK with the rest of `assets/`.
 
+A new lesson should also be asked about in its level's exam: add one or two questions
+([Exams](#exams)).
+
+## Exams
+
+Every level ends with an exam. It shows the learner whether the level's lessons have stuck, and
+names the lessons to look at again. The **level test** on the home screen is put together from the
+same questions: it has no file of its own.
+
+**How a sitting goes.** The app picks some of the exam's questions at random and asks them in
+random order, so a second sitting is not the first one again. Every question has one try and no
+hint; "I don't know" counts as a wrong answer. After each answer the app says whether it was right,
+shows the solution on the board and explains it. At the end the learner sees the score, whether
+that passed, and the lessons of the questions that went wrong. The best sitting is remembered.
+
+**The exam file** `exams/<exam>.exam` is written like a lesson file, with three differences:
+
+```
+exam beginner-exam
+# How many questions one sitting asks (all of them if this line is missing),
+# and how many per cent of them must be right to pass (80 if this line is missing).
+ask 15
+pass 80
+
+quiz side-liberties
+# The lesson that teaches this. It is offered again after a wrong answer.
+from liberties
+board 9
+  ...
+options 3
+answer 2
+```
+
+- the first line is `exam <id>`, and `ask` and `pass` may follow it;
+- there are only questions: `play`, `quiz` and `tap` steps, no `page`;
+- every question says `from <lesson>`: a lesson of the same level, or of an easier one.
+
+Write more questions than `ask` asks for - about half as many again - so that sittings differ.
+
+**The words** are in `<language>/exams/<exam>.txt`: `title` and `about` for the exam, and for
+every question
+
+```
+[side-liberties]
+ask: How many liberties does the black stone on the side have?
+1: Two
+2: Three
+3: Four
+explain: A stone on the side has three neighbours, so it has three liberties.
+```
+
+`ask` is the question, `1:` ... are the answers of a quiz, and `explain` is shown after the answer,
+right or wrong - so it must explain the solution without saying "right" or "wrong". An exam has no
+`hint`, `right` or `wrong` texts.
+
+**The level test** asks 5 questions of every level's exam, easiest level first. With at least 4
+of the 5 right it goes on to the next level; otherwise it stops and recommends that level. So
+every exam needs at least 5 questions, and a good exam question can be answered without having
+seen the lesson's own diagram.
+
+**Adding a question:** write the step in the `.exam` file with its `from` line, its words in all
+three languages, run the tests, and read the `EXAM` part of `app/build/course-review.txt`.
+Spread the right answers of the quizzes over the places 1, 2 and 3 - the tests refuse an exam
+whose answers are nearly always in the same place.
+
 ## Adding a language
 
 The course speaks the languages of the app (`docs/ARCHITECTURE.md`, "Languages"). For a new one,
@@ -219,6 +290,12 @@ A lesson may quote a button of the app ("Scan board"); use the button's words in
 - a translation has the same texts per step as the English original;
 - every level and chapter has a name in every language.
 
+`ExamContentTest` (app) does the same for the exams, and also checks that
+
+- every level has an exam, with more questions than one sitting asks;
+- every question names a lesson (`from`) that exists and that the learner has met by then;
+- the right answers of an exam's quizzes are not nearly all in the same place.
+
 The parsers and the problem logic have their own tests in `core` (`core/src/test/.../course/`).
 
 ## The code
@@ -230,9 +307,11 @@ The parsers and the problem logic have their own tests in `core` (`core/src/test
 | the checks on a lesson | `core/.../course/LessonChecks.kt` |
 | reading the course from the APK; the learner's progress | `app/.../data/course/` (`CourseRepository`, `ProgressRepository`, `CoursePath` = which lesson is next) |
 | the home screen: the course card, "where do you want to start?" | `app/.../feature/home/` |
-| the list of lessons | `app/.../feature/learn/` |
+| the list of lessons, with the exam of the level | `app/.../feature/learn/` |
 | a lesson on the screen | `app/.../feature/lesson/` - see below |
-| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml` |
+| reading an exam file and checking it | `core/.../course/Exam.kt`, `ExamChecks.kt` |
+| an exam on the screen, and the level test | `app/.../feature/exam/` - see below |
+| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml`, `strings_exam.xml` |
 
 Inside `feature/lesson/`:
 
@@ -249,9 +328,31 @@ The board itself is the app's usual `GoBoardView` (`ui/board/`). Two things were
 lessons: letters on empty points (`PointLettersLayer.kt`) and showing a corner of the board large
 (`BoardViewport.kt`).
 
+Inside `feature/exam/` (a question is drawn by the lesson's own parts, so there is little drawing here):
+
+| File | Job |
+|---|---|
+| `ExamSession.kt` | the rules of a sitting: one try, "I don't know", when it is over. No Android, fully tested |
+| `ExamPaper.kt` | what a sitting asks: which questions, how many, what passes; how the level test is put together; picking up an interrupted sitting |
+| `ExamOutcome.kt` | the result: score, passed or not, lessons to repeat; for the level test the level found |
+| `ExamUi.kt`, `ExamStates.kt`, `ExamUiState.kt` | the question and the result as plain data |
+| `ExamViewModel.kt` | loads the exam, waits a moment before the exam's reply to a stone, stores the best result |
+| `ExamContent.kt`, `ExamIntroView.kt`, `ExamResultView.kt`, `ExamRepeatList.kt` | the pages of the screen |
+
+The best result per exam is stored with the lesson progress (`data/course/ExamScore.kt`,
+`DataStoreProgressRepository.kt`).
+
 ## What is in the course now
 
-24 lessons with 162 steps; 73 of the steps are exercises. Every level is open from the start.
+24 lessons with 162 steps; 73 of the steps are exercises. Four exams with 64 questions, and the
+level test made from them. Every level is open from the start.
+
+| Exam | Questions | One sitting asks | Right answers to pass |
+|---|---|---|---|
+| Beginner | 25 | 15 | 12 |
+| Intermediate | 16 | 10 | 8 |
+| Expert | 12 | 8 | 7 |
+| Pro | 11 | 8 | 7 |
 
 | Level | Chapter | Lessons |
 |---|---|---|
