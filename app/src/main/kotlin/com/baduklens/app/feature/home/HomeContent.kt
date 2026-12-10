@@ -31,8 +31,8 @@ import com.baduklens.app.R
 import com.baduklens.app.ui.components.BrandMark
 
 /**
- * Everything the home screen shows: the course and the analysis, as two cards. They are one
- * above the other on an upright phone, and side by side where the screen is wide enough.
+ * Everything the home screen shows, as cards: the learner's day, the course and the analysis.
+ * They are one above the other on an upright phone, and in two columns where the screen is wide enough.
  */
 @Composable
 internal fun HomeContent(state: HomeUiState, actions: HomeActions) {
@@ -44,18 +44,30 @@ internal fun HomeContent(state: HomeUiState, actions: HomeActions) {
                 val scroll = Modifier.verticalScroll(rememberScrollState()).padding(16.dp)
                 if (sideBySide) {
                     Row(Modifier.widthIn(max = 1000.dp).then(scroll), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        CourseCard(state, actions, Modifier.weight(1f))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { LearningCards(state, actions) }
                         AnalyseCard(actions, Modifier.weight(1f))
                     }
                 } else {
                     Column(Modifier.widthIn(max = 640.dp).then(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        CourseCard(state, actions)
+                        LearningCards(state, actions)
                         AnalyseCard(actions)
                     }
                 }
             }
         }
     }
+}
+
+/**
+ * The learner's day and the course. The day comes first once there is something to train;
+ * before that the course does, because the first thing to do is a lesson.
+ */
+@Composable
+private fun LearningCards(state: HomeUiState, actions: HomeActions) {
+    val today = state.today
+    if (today != null && today.canTrain) TodayCard(today, actions)
+    CourseCard(state, actions)
+    if (today != null && !today.canTrain) TodayCard(today, actions)
 }
 
 /** The bar at the top: logo, name and settings. [slim] saves height when the phone lies on its side. */

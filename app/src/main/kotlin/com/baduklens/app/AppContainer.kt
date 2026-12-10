@@ -12,11 +12,14 @@ import com.baduklens.app.data.course.AssetCourseFiles
 import com.baduklens.app.data.course.CourseRepository
 import com.baduklens.app.data.course.DataStoreProgressRepository
 import com.baduklens.app.data.course.ProgressRepository
+import com.baduklens.app.data.training.DataStoreTrainingRepository
+import com.baduklens.app.data.training.TrainingRepository
 import com.baduklens.engine.AnalysisEngine
 import com.baduklens.engine.AnalysisEngines
 import com.baduklens.vision.BoardRecognizer
 import com.baduklens.vision.BoardRecognizers
 import java.io.File
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -57,6 +60,12 @@ class AppContainer(context: Context) {
 
     /** Which lessons the learner has finished, and the level they chose. */
     val courseProgress: ProgressRepository = DataStoreProgressRepository(appContext)
+
+    /** The daily training: what is remembered about every exercise, the daily goal and the days in a row. */
+    val training: TrainingRepository = DataStoreTrainingRepository(appContext)
+
+    /** The day as the training counts days: since 1970-01-01, by the phone's clock and time zone. */
+    val today: () -> Long = { LocalDate.now().toEpochDay() }
 }
 
 /** For view-model factories: the [AppContainer] of the running app. */

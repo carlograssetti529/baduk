@@ -1,20 +1,16 @@
 package com.baduklens.app.feature.exam
 
 import androidx.lifecycle.SavedStateHandle
-import com.baduklens.app.data.course.CourseProgress
 import com.baduklens.app.data.course.ExamScore
-import com.baduklens.app.data.course.ProgressRepository
-import com.baduklens.app.feature.exam.ExamFixtures.at
+import com.baduklens.app.data.course.FakeCourseProgress
+import com.baduklens.app.data.training.FakeTraining
+import com.baduklens.app.feature.training.TrainingFixtures.TODAY
 import com.baduklens.core.course.CourseLevel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -30,7 +26,8 @@ import org.junit.Test
 class ExamViewModelTest {
 
     private val dispatcher = UnconfinedTestDispatcher()
-    private val progress = FakeProgress()
+    private val progress = FakeCourseProgress()
+    private val training = FakeTraining()
 
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
@@ -40,38 +37,10 @@ class ExamViewModelTest {
 
     /** The view model of exam [examId], with the screen watching it in English. */
     private fun TestScope.open(examId: String, saved: SavedStateHandle = SavedStateHandle(mapOf(ExamViewModel.EXAM_ID to examId))): ExamViewModel {
-        val model = ExamViewModel(ExamFixtures.repository(), progress, saved)
+        val model = ExamViewModel(ExamFixtures.repository(), progress, training, { TODAY }, saved)
         backgroundScope.launch(dispatcher) { model.state.collect {} }
         model.onLanguage("en")
         return model
-    }
-
-    /** Answers the question on the screen - rightly or not - the way a learner does: by its words. */
-    private fun TestScope.answer(model: ExamViewModel, rightly: Boolean) {
-        when (val ask = model.state.value.question!!.text) {
-            "How many?" -> model.onChoose(if (rightly) 2 else 1)
-            "Deep?" -> model.onChoose(if (rightly) 1 else 2)
-            "Deeper?" -> model.onChoose(if (rightly) 2 else 1)
-            "Tap it." -> model.onBoardTap(at(if (rightly) "E4" else "A9"))
-            "Take the stone." -> model.onBoardTap(at(if (rightly) "E3" else "A9"))
-            "Take two stones." -> {
-                model.onBoardTap(at(if (rightly) "C2" else "D1"))
-                advanceTimeBy(1_000) // the exam's reply appears after a moment
-                if (rightly) model.onBoardTap(at("E1"))
-            }
-            else -> error("a question the test does not know: $ask")
-        }
-        advanceTimeBy(1_000)
-    }
-
-    /** Sits the whole exam. [rightly] says for every question, by its number from 1, how it is answered. */
-    private fun TestScope.sit(model: ExamViewModel, rightly: (Int) -> Boolean) {
-        model.onStart()
-        while (model.state.value.status == ExamStatus.QUESTIONS) {
-            answer(model, rightly(model.state.value.questionNumber))
-            assertTrue("an answered question lets the learner go on", model.state.value.question!!.canGoOn)
-            model.onNext()
-        }
     }
 
     @Test
@@ -117,6 +86,29 @@ class ExamViewModelTest {
         assertEquals(0, model.state.value.result!!.right)
         assertEquals(ExamScore(3, 3, passed = true), progress.now.value.exams["first-exam"])
         assertEquals(ExamScore(3, 3, passed = true), open("first-exam").state.value.intro!!.best)
+    }
+
+    @Test
+    fun `the answers of a sitting go into the daily training`() = runTest(dispatcher) {
+        val model = open("first-exam")
+        sit(model) { number -> number != 2 }
+        val now = training.now.value
+        assertEquals("every question that was asked", 3, now.reviews.size)
+        assertTrue(now.reviews.keys.all { it.startsWith("first-exam#") })
+        assertEquals("the right answers count for the day", 2, now.stats.solvedOn(TODAY))
+
+        model.onNext()
+        assertEquals("a second tap on \"Finish\" counts nothing twice", 2, training.now.value.stats.solvedOn(TODAY))
+    }
+
+    @Test
+    fun `the level test files its answers under the exams the questions are from`() = runTest(dispatcher) {
+        val model = open(ExamPapers.LEVEL_TEST)
+        sit(model) { true }
+        val keys = training.now.value.reviews.keys
+        assertEquals(4, keys.size)
+        assertEquals(2, keys.count { it.startsWith("first-exam#") })
+        assertEquals(2, keys.count { it.startsWith("second-exam#") })
     }
 
     @Test
@@ -179,19 +171,5 @@ class ExamViewModelTest {
         assertEquals("Beginner", result.level!!.name)
         assertEquals(listOf(LevelRow("Beginner", 1, 2, enough = false)), result.level!!.rows)
         assertEquals(2, result.of)
-    }
-
-    /** Remembers the progress as long as the test runs. */
-    private class FakeProgress : ProgressRepository {
-        val now = MutableStateFlow(CourseProgress())
-        override val progress: Flow<CourseProgress> = now
-
-        override suspend fun markDone(lessonId: String) = now.update { it.copy(done = it.done + lessonId) }
-
-        override suspend fun chooseLevel(level: CourseLevel) = now.update { it.copy(level = level) }
-
-        override suspend fun saveExam(examId: String, score: ExamScore) = now.update {
-            if (score.isBetterThan(it.exams[examId])) it.copy(exams = it.exams + (examId to score)) else it
-        }
     }
 }

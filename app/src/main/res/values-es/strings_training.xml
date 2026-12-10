@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the daily training (feature/training) and of the learner's day on the home
+        screen (feature/home/TodayCard.kt). The exercises themselves are those of the lessons
+        and of the exams, in assets/course (see docs/COURSE.md).
+    -->
+    <string name="training_title">Entrenamiento diario</string>
+    <!-- %1$d = the exercise on the screen, %2$d = exercises of the session -->
+    <string name="training_exercise">Ejercicio %1$d de %2$d</string>
+    <string name="training_done_title">Entrenamiento terminado</string>
+    <!-- %1$d = exercises right at the first try, %2$d = exercises of the session -->
+    <string name="training_first_try">%1$d de %2$d bien a la primera</string>
+    <plurals name="training_waiting">
+        <item quantity="one">Hoy te espera %d ejercicio más.</item>
+        <item quantity="many">Hoy te esperan %d ejercicios más.</item>
+        <item quantity="other">Hoy te esperan %d ejercicios más.</item>
+    </plurals>
+    <string name="training_all_done">Hoy no te espera nada más. Cada ejercicio vuelve cuando toca repasarlo.</string>
+    <string name="training_done">Listo</string>
+    <string name="training_again">Entrenar más</string>
+    <string name="training_empty_title">Todavía no hay nada que entrenar</string>
+    <string name="training_empty_text">El entrenamiento diario repasa los ejercicios de las lecciones que has terminado, para que no los olvides. Termina tu primera lección y vuelve.</string>
+    <string name="training_to_lessons">Ir a las lecciones</string>
+
+    <!-- On the home screen and at the end of a training: the learner's day. -->
+    <string name="today_title">Hoy</string>
+    <!-- %1$d = exercises solved today, %2$d = the daily goal -->
+    <string name="today_progress">%1$d de %2$d ejercicios hoy</string>
+    <!-- %1$d = exercises solved today; never fewer than the smallest daily goal -->
+    <string name="today_goal_reached">Meta diaria alcanzada: %1$d ejercicios hoy</string>
+    <!-- Days in a row on which the daily goal was reached, today included. -->
+    <plurals name="today_streak">
+        <item quantity="one">%d día seguido</item>
+        <item quantity="many">%d días seguidos</item>
+        <item quantity="other">%d días seguidos</item>
+    </plurals>
+    <!-- The same up to yesterday, while today's goal is still open. -->
+    <plurals name="today_streak_open">
+        <item quantity="one">%d día seguido. Alcanza la meta de hoy para seguir sumando.</item>
+        <item quantity="many">%d días seguidos. Alcanza la meta de hoy para seguir sumando.</item>
+        <item quantity="other">%d días seguidos. Alcanza la meta de hoy para seguir sumando.</item>
+    </plurals>
+    <string name="today_no_streak">Alcanza la meta de hoy para empezar a sumar días seguidos.</string>
+    <string name="today_locked">Termina tu primera lección. Sus ejercicios volverán aquí para que no los olvides.</string>
+    <plurals name="today_waiting">
+        <item quantity="one">Te espera %d ejercicio.</item>
+        <item quantity="many">Te esperan %d ejercicios.</item>
+        <item quantity="other">Te esperan %d ejercicios.</item>
+    </plurals>
+    <string name="today_nothing_due">Hoy no hay nada pendiente. Aun así puedes entrenar por adelantado.</string>
+    <string name="today_train">Entrenamiento diario</string>
+    <!-- %1$d = the daily goal -->
+    <string name="today_goal">Meta: %1$d al día</string>
+    <string name="today_goal_title">Tu meta diaria</string>
+    <string name="today_goal_text">¿Cuántos ejercicios quieres resolver al día? Un poco cada día enseña más que mucho una vez por semana.</string>
+    <!-- %1$d = a daily goal the learner can choose -->
+    <string name="today_goal_choice">%1$d ejercicios al día</string>
+    <string name="today_goal_easy">Suave</string>
+    <string name="today_goal_regular">Normal</string>
+    <string name="today_goal_serious">Serio</string>
+    <string name="today_goal_intense">Intenso</string>
+</resources>

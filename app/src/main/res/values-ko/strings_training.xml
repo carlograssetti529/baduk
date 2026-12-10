@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the daily training (feature/training) and of the learner's day on the home
+        screen (feature/home/TodayCard.kt). The exercises themselves are those of the lessons
+        and of the exams, in assets/course (see docs/COURSE.md).
+    -->
+    <string name="training_title">매일 연습</string>
+    <!-- %1$d = the exercise on the screen, %2$d = exercises of the session -->
+    <string name="training_exercise">문제 %1$d / %2$d</string>
+    <string name="training_done_title">연습을 마쳤습니다</string>
+    <!-- %1$d = exercises right at the first try, %2$d = exercises of the session -->
+    <string name="training_first_try">%2$d문제 중 %1$d문제를 한 번에 맞혔습니다</string>
+    <plurals name="training_waiting">
+        <item quantity="other">오늘 풀 문제가 %d개 더 남아 있습니다.</item>
+    </plurals>
+    <string name="training_all_done">오늘 남은 문제는 없습니다. 문제는 다시 볼 때가 되면 돌아옵니다.</string>
+    <string name="training_done">완료</string>
+    <string name="training_again">더 연습하기</string>
+    <string name="training_empty_title">아직 연습할 문제가 없습니다</string>
+    <string name="training_empty_text">매일 연습은 마친 강의의 문제를 잊지 않도록 다시 냅니다. 첫 강의를 마친 뒤 다시 오세요.</string>
+    <string name="training_to_lessons">강의 보러 가기</string>
+
+    <!-- On the home screen and at the end of a training: the learner's day. -->
+    <string name="today_title">오늘</string>
+    <!-- %1$d = exercises solved today, %2$d = the daily goal -->
+    <string name="today_progress">오늘 푼 문제: %1$d / %2$d</string>
+    <!-- %1$d = exercises solved today; never fewer than the smallest daily goal -->
+    <string name="today_goal_reached">하루 목표 달성: 오늘 %1$d문제</string>
+    <!-- Days in a row on which the daily goal was reached, today included. -->
+    <plurals name="today_streak">
+        <item quantity="other">%d일 연속</item>
+    </plurals>
+    <!-- The same up to yesterday, while today's goal is still open. -->
+    <plurals name="today_streak_open">
+        <item quantity="other">%d일 연속. 오늘 목표를 채우면 이어집니다.</item>
+    </plurals>
+    <string name="today_no_streak">오늘 목표를 채우면 연속 기록이 시작됩니다.</string>
+    <string name="today_locked">첫 강의를 마치세요. 그 강의의 문제가 잊지 않도록 여기에 다시 나옵니다.</string>
+    <plurals name="today_waiting">
+        <item quantity="other">풀 문제가 %d개 기다리고 있습니다.</item>
+    </plurals>
+    <string name="today_nothing_due">오늘 복습할 문제는 없습니다. 그래도 미리 연습할 수 있습니다.</string>
+    <string name="today_train">매일 연습</string>
+    <!-- %1$d = the daily goal -->
+    <string name="today_goal">목표: 하루 %1$d문제</string>
+    <string name="today_goal_title">하루 목표</string>
+    <string name="today_goal_text">하루에 몇 문제를 풀까요? 일주일에 한 번 많이 푸는 것보다 매일 조금씩 푸는 편이 실력이 더 늡니다.</string>
+    <!-- %1$d = a daily goal the learner can choose -->
+    <string name="today_goal_choice">하루 %1$d문제</string>
+    <string name="today_goal_easy">가볍게</string>
+    <string name="today_goal_regular">꾸준히</string>
+    <string name="today_goal_serious">열심히</string>
+    <string name="today_goal_intense">집중해서</string>
+</resources>

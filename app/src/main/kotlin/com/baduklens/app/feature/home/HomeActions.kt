@@ -12,6 +12,10 @@ class HomeActions(
     val onLearn: () -> Unit = {},
     /** Opens the level test. */
     val onLevelTest: () -> Unit = {},
+    /** Opens the daily training. */
+    val onTrain: () -> Unit = {},
+    /** The learner chooses their daily goal: this many exercises a day. */
+    val onGoal: (Int) -> Unit = {},
     /** Opens the camera, to read a board from a photo. */
     val onScan: () -> Unit = {},
     /** Opens the board with the engine's advice. */

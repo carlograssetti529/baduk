@@ -1,6 +1,7 @@
 package com.baduklens.app.feature.home
 
 import com.baduklens.core.course.CourseLevel
+import com.baduklens.core.training.TrainingStats
 
 /** What the home screen shows about the course. [HomeUi] builds it from the course and the learner's progress. */
 data class HomeUiState(
@@ -11,6 +12,8 @@ data class HomeUiState(
     val place: LearnerPlace? = null,
     /** The course has exams, so the learner can have their level tested. */
     val hasLevelTest: Boolean = false,
+    /** The learner's day in the daily training; `null` for a new learner, who has no level yet. */
+    val today: TodayUi? = null,
 )
 
 enum class HomeStatus {
@@ -40,3 +43,18 @@ data class LearnerPlace(
 )
 
 data class NextLesson(val id: String, val title: String, val about: String)
+
+/** The learner's day: the daily goal, the days in a row, and what the training has ready. */
+data class TodayUi(
+    /** Exercises solved today, and the daily goal. */
+    val solved: Int,
+    val goal: Int,
+    /** Days in a row with the goal reached. */
+    val streak: Int,
+    /** Exercises that wait in the daily training today. */
+    val waiting: Int,
+    /** `false` until the learner has finished a lesson: before that the training has nothing to ask. */
+    val canTrain: Boolean,
+    /** The daily goals the learner can choose from. */
+    val goals: List<Int> = TrainingStats.GOALS,
+)

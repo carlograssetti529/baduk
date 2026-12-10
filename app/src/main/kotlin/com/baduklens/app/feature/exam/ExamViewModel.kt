@@ -11,6 +11,8 @@ import com.baduklens.app.appContainer
 import com.baduklens.app.data.course.CourseRepository
 import com.baduklens.app.data.course.ExamScore
 import com.baduklens.app.data.course.ProgressRepository
+import com.baduklens.app.data.training.DrillKeys
+import com.baduklens.app.data.training.TrainingRepository
 import com.baduklens.app.feature.lesson.StepProgress
 import com.baduklens.core.course.LessonTexts
 import com.baduklens.core.model.Point
@@ -27,10 +29,14 @@ import kotlinx.coroutines.launch
 /**
  * Runs one exam: loads it, passes the learner's answers to [ExamSession], and remembers the
  * result. What an answer means is decided in [ExamSession]; what is shown, in [ExamUi] and [ExamStates].
+ *
+ * @param today the day, as `LocalDate.toEpochDay()` counts it.
  */
 class ExamViewModel(
     private val course: CourseRepository,
     private val progress: ProgressRepository,
+    private val training: TrainingRepository,
+    private val today: () -> Long,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
 
@@ -91,12 +97,17 @@ class ExamViewModel(
     fun onNext() {
         val now = session.value ?: return
         if (!now.isOver) return change { it.next() }
+        if (outcome.value != null) return // a second tap on "Finish": the sitting is counted once
         val paper = loaded.value?.paper ?: return
         val result = ExamOutcomes.of(paper, now)
         saved[FINISHED] = true
         outcome.value = result
-        val passed = result.passed ?: return
-        viewModelScope.launch { progress.saveExam(examId, ExamScore(result.right, result.of, passed)) }
+        viewModelScope.launch {
+            // Every answer goes into the daily training: a question that went wrong comes back there soon.
+            val answers = now.asked.zip(now.answers) { asked, right -> DrillKeys.ofExam(asked.examId, asked.question.id) to right }.toMap()
+            training.record(answers, solved = result.right, today())
+            result.passed?.let { passed -> progress.saveExam(examId, ExamScore(result.right, result.of, passed)) }
+        }
     }
 
     /** After a level test: the learner takes the level the test found. */
@@ -141,7 +152,7 @@ class ExamViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val container = appContainer()
-                ExamViewModel(container.course, container.courseProgress, createSavedStateHandle())
+                ExamViewModel(container.course, container.courseProgress, container.training, container.today, createSavedStateHandle())
             }
         }
     }

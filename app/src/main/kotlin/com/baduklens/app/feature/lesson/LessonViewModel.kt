@@ -10,7 +10,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.baduklens.app.appContainer
 import com.baduklens.app.data.course.CourseRepository
 import com.baduklens.app.data.course.ProgressRepository
+import com.baduklens.app.data.training.TrainingRepository
 import com.baduklens.core.course.LessonTexts
+import com.baduklens.core.course.PageStep
 import com.baduklens.core.model.Point
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,10 +27,14 @@ import kotlinx.coroutines.launch
 /**
  * Runs one lesson: loads it, passes the learner's taps to [LessonSession], and remembers that the
  * lesson is done. What a tap means is decided in [LessonSession]; what is shown, in [LessonUi].
+ *
+ * @param today the day, as `LocalDate.toEpochDay()` counts it.
  */
 class LessonViewModel(
     private val course: CourseRepository,
     private val progress: ProgressRepository,
+    private val training: TrainingRepository,
+    private val today: () -> Long,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
 
@@ -87,9 +93,14 @@ class LessonViewModel(
     fun onNext() {
         val now = session.value ?: return
         if (!now.isComplete) return change { it.next() }
+        if (finished.value) return // a second tap on "Finish": the lesson is counted once
         finished.value = true
         saved[FINISHED] = true
-        viewModelScope.launch { progress.markDone(lessonId) }
+        viewModelScope.launch {
+            progress.markDone(lessonId)
+            // The lesson's exercises count for the learner's daily goal. From now on the daily training asks them again.
+            training.record(emptyMap(), solved = now.lesson.steps.count { it !is PageStep }, today())
+        }
     }
 
     private fun change(action: (LessonSession) -> LessonSession) {
@@ -122,7 +133,7 @@ class LessonViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val container = appContainer()
-                LessonViewModel(container.course, container.courseProgress, createSavedStateHandle())
+                LessonViewModel(container.course, container.courseProgress, container.training, container.today, createSavedStateHandle())
             }
         }
     }

@@ -2,7 +2,12 @@ package com.baduklens.app.feature.home
 
 import com.baduklens.app.data.course.CourseFakes
 import com.baduklens.app.data.course.CourseProgress
+import com.baduklens.app.data.training.TrainingProgress
+import com.baduklens.app.feature.training.TrainingFixtures
+import com.baduklens.app.feature.training.TrainingFixtures.TODAY
 import com.baduklens.core.course.CourseLevel
+import com.baduklens.core.training.Review
+import com.baduklens.core.training.TrainingStats
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -26,6 +31,39 @@ class HomeUiTest {
             state.levels,
         )
         assertNull(state.place)
+    }
+
+    @Test
+    fun `a new learner has no day yet`() {
+        assertNull(state(CourseProgress()).today)
+    }
+
+    @Test
+    fun `before the first finished lesson there is nothing to train`() {
+        val today = state(CourseProgress(level = CourseLevel.BEGINNER)).today
+        assertEquals(TodayUi(solved = 0, goal = TrainingStats.DEFAULT_GOAL, streak = 0, waiting = 0, canTrain = false), today)
+    }
+
+    @Test
+    fun `the day shows the goal, the days in a row and what the training has ready`() {
+        val progress = CourseProgress(done = setOf("numbers", "stones"), level = CourseLevel.BEGINNER)
+        val training = TrainingProgress(
+            reviews = mapOf("numbers/sum" to Review(2, TODAY + 3), "first-exam#count" to Review(1, TODAY)),
+            stats = TrainingStats(solved = 30, day = TODAY, solvedOfDay = 4, goal = 5, streakDay = TODAY - 1, streak = 6, bestStreak = 6),
+        )
+        val state = runBlocking { HomeUi.of(TrainingFixtures.repository(), "en", progress, training, TODAY) }
+        // Of the eight exercises of the two lessons one comes back only in three days.
+        assertEquals(TodayUi(solved = 4, goal = 5, streak = 6, waiting = 7, canTrain = true), state.today)
+        assertEquals(TrainingStats.GOALS, state.today!!.goals)
+    }
+
+    @Test
+    fun `yesterday's count is not today's, and a missed day ends the days in a row`() {
+        val progress = CourseProgress(done = setOf("numbers"), level = CourseLevel.BEGINNER)
+        val training = TrainingProgress(stats = TrainingStats(solved = 30, day = TODAY - 2, solvedOfDay = 12, streakDay = TODAY - 2, streak = 6, bestStreak = 6))
+        val today = runBlocking { HomeUi.of(TrainingFixtures.repository(), "en", progress, training, TODAY) }.today!!
+        assertEquals(0, today.solved)
+        assertEquals(0, today.streak)
     }
 
     @Test

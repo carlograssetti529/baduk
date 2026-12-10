@@ -17,6 +17,9 @@ internal object Routes {
     /** An exam: the test at the end of a level, or the level test. Open it with [exam]. */
     const val EXAM = "exam/{${ExamViewModel.EXAM_ID}}"
 
+    /** The daily training: exercises of the finished lessons, asked again. */
+    const val TRAINING = "training"
+
     /** The board and the engine's advice. */
     const val ANALYSIS = "analysis"
 

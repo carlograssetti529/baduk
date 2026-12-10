@@ -8,7 +8,8 @@
      engine  |  vision     engine: KataGo + networks      vision: board from a photo
           \  |  /          (C++ and Kotlin)               (C++ with OpenCV, and Kotlin)
             core           plain Kotlin, no Android: board, rules, SGF, engine protocol, move facts,
-                           and the learning course (reading lessons, judging answers)
+                           the learning course (reading lessons, judging answers), and the rules
+                           of the daily training (repetition, daily goal, days in a row)
 ```
 
 - `core` knows nothing about Android. Its tests run in a second.
@@ -22,6 +23,7 @@
 
 ```
 home ─┬─> lesson                 the next lesson, step by step
+      ├─> training               the daily training: finished exercises, asked again
       ├─> learn ─┬─> lesson      the lessons of a level
       │          └─> exam        the exam at the end of the level
       ├─> exam                   the level test: "which level fits me?"
@@ -66,6 +68,31 @@ button leads where.
 4. After the last question `ExamOutcomes` works out the result: the score, passed or not, and the
    lessons of the wrong answers. `ProgressRepository.saveExam` keeps the best sitting. The level
    test stores nothing; it names a level, and "Start at this level" makes that the learner's level.
+
+**... the daily training is done** (`app/feature/training`, `app/data/training`, `core/training`)
+
+1. The training has no exercises of its own. `TrainingDeck` collects what it can ask: the
+   exercises of the lessons the learner has finished, and the exam questions about those lessons
+   (their `from` line). Every one has a name (`DrillKeys`): `<lesson>/<step>` or `<exam>#<question>`.
+2. Under that name `TrainingRepository` remembers a `Review` (core): a box from 1 to 5 and the day
+   the exercise is due again (a DataStore file of its own, "training"). `DrillPicker` (core) picks
+   the ten exercises of a session: what is due first, three places for exercises never asked,
+   then what is due soonest.
+3. `TrainingViewModel` keeps a `TrainingSession`: the queue, and the exercise on the screen as a
+   `DrillRun`. A run is a one-step `LessonSession` (an exercise of a lesson: try again, hint, show
+   the answer) or a one-question `ExamSession` (a question of an exam: one try, then the
+   explanation). So an exercise behaves exactly as where it comes from, `TrainingUi` gets the same
+   `StepUi` out of it, and the parts of the lesson screen draw it.
+4. The moment an exercise is over its result is stored, so leaving in the middle loses nothing.
+   `ReviewSchedule` (core): right at the first try and without help on its day - one box up, and
+   it comes back after 1, 3, 7, 16, 35 days; anything else - back to box 1, tomorrow, and once
+   more at the end of this session. Every right answer counts for the daily goal;
+   `TrainingStats` (core) keeps today's count, the goal and the days in a row.
+5. Lessons and exams feed the training: finishing a lesson counts its exercises for the day
+   (`LessonViewModel`), and the answers of an exam are stored as results, so that a question that
+   went wrong comes back in the training (`ExamViewModel`).
+6. The home screen shows the day: `HomeUi` makes a `TodayUi` (solved today, goal, days in a row,
+   exercises waiting), `TodayCard` draws it with `ui/components/DayGoal.kt`.
 
 **... a photo is scanned** (`app/feature/scan`, `vision`)
 
@@ -127,6 +154,14 @@ button leads where.
 | how the level test is put together, how many of 5 answers lead to the next level | `app/.../feature/exam/ExamPaper.kt` (`ExamPapers`) |
 | the result page of an exam, the lessons it sends the learner back to | `app/.../feature/exam/ExamOutcome.kt`, `ExamResultView.kt`, `ExamRepeatList.kt` |
 | how an exam file is read | `core/.../course/Exam.kt`; the checks: `ExamChecks.kt` |
+| how often an exercise comes back in the daily training | `core/.../training/Review.kt` (`ReviewSchedule`: the days per box) |
+| how many exercises a training session asks, how many of them are new | `TrainingViewModel.SESSION_SIZE`, `core/.../training/DrillPicker.kt` |
+| the daily goals to choose from, how the days in a row are counted | `core/.../training/TrainingStats.kt` |
+| which exercises the daily training can ask | `app/.../feature/training/TrainingDeck.kt` |
+| what "right at the first try" means, when an exercise is asked once more in a session | `app/.../feature/training/DrillRun.kt`, `TrainingSession.kt` |
+| the pages of the training screen | `app/.../feature/training/TrainingContent.kt`, `TrainingEndView.kt` |
+| the "Today" card of the home screen, the dialog for the daily goal | `app/.../feature/home/TodayCard.kt`, `GoalDialog.kt`, `ui/components/DayGoal.kt` |
+| how the training is stored on the phone | `app/.../data/training/` (`TrainingKeys.kt`; never rename a stored name) |
 | the home screen, the question "where do you want to start?" | `app/.../feature/home/` |
 | the list of lessons | `app/.../feature/learn/` |
 | how a lesson file is read, a new kind of step | `core/.../course/` (`LessonParser.kt`, `StepDraft.kt`, `DiagramParser.kt`); the checks: `LessonChecks.kt` |
@@ -239,10 +274,10 @@ and the engine's own words after a failure. A failure is first said in the user'
 
 | Module | Command | What is tested |
 |---|---|---|
-| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem |
+| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session) |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
-| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting |
+| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting; the daily training from the first exercise to the result, what it stores, and that it finds every exercise of the course |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts
 and the screens themselves are tested by hand on a phone or an emulator.

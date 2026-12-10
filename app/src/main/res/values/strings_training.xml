@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the daily training (feature/training) and of the learner's day on the home
+        screen (feature/home/TodayCard.kt). The exercises themselves are those of the lessons
+        and of the exams, in assets/course (see docs/COURSE.md).
+    -->
+    <string name="training_title">Daily training</string>
+    <!-- %1$d = the exercise on the screen, %2$d = exercises of the session -->
+    <string name="training_exercise">Exercise %1$d of %2$d</string>
+    <string name="training_done_title">Training done</string>
+    <!-- %1$d = exercises right at the first try, %2$d = exercises of the session -->
+    <string name="training_first_try">%1$d of %2$d right at the first try</string>
+    <plurals name="training_waiting">
+        <item quantity="one">%d more exercise is waiting for you today.</item>
+        <item quantity="other">%d more exercises are waiting for you today.</item>
+    </plurals>
+    <string name="training_all_done">Nothing else is waiting today. Every exercise comes back when it is time to see it again.</string>
+    <string name="training_done">Done</string>
+    <string name="training_again">Train more</string>
+    <string name="training_empty_title">Nothing to train yet</string>
+    <string name="training_empty_text">The daily training repeats the exercises of the lessons you have finished, so that you do not forget them. Finish your first lesson, then come back.</string>
+    <string name="training_to_lessons">To the lessons</string>
+
+    <!-- On the home screen and at the end of a training: the learner's day. -->
+    <string name="today_title">Today</string>
+    <!-- %1$d = exercises solved today, %2$d = the daily goal -->
+    <string name="today_progress">%1$d of %2$d exercises today</string>
+    <!-- %1$d = exercises solved today; never fewer than the smallest daily goal -->
+    <string name="today_goal_reached">Daily goal reached: %1$d exercises today</string>
+    <!-- Days in a row on which the daily goal was reached, today included. -->
+    <plurals name="today_streak">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <!-- The same up to yesterday, while today's goal is still open. -->
+    <plurals name="today_streak_open">
+        <item quantity="one">%d day in a row. Reach today\'s goal to keep it going.</item>
+        <item quantity="other">%d days in a row. Reach today\'s goal to keep it going.</item>
+    </plurals>
+    <string name="today_no_streak">Reach today\'s goal to start counting days in a row.</string>
+    <string name="today_locked">Finish your first lesson. Its exercises then come back here, so that you do not forget them.</string>
+    <plurals name="today_waiting">
+        <item quantity="one">%d exercise is ready for you.</item>
+        <item quantity="other">%d exercises are ready for you.</item>
+    </plurals>
+    <string name="today_nothing_due">Nothing is due today. You can still train ahead.</string>
+    <string name="today_train">Daily training</string>
+    <!-- %1$d = the daily goal -->
+    <string name="today_goal">Goal: %1$d a day</string>
+    <string name="today_goal_title">Your daily goal</string>
+    <string name="today_goal_text">How many exercises do you want to solve a day? A little every day teaches more than a lot once a week.</string>
+    <!-- %1$d = a daily goal the learner can choose -->
+    <string name="today_goal_choice">%1$d exercises a day</string>
+    <string name="today_goal_easy">Easy</string>
+    <string name="today_goal_regular">Regular</string>
+    <string name="today_goal_serious">Serious</string>
+    <string name="today_goal_intense">Intense</string>
+</resources>

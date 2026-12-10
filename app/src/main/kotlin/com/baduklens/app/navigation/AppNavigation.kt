@@ -19,6 +19,7 @@ import com.baduklens.app.feature.learn.LearnScreen
 import com.baduklens.app.feature.lesson.LessonScreen
 import com.baduklens.app.feature.scan.ScanScreen
 import com.baduklens.app.feature.settings.SettingsScreen
+import com.baduklens.app.feature.training.TrainingScreen
 
 /**
  * Which screen is shown, and how the screens lead to each other.
@@ -40,6 +41,7 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
                 onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
                 onLearn = { navController.open(Routes.LEARN) },
                 onLevelTest = { navController.open(Routes.exam(ExamPapers.LEVEL_TEST)) },
+                onTrain = { navController.open(Routes.TRAINING) },
                 onScan = { navController.open(Routes.SCAN) },
                 onBoard = { navController.open(Routes.ANALYSIS) },
                 onSettings = { navController.open(Routes.SETTINGS) },
@@ -77,7 +79,7 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
     }
 }
 
-/** The list of lessons, a lesson and an exam. */
+/** The list of lessons, a lesson, an exam and the daily training. */
 private fun NavGraphBuilder.courseScreens(navController: NavHostController) {
     composable(Routes.LEARN) {
         LearnScreen(
@@ -101,6 +103,12 @@ private fun NavGraphBuilder.courseScreens(navController: NavHostController) {
             onBack = { navController.goBack() },
             onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
             onAllLessons = { navController.openLessonList() },
+        )
+    }
+    composable(Routes.TRAINING) {
+        TrainingScreen(
+            onBack = { navController.goBack() },
+            onLessons = { navController.openLessonList() },
         )
     }
 }

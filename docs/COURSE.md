@@ -265,6 +265,26 @@ three languages, run the tests, and read the `EXAM` part of `app/build/course-re
 Spread the right answers of the quizzes over the places 1, 2 and 3 - the tests refuse an exam
 whose answers are nearly always in the same place.
 
+## The daily training
+
+The app asks the exercises again, a few every day, so that the learner does not forget them
+("Daily training" on the home screen). There is nothing to write for it: every exercise of a
+lesson and every question of an exam is in the training as soon as the learner has finished the
+lesson it belongs to - for an exam question that is the lesson of its `from` line.
+
+In the training an exercise behaves as in its lesson (try again, hint, show the answer) and a
+question as in its exam (one try, then the explanation), with the same words. So a good `wrong`
+text and a good `explain` text are read more than once: they are what the learner sees each time
+the exercise comes back.
+
+The phone remembers every exercise under the ids of its lesson and its step (`liberties/count`),
+and every question under the ids of its exam and the question (`beginner-exam#ladder`).
+**Do not rename an id that has been released.** Nothing breaks, but the learners' phones take a
+renamed exercise for a new one, and a renamed lesson for one that was never done.
+
+How often an exercise comes back, how many a session asks and the daily goals are in the code:
+[ARCHITECTURE.md](ARCHITECTURE.md), "Where to change what".
+
 ## Adding a language
 
 The course speaks the languages of the app (`docs/ARCHITECTURE.md`, "Languages"). For a new one,
@@ -299,6 +319,9 @@ A lesson may quote a button of the app ("Scan board"); use the button's words in
 - every question names a lesson (`from`) that exists and that the learner has met by then;
 - the right answers of an exam's quizzes are not nearly all in the same place.
 
+`TrainingContentTest` (app) checks that the daily training finds every exercise and every exam
+question of the course, each under a name of its own and with its question in every language.
+
 The parsers and the problem logic have their own tests in `core` (`core/src/test/.../course/`).
 
 ## The code
@@ -314,7 +337,8 @@ The parsers and the problem logic have their own tests in `core` (`core/src/test
 | a lesson on the screen | `app/.../feature/lesson/` - see below |
 | reading an exam file and checking it | `core/.../course/Exam.kt`, `ExamChecks.kt` |
 | an exam on the screen, and the level test | `app/.../feature/exam/` - see below |
-| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml`, `strings_exam.xml` |
+| the daily training: which exercises it asks, when they come back, the daily goal | `app/.../feature/training/`, `app/.../data/training/`, `core/.../training/` - see [ARCHITECTURE.md](ARCHITECTURE.md) |
+| the texts of these screens (buttons, "Right!") | `res/values*/strings_home.xml`, `strings_learn.xml`, `strings_exam.xml`, `strings_training.xml` |
 
 Inside `feature/lesson/`:
 

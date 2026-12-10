@@ -20,6 +20,11 @@ explained after every answer, and at the end the score and the lessons to look a
 **level test** on the home screen asks questions of every level, easiest first, and tells a new
 user where to start. Now 87 exam questions.
 
+**Daily training** - a few minutes a day: ten exercises from the lessons the learner has
+finished, with the exam questions about them. An exercise answered right comes back after a day,
+then after 3, 7, 16 and 35 days; a mistake brings it back at the end of the session and the next
+day. A daily goal (5 to 30 exercises) and the count of days in a row keep the habit going.
+
 **Analyse your own games:**
 
 1. **Scan** - take a photo of a board (or pick one from the gallery, or share one from another app).
@@ -64,7 +69,7 @@ The code is kept in many small files, one job each, on purpose - please keep it 
 | Folder | What is in it |
 |---|---|
 | `app/` | The screens (Kotlin, Jetpack Compose), and the lessons of the course (`app/src/main/assets/course/`). |
-| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves, reading lessons and judging answers. |
+| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves, reading lessons and judging answers, the rules of the daily training. |
 | `engine/` | KataGo (C++), the two neural networks, and the Kotlin code that talks to the engine. |
 | `vision/` | Reading a board from a photo (C++ with OpenCV) and its Kotlin code. |
 | `gradle/` | The Gradle distribution (in two pieces), the list of versions, and two build scripts. |

@@ -3,12 +3,24 @@ package com.baduklens.app.feature.home
 import com.baduklens.app.data.course.CoursePath
 import com.baduklens.app.data.course.CourseProgress
 import com.baduklens.app.data.course.CourseRepository
+import com.baduklens.app.data.training.TrainingProgress
+import com.baduklens.app.feature.training.TrainingDeck
+import com.baduklens.core.training.DrillPicker
 
-/** Puts the course, its words and the learner's progress together into what the home screen shows. */
+/** Puts the course, its words, the learner's progress and their training together into what the home screen shows. */
 internal object HomeUi {
 
-    /** [language] is the language of the words: "en", "es" or "ko". */
-    suspend fun of(course: CourseRepository, language: String, progress: CourseProgress): HomeUiState {
+    /**
+     * @param language the language of the words: "en", "es" or "ko".
+     * @param today the day, as `LocalDate.toEpochDay()` counts it.
+     */
+    suspend fun of(
+        course: CourseRepository,
+        language: String,
+        progress: CourseProgress,
+        training: TrainingProgress = TrainingProgress(),
+        today: Long = 0,
+    ): HomeUiState {
         val outline = course.outline()
         if (outline.levels.isEmpty()) return HomeUiState(HomeStatus.NO_COURSE)
         val names = course.names(language)
@@ -31,6 +43,18 @@ internal object HomeUi {
             total = level.lessonIds.size,
             next = next,
         )
-        return HomeUiState(HomeStatus.LEARNING, place = place, hasLevelTest = hasLevelTest)
+        return HomeUiState(HomeStatus.LEARNING, place = place, hasLevelTest = hasLevelTest, today = todayOf(course, progress, training, today))
+    }
+
+    private suspend fun todayOf(course: CourseRepository, progress: CourseProgress, training: TrainingProgress, today: Long): TodayUi {
+        val deck = TrainingDeck.of(course, progress.done).map { it.key }
+        val stats = training.stats
+        return TodayUi(
+            solved = stats.solvedOn(today),
+            goal = stats.goal,
+            streak = stats.streakOn(today),
+            waiting = DrillPicker.waiting(deck, training.reviews, today),
+            canTrain = deck.isNotEmpty(),
+        )
     }
 }
