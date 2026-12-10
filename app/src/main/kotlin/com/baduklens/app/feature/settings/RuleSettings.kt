@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.data.AppSettings
+import com.baduklens.app.ui.text.Formats
 import com.baduklens.core.model.RuleSet
 
 /** Settings of the game: the rule set and the komi (White's compensation for playing second). */
@@ -36,7 +37,7 @@ internal fun RuleSettings(settings: AppSettings, onChange: ((AppSettings) -> App
             FilledTonalIconButton(onClick = { onChange { it.withKomi(it.komi - KOMI_STEP) } }) {
                 Icon(Icons.Filled.Remove, contentDescription = stringResource(R.string.settings_komi_less))
             }
-            Text(settings.komi.toString(), Modifier.width(56.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+            Text(Formats.number(settings.komi), Modifier.width(56.dp), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
             FilledTonalIconButton(onClick = { onChange { it.withKomi(it.komi + KOMI_STEP) } }) {
                 Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.settings_komi_more))
             }

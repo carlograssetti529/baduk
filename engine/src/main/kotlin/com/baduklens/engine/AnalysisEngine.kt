@@ -43,5 +43,9 @@ interface AnalysisEngine {
     fun recentLog(): List<String>
 }
 
-/** The engine could not do what was asked. [message] is technical text for logs and diagnostics. */
-class EngineException(message: String) : Exception(message)
+/**
+ * The engine could not do what was asked. [failure] says what went wrong; [detail] is the engine's
+ * own technical text (English, may be empty), for logs and diagnostics.
+ */
+class EngineException(val failure: EngineFailure, val detail: String = "") :
+    Exception(if (detail.isEmpty()) failure.name else failure.name + ": " + detail)

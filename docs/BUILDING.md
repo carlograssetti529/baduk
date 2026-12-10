@@ -105,8 +105,10 @@ If a `local.properties` file exists, `build-apk.bat` uses the SDK named in it.
 
 ## 4. Changing Kotlin code, texts, pictures
 
-Just build again; nothing else is needed. Texts are in `app/src/main/res/values/` (English) and
-`values-ko/` (Korean). [ARCHITECTURE.md](ARCHITECTURE.md) has a "where to change what" table.
+Just build again; nothing else is needed. Texts are in `app/src/main/res/values/` (English),
+`values-es/` (Spanish) and `values-ko/` (Korean): change a text in all three. `build-apk.bat test`
+says which text or language is incomplete. [ARCHITECTURE.md](ARCHITECTURE.md) has a "where to
+change what" table and a part about languages.
 
 ## 5. Changing C++ code (the AI engine, the board reader)
 

@@ -6,6 +6,7 @@ import com.baduklens.app.feature.analysis.explain.MoveExplanation
 import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.game.GameRecord
 import com.baduklens.core.model.Position
+import com.baduklens.engine.EngineFailure
 import com.baduklens.engine.EngineState
 
 /** What the engine is doing with the position on the board. */
@@ -18,7 +19,11 @@ sealed interface SearchState {
 
     data class Finished(val result: AnalysisResult, val maxVisits: Int) : SearchState
 
-    data class Failed(val message: String) : SearchState
+    /**
+     * The search ended without an answer. [failure] says why, if the engine said so;
+     * [detail] is the engine's own technical text (English, may be empty).
+     */
+    data class Failed(val failure: EngineFailure?, val detail: String = "") : SearchState
 }
 
 /** What a tap on the board does while the board is being edited. */

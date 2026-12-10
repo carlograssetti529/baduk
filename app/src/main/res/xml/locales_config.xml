@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The languages the app is translated into, for the phone. On Android 13 and newer this gives the
+    app its own line under "App languages" in the phone's settings; older phones ignore the file.
+
+    Keep it the same as the list in data/AppLanguage.kt - a test (TranslationsTest) compares the two.
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en-US" />
+    <locale android:name="es" />
+    <locale android:name="ko" />
+</locale-config>

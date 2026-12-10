@@ -5,4 +5,11 @@
     <string name="back">뒤로</string>
     <string name="black">흑</string>
     <string name="white">백</string>
+
+    <!--
+        The language of the texts in this folder, as Android names it. Numbers are written the way
+        this language does (ui/text/Formats.kt), and the list of licences uses it. Not a text to
+        translate: values/ has "en-US", values-es/ has "es", values-ko/ has "ko".
+    -->
+    <string name="language_tag">ko</string>
 </resources>

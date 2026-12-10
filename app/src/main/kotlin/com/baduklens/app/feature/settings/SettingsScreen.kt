@@ -28,7 +28,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.baduklens.app.R
 import com.baduklens.app.data.AppSettings
 
-/** The settings screen. Each group of settings is in its own file: engine, rules, display. */
+/** The settings screen. Each group of settings is in its own file: engine, rules, display, language. */
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
@@ -67,6 +67,7 @@ fun SettingsContent(
                 EngineSettings(state, onChange)
                 RuleSettings(state.settings, onChange)
                 DisplaySettings(state.settings, onChange)
+                LanguageSettings(state.settings, onChange)
                 OutlinedButton(onClick = onAbout) { Text(stringResource(R.string.settings_about)) }
             }
         }

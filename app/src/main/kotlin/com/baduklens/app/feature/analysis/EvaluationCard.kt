@@ -18,6 +18,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.ui.components.StoneDot
+import com.baduklens.app.ui.text.Formats
+import com.baduklens.app.ui.text.sentence
 import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.model.Stone
 import kotlin.math.abs
@@ -82,10 +84,18 @@ private fun SearchProgress(search: SearchState, onThinkDeeper: () -> Unit) {
             TextButton(onClick = onThinkDeeper) { Text(stringResource(R.string.analysis_think_deeper)) }
         }
         is SearchState.Failed -> Text(
-            stringResource(R.string.analysis_search_failed, search.message),
+            failedText(search),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
         )
         SearchState.Idle -> Unit
     }
 }
+
+/** "The analysis stopped.", then what went wrong, then the engine's own (English) words if it gave any. */
+@Composable
+private fun failedText(failed: SearchState.Failed): String = listOfNotNull(
+    stringResource(R.string.analysis_search_failed),
+    failed.failure?.let { stringResource(it.sentence()) },
+    failed.detail.takeIf { it.isNotBlank() },
+).joinToString(" ")

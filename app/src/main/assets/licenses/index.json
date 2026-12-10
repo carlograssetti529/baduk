@@ -1,99 +1,143 @@
 {
-  "comment": "The software inside the app, shown on the About screen. To add one: put its licence text into this folder and add an entry here. The texts are copies of the licence files under engine/third_party and vision/third_party - copy them again after updating a library.",
+  "comment": "The software inside the app, shown on the About screen. To add one: put its licence text into this folder and add an entry here. \"name\" and \"usedFor\" are English; \"usedFor_es\", \"usedFor_ko\" (and \"name_es\", \"name_ko\" where the name is not a proper name) are the same in Spanish and Korean - what is missing is shown in English, and a test of :app (TranslationsTest) asks for every \"usedFor\". The licence texts themselves are legal texts and are never translated. They are copies of the licence files under engine/third_party and vision/third_party - copy them again after updating a library.",
   "licenses": [
     {
       "name": "KataGo",
       "usedFor": "The Go engine that finds the best moves",
+      "usedFor_es": "El motor de Go que encuentra las mejores jugadas",
+      "usedFor_ko": "가장 좋은 수를 찾는 바둑 엔진",
       "file": "katago.txt"
     },
     {
       "name": "KataGo neural networks",
+      "name_es": "Redes neuronales de KataGo",
+      "name_ko": "KataGo 신경망",
       "usedFor": "The trained networks the engine thinks with",
+      "usedFor_es": "Las redes entrenadas con las que piensa el motor",
+      "usedFor_ko": "엔진이 수를 읽을 때 쓰는 학습된 신경망",
       "file": "katago-networks.txt"
     },
     {
       "name": "Eigen",
       "usedFor": "Fast arithmetic for the engine",
+      "usedFor_es": "Cálculo rápido para el motor",
+      "usedFor_ko": "엔진을 위한 빠른 수치 계산",
       "file": "eigen.txt"
     },
     {
       "name": "TCLAP",
       "usedFor": "Part of KataGo: reads its start options",
+      "usedFor_es": "Parte de KataGo: lee sus opciones de arranque",
+      "usedFor_ko": "KataGo의 일부: 시작 옵션을 읽습니다",
       "file": "katago-tclap.txt"
     },
     {
       "name": "JSON for Modern C++",
       "usedFor": "Part of KataGo: reads and writes the engine's messages",
+      "usedFor_es": "Parte de KataGo: lee y escribe los mensajes del motor",
+      "usedFor_ko": "KataGo의 일부: 엔진의 메시지를 읽고 씁니다",
       "file": "katago-json.txt"
     },
     {
       "name": "ghc::filesystem",
       "usedFor": "Part of KataGo: file handling",
+      "usedFor_es": "Parte de KataGo: manejo de archivos",
+      "usedFor_ko": "KataGo의 일부: 파일 처리",
       "file": "katago-filesystem.txt"
     },
     {
       "name": "half",
       "usedFor": "Part of KataGo: half-precision numbers",
+      "usedFor_es": "Parte de KataGo: números de media precisión",
+      "usedFor_ko": "KataGo의 일부: 반정밀도 수",
       "file": "katago-half.txt"
     },
     {
       "name": "SHA-2 by Aaron D. Gifford",
+      "name_es": "SHA-2 de Aaron D. Gifford",
+      "name_ko": "SHA-2 (Aaron D. Gifford)",
       "usedFor": "Part of KataGo: checksums",
+      "usedFor_es": "Parte de KataGo: sumas de comprobación",
+      "usedFor_ko": "KataGo의 일부: 체크섬",
       "file": "katago-sha2.txt"
     },
     {
       "name": "OpenCV",
       "usedFor": "Image processing for reading a board from a photo",
+      "usedFor_es": "Procesamiento de imágenes para leer un tablero en una foto",
+      "usedFor_ko": "사진에서 바둑판을 읽기 위한 영상 처리",
       "file": "opencv.txt"
     },
     {
       "name": "Berkeley SoftFloat",
       "usedFor": "Part of OpenCV: exact arithmetic",
+      "usedFor_es": "Parte de OpenCV: aritmética exacta",
+      "usedFor_ko": "OpenCV의 일부: 정확한 연산",
       "file": "opencv-softfloat.txt"
     },
     {
       "name": "oneTBB",
       "usedFor": "Part of OpenCV: running work on several processor cores",
+      "usedFor_es": "Parte de OpenCV: reparte el trabajo entre varios núcleos del procesador",
+      "usedFor_ko": "OpenCV의 일부: 여러 프로세서 코어에 작업을 나눕니다",
       "file": "opencv-tbb.txt"
     },
     {
       "name": "Intel ITT API",
       "usedFor": "Part of OpenCV: performance measuring hooks",
+      "usedFor_es": "Parte de OpenCV: puntos de medición del rendimiento",
+      "usedFor_ko": "OpenCV의 일부: 성능 측정용 연결점",
       "file": "opencv-ittnotify.txt"
     },
     {
       "name": "cpufeatures",
       "usedFor": "Part of OpenCV: finds out what the processor can do",
+      "usedFor_es": "Parte de OpenCV: averigua qué puede hacer el procesador",
+      "usedFor_ko": "OpenCV의 일부: 프로세서의 기능을 알아냅니다",
       "file": "opencv-cpufeatures.txt"
     },
     {
       "name": "Carotene (NVIDIA)",
       "usedFor": "Part of OpenCV on phones with ARM processors",
+      "usedFor_es": "Parte de OpenCV en teléfonos con procesador ARM",
+      "usedFor_ko": "ARM 프로세서 휴대전화에서 쓰는 OpenCV의 일부",
       "file": "opencv-carotene.txt"
     },
     {
       "name": "KleidiCV (Arm)",
       "usedFor": "Part of OpenCV on phones with ARM processors",
+      "usedFor_es": "Parte de OpenCV en teléfonos con procesador ARM",
+      "usedFor_ko": "ARM 프로세서 휴대전화에서 쓰는 OpenCV의 일부",
       "file": "apache-2.0.txt"
     },
     {
       "name": "Intel IPP",
       "usedFor": "Part of OpenCV on Intel and AMD processors (emulators)",
+      "usedFor_es": "Parte de OpenCV en procesadores Intel y AMD (emuladores)",
+      "usedFor_ko": "Intel·AMD 프로세서(에뮬레이터)에서 쓰는 OpenCV의 일부",
       "file": "opencv-ipp.txt"
     },
     {
       "name": "CGobanRecog",
       "usedFor": "Finds the board and the stones in a photo; from ChinChangYang's KataGo fork",
+      "usedFor_es": "Encuentra el tablero y las piedras en una foto; del fork de KataGo de ChinChangYang",
+      "usedFor_ko": "사진에서 바둑판과 돌을 찾습니다. ChinChangYang의 KataGo 포크에서 가져왔습니다",
       "file": "gobanrecog.txt"
     },
     {
       "name": "AndroidX, Jetpack Compose, CameraX",
       "usedFor": "The app's screens, camera and settings",
+      "usedFor_es": "Las pantallas, la cámara y los ajustes de la aplicación",
+      "usedFor_ko": "앱의 화면, 카메라, 설정",
       "file": "apache-2.0.txt"
     },
     {
       "name": "Kotlin and kotlinx libraries",
+      "name_es": "Kotlin y bibliotecas kotlinx",
+      "name_ko": "Kotlin 및 kotlinx 라이브러리",
       "usedFor": "The language the app is written in",
+      "usedFor_es": "El lenguaje en el que está escrita la aplicación",
+      "usedFor_ko": "앱을 작성한 프로그래밍 언어",
       "file": "apache-2.0.txt"
     }
   ]

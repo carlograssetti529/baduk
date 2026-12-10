@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the "why this move" explanation (feature/analysis/explain). -->
+
+    <!-- The players, and the colours of their stones, as they appear inside the sentences below.
+         Spanish: the colour stands AFTER the noun and must fit one stone as well as many
+         ("1 piedra de Negro", "3 piedras de Negro"), so it is written as "of Black" / "of White". -->
+    <string name="explain_player_black">Negro</string>
+    <string name="explain_player_white">Blanco</string>
+    <string name="explain_colour_black">de Negro</string>
+    <string name="explain_colour_white">de Blanco</string>
+    <string name="explain_move_pass">pasar</string>
+
+    <!-- %1$s = the move, for example D4 -->
+    <string name="explain_title_best">Por qué %1$s es la mejor jugada</string>
+    <string name="explain_title_other">Qué consigue %1$s</string>
+    <string name="explain_title_pass_best">Por qué pasar es lo mejor</string>
+    <string name="explain_title_pass_other">Qué consigue pasar</string>
+
+    <!-- %1$s = the move, %2$s = the player, %3$s = percent, %4$s = points -->
+    <string name="explain_outlook_ahead">Después de %1$s, el motor da a %2$s un %3$s de probabilidad de ganar, con %4$s puntos de ventaja.</string>
+    <string name="explain_outlook_behind">Después de %1$s, el motor da a %2$s un %3$s de probabilidad de ganar, con %4$s puntos de desventaja.</string>
+    <string name="explain_outlook_even">Después de %1$s, el motor da a %2$s un %3$s de probabilidad de ganar, con el marcador igualado.</string>
+
+    <!-- %1$s = the player, %2$s = the move -->
+    <string name="explain_picture_played">Figura 1 · Jugada de %1$s: %2$s</string>
+    <!-- %1$s = the other player -->
+    <string name="explain_picture_otherwise">Figura 2 · %1$s juega aquí primero</string>
+    <string name="explain_picture_numbers">Los números indican el orden esperado de las jugadas.</string>
+    <string name="explain_picture_captured">Las piedras tenues son las que se capturan con estas jugadas.</string>
+    <string name="explain_comparing">Comprobando qué pasa si %1$s juega aquí primero…</string>
+    <string name="explain_legend">△ marca las piedras de las que habla el texto. Puntos sombreados: de quién se espera que sean tras las jugadas mostradas.</string>
+    <string name="explain_heading_rivals">Comparada con las otras jugadas</string>
+
+    <!-- What the move does at once. %1$d = how many, %2$s = colour of the stones -->
+    <plurals name="explain_captures">
+        <item quantity="one">Captura %1$d piedra %2$s.</item>
+        <item quantity="many">Captura %1$d piedras %2$s.</item>
+        <item quantity="other">Captura %1$d piedras %2$s.</item>
+    </plurals>
+    <!-- %1$s = the other player -->
+    <string name="explain_takes_ko">Captura una piedra en un ko: %1$s no puede recapturar de inmediato.</string>
+    <plurals name="explain_rescues">
+        <item quantity="one">Salva %1$d piedra %2$s que podía ser capturada.</item>
+        <item quantity="many">Salva %1$d piedras %2$s que podían ser capturadas.</item>
+        <item quantity="other">Salva %1$d piedras %2$s que podían ser capturadas.</item>
+    </plurals>
+    <plurals name="explain_atari">
+        <item quantity="one">Pone %1$d piedra %2$s en atari: solo le queda una libertad.</item>
+        <item quantity="many">Pone %1$d piedras %2$s en atari: solo les queda una libertad.</item>
+        <item quantity="other">Pone %1$d piedras %2$s en atari: solo les queda una libertad.</item>
+    </plurals>
+    <string name="explain_joins">Une %1$d grupos %2$s en uno solo.</string>
+    <string name="explain_cuts">Ocupa el punto donde %1$d grupos %2$s podían haberse unido.</string>
+    <string name="explain_sacrifice">La piedra puede ser capturada de inmediato: es un sacrificio.</string>
+    <!-- %1$s and %3$s = players, %2$d and %4$d = stones -->
+    <string name="explain_line_both">En la secuencia esperada, %1$s captura %2$d y %3$s captura %4$d.</string>
+    <!-- %1$d = stones, %2$s = player -->
+    <plurals name="explain_line_one_side">
+        <item quantity="one">En la secuencia esperada, %2$s captura %1$d piedra.</item>
+        <item quantity="many">En la secuencia esperada, %2$s captura %1$d piedras.</item>
+        <item quantity="other">En la secuencia esperada, %2$s captura %1$d piedras.</item>
+    </plurals>
+
+    <!-- Set against the other player moving here first. %1$d = how many, %2$s = colour, %3$s = the other player -->
+    <plurals name="explain_kills">
+        <item quantity="one">Se espera que la piedra %2$s marcada (△) muera. Si %3$s juega aquí primero, es más probable que viva.</item>
+        <item quantity="many">Se espera que las %1$d piedras %2$s marcadas (△) mueran. Si %3$s juega aquí primero, es más probable que vivan.</item>
+        <item quantity="other">Se espera que las %1$d piedras %2$s marcadas (△) mueran. Si %3$s juega aquí primero, es más probable que vivan.</item>
+    </plurals>
+    <plurals name="explain_saves">
+        <item quantity="one">Se espera que la piedra %2$s marcada (△) viva. Si %3$s juega aquí primero, es más probable que muera.</item>
+        <item quantity="many">Se espera que las %1$d piedras %2$s marcadas (△) vivan. Si %3$s juega aquí primero, es más probable que mueran.</item>
+        <item quantity="other">Se espera que las %1$d piedras %2$s marcadas (△) vivan. Si %3$s juega aquí primero, es más probable que mueran.</item>
+    </plurals>
+    <!-- %1$s = the player, %2$d = points, %3$s = the other player -->
+    <string name="explain_gains_area">Se espera que %1$s consiga los %2$d puntos sombreados. Si %3$s juega aquí primero, %1$s probablemente no los consiga.</string>
+    <plurals name="explain_worth">
+        <item quantity="one">Jugar aquí primero vale aproximadamente %1$d punto.</item>
+        <item quantity="many">Jugar aquí primero vale aproximadamente %1$d puntos.</item>
+        <item quantity="other">Jugar aquí primero vale aproximadamente %1$d puntos.</item>
+    </plurals>
+    <string name="explain_worth_little">Quién juegue aquí primero cambia el resultado en menos de un punto.</string>
+    <!-- %1$s = the other player, %2$s = the move -->
+    <string name="explain_opponent_same">%1$s quiere el mismo punto: %2$s es también la mejor jugada de %1$s aquí.</string>
+    <!-- %1$s = the other player -->
+    <string name="explain_opponent_would_pass">%1$s no tiene nada que ganar aquí: aunque pudiera jugar aquí primero, %1$s preferiría pasar.</string>
+    <!-- %1$s = the player, %2$s = the other player, %3$s = the other player's move -->
+    <string name="explain_opponent_other">Si %1$s juega en otra parte, la mejor jugada de %2$s aquí es %3$s.</string>
+
+    <!-- Set against the other suggestions. %1$s = letter, %2$s = move, %3$s and %4$s = points / percent -->
+    <string name="explain_about_as_good">%1$s (%2$s) es más o menos igual de buena.</string>
+    <string name="explain_next_both">La siguiente mejor jugada, %1$s (%2$s), es %3$s puntos peor y tiene un %4$s menos de probabilidad de ganar.</string>
+    <string name="explain_next_points">La siguiente mejor jugada, %1$s (%2$s), es %3$s puntos peor.</string>
+    <string name="explain_next_winrate">La siguiente mejor jugada, %1$s (%2$s), tiene un %3$s menos de probabilidad de ganar.</string>
+    <string name="explain_best_both">%1$s (%2$s) es %3$s puntos mejor y tiene un %4$s más de probabilidad de ganar.</string>
+    <string name="explain_best_points">%1$s (%2$s) es %3$s puntos mejor.</string>
+    <string name="explain_best_winrate">%1$s (%2$s) tiene un %3$s más de probabilidad de ganar.</string>
+</resources>

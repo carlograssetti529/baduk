@@ -21,6 +21,7 @@ internal object SettingsKeys {
     private val SUGGESTION_COUNT = intPreferencesKey("suggestion_count")
     private val SHOW_OWNERSHIP = booleanPreferencesKey("show_ownership")
     private val SHOW_COORDINATES = booleanPreferencesKey("show_coordinates")
+    private val LANGUAGE = stringPreferencesKey("language")
 
     /** Builds the settings from what is stored; anything missing or out of range gets its default. */
     fun read(stored: Preferences): AppSettings {
@@ -37,6 +38,7 @@ internal object SettingsKeys {
                 .coerceIn(1, AppSettings.MAX_SUGGESTIONS),
             showOwnership = stored[SHOW_OWNERSHIP] ?: defaults.showOwnership,
             showCoordinates = stored[SHOW_COORDINATES] ?: defaults.showCoordinates,
+            language = AppLanguage.entries.firstOrNull { it.name == stored[LANGUAGE] } ?: defaults.language,
         )
     }
 
@@ -50,6 +52,7 @@ internal object SettingsKeys {
         target[SUGGESTION_COUNT] = settings.suggestionCount
         target[SHOW_OWNERSHIP] = settings.showOwnership
         target[SHOW_COORDINATES] = settings.showCoordinates
+        target[LANGUAGE] = settings.language.name
     }
 
     private fun <T> MutablePreferences.setOrRemove(key: Preferences.Key<T>, value: T?) {

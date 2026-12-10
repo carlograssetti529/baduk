@@ -44,12 +44,12 @@ internal class PositionAnalyzer(private val engine: AnalysisEngine) {
                 emit(if (result.isFinal) SearchState.Finished(result, key.maxVisits) else SearchState.Running(result, key.maxVisits))
             }
         } catch (e: EngineException) {
-            emit(SearchState.Failed(e.message.orEmpty()))
+            emit(SearchState.Failed(e.failure, e.detail))
             return@flow
         }
         // The engine may end a search without a last report; then the newest one is the answer.
         val last = newest
-        if (last == null) emit(SearchState.Failed("")) else if (!last.isFinal) emit(SearchState.Finished(last, key.maxVisits))
+        if (last == null) emit(SearchState.Failed(failure = null)) else if (!last.isFinal) emit(SearchState.Finished(last, key.maxVisits))
     }
 
     private fun requestFor(key: SearchKey) = AnalysisRequest(

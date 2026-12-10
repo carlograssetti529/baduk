@@ -5,6 +5,7 @@ import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.analysis.KataGoMessage
 import com.baduklens.core.analysis.KataGoProtocol
 import com.baduklens.engine.EngineException
+import com.baduklens.engine.EngineFailure
 import java.io.File
 import kotlin.concurrent.thread
 import kotlinx.coroutines.CompletableDeferred
@@ -22,7 +23,7 @@ import kotlinx.coroutines.flow.flow
  */
 internal class EngineSession(
     private val log: LogBuffer,
-    private val onStopped: (session: EngineSession, reason: String) -> Unit,
+    private val onStopped: (session: EngineSession, detail: String) -> Unit,
 ) {
     private val queries = QueryRegistry()
     private val version = CompletableDeferred<String>()
@@ -34,7 +35,7 @@ internal class EngineSession(
      */
     fun start(configFile: File, modelFile: File) {
         val started = KataGoNative.start(utf8(configFile.absolutePath), utf8(modelFile.absolutePath))
-        if (!started) throw EngineException("The engine could not be started. ${nativeError()}".trim())
+        if (!started) throw EngineException(EngineFailure.START, nativeError())
         readers = listOf(
             thread(name = "katago-answers", isDaemon = true) { readAnswers() },
             thread(name = "katago-log", isDaemon = true) { readLog() },
@@ -67,7 +68,7 @@ internal class EngineSession(
     }
 
     private fun send(line: String) {
-        if (!KataGoNative.send(utf8(line))) throw EngineException("The engine is not running")
+        if (!KataGoNative.send(utf8(line))) throw EngineException(EngineFailure.NOT_RUNNING)
     }
 
     private fun readAnswers() {
@@ -76,11 +77,10 @@ internal class EngineSession(
             handle(String(bytes, Charsets.UTF_8))
         }
         // No more answers: the engine has ended, either because it was asked to or because it failed.
-        val reason = nativeError().ifEmpty { "The engine has stopped" }
-        val error = EngineException(reason)
+        val error = EngineException(EngineFailure.STOPPED, nativeError())
         queries.failAll(error)
         version.completeExceptionally(error)
-        onStopped(this, reason)
+        onStopped(this, error.detail)
     }
 
     private fun readLog() {
@@ -98,7 +98,7 @@ internal class EngineSession(
             is KataGoMessage.Warning -> log.add("app: engine warning for ${message.id}: ${message.message}")
             is KataGoMessage.Error -> {
                 log.add("app: engine error for ${message.id} (${message.field}): ${message.message}")
-                message.id?.let { queries.fail(it, EngineException(message.message)) }
+                message.id?.let { queries.fail(it, EngineException(EngineFailure.REQUEST, message.message)) }
             }
             is KataGoMessage.Unknown -> log.add("app: ignored engine output: ${line.take(MAX_LOGGED_LINE)}")
         }

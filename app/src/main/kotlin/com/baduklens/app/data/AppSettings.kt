@@ -26,6 +26,8 @@ data class AppSettings(
     val showOwnership: Boolean = true,
     /** Show the letters and numbers around the board. */
     val showCoordinates: Boolean = true,
+    /** The language of the app's texts. */
+    val language: AppLanguage = AppLanguage.SYSTEM,
 ) {
     /** The rules and komi in the form the engine request wants. */
     val gameSettings: GameSettings

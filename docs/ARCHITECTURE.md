@@ -68,7 +68,10 @@
 
 | I want to change ... | Look here |
 |---|---|
-| a text | `app/src/main/res/values/strings_*.xml`, Korean in `values-ko/` |
+| a text | `app/src/main/res/values/strings_*.xml` (English), and the same name in `values-es/` (Spanish) and `values-ko/` (Korean). The tests say what is missing |
+| a language: add one, or how the choice in the settings works | "Languages" below |
+| how numbers are written ("52.3%" or "52,3 %") | `app/.../ui/text/Formats.kt`, `ShownLocale.kt` |
+| the sentence shown when the engine fails | `app/.../ui/text/EngineFailureText.kt` and `engine_failure_*` in `strings_analysis.xml`; the kinds of failure: `engine/.../EngineFailure.kt` |
 | a colour, the theme | `app/.../ui/theme/` (`Color.kt`, `BoardColors.kt`) |
 | how the board, stones or marks are drawn | `app/.../ui/board/`, one file per layer (`StonesLayer.kt`, `SuggestionsLayer.kt`, ...) |
 | what is drawn on the analysis board | `app/.../feature/analysis/BoardMarks.kt` |
@@ -95,7 +98,7 @@
 | SGF reading and writing | `core/.../sgf/` |
 | navigation between screens | `app/.../navigation/` |
 | objects shared by all screens | `app/.../AppContainer.kt` |
-| licence texts shown in the app | `app/src/main/assets/licenses/` (`index.json` lists them) |
+| licence texts shown in the app | `app/src/main/assets/licenses/` (`index.json` lists them and says in every language what each one is for) |
 | a version number | `gradle/libs.versions.toml`, then `offline/README.md` |
 | the build tools (Java, Android SDK, NDK) | `toolchain/README.md` |
 | what `build-apk.bat` does | `build-apk.bat`, `tools/use-bundled-tools.bat`, `tools/join-large-files.bat` |
@@ -115,6 +118,39 @@ Every screen under `feature/` has the same parts:
 
 Because drawing code only gets plain data, most logic can be tested without a phone.
 
+## Languages
+
+The app is written in English (US), Spanish and Korean. Android picks the texts by the phone's
+language; every other language gets English. *Settings > Language* chooses one for this app alone.
+
+| What | Where |
+|---|---|
+| the texts | `app/src/main/res/values/` (English), `values-es/`, `values-ko/`: one `strings_<screen>.xml` per screen, the same names in every folder |
+| the languages of the settings, each named in its own words | `app/.../data/AppLanguage.kt` |
+| the control in the settings | `app/.../feature/settings/LanguageSettings.kt` |
+| giving the window the chosen language | `MainActivity.attachBaseContext` with `ChosenLanguage.kt`. It happens before anything is drawn. When another language is chosen, `MainActivity` builds the window again (`recreate`); the screens keep their state, as after a rotation |
+| the list for the phone (Android 13 and newer: "App languages") | `app/src/main/res/xml/locales_config.xml` |
+| numbers | `ui/text/Formats.kt`: written the way of the language on the screen, with the phone's country if it has one for that language |
+| texts that are not string resources | what each licence is for: `assets/licenses/index.json` (`usedFor_es`, `usedFor_ko`). Names of networks added later: `feature/settings/ModelNames.kt` |
+
+Left in English on purpose: the licence texts (legal texts), the engine log on the About screen,
+and the engine's own words after a failure. A failure is first said in the user's language
+(`EngineFailureText.kt`); KataGo's technical text follows in small print.
+
+**Adding a language** (say French, tag `fr`):
+
+1. Copy the `strings*.xml` files of `res/values/` into a new folder `res/values-fr/` and translate
+   the texts. Keep the names and the placeholders (`%1$s`, `%2$d`), and set `language_tag` to `fr`.
+   A tag with a country, `pt-BR`, has the folder `values-pt-rBR`.
+2. Add the language to `AppLanguage.kt`: its tag and its name in its own words.
+3. Add it to `res/xml/locales_config.xml`, and to `localeFilters` in `app/build.gradle.kts`. That
+   list says which languages are packed into the APK: without it the libraries bring their own
+   texts in some 80 languages, and a phone set to "French, then Spanish" would be shown the app's
+   English texts instead of the Spanish ones.
+4. Add a `usedFor_fr` line to every entry of `assets/licenses/index.json`.
+5. Run the tests (`build-apk.bat test`). `TranslationsTest` names every text, placeholder, folder
+   or line that is missing - also later, when a text is added in English only.
+
 ## House rules
 
 - **Small files.** One job per file; aim for under 150 lines, never much over 200. When a file
@@ -122,7 +158,8 @@ Because drawing code only gets plain data, most logic can be tested without a ph
 - **Say why.** Every file starts with a short comment that says what it is for, in plain words.
 - **Numbers have names.** A limit like "at most 8 stones in a picture" is a named constant with a
   comment, next to the code that uses it.
-- **Texts are not in code.** They are string resources, in English and Korean.
+- **Texts are not in code.** They are string resources, in English, Spanish and Korean; a test keeps
+  the three complete (see "Languages").
 - **Nothing from the internet at run time.** No INTERNET permission, no downloads.
 - **Nothing from the internet at build time** either: see `offline/README.md`.
 - **Nothing installed.** The build tools are in `toolchain/`; scripts must not rely on anything
@@ -135,7 +172,7 @@ Because drawing code only gets plain data, most logic can be tested without a ph
 | core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
-| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection |
+| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts
 and the screens themselves are tested by hand on a phone or an emulator.

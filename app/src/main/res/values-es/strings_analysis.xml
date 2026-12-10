@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the analysis screen (feature/analysis). -->
+    <string name="analysis_scan">Escanear</string>
+    <string name="analysis_settings">Ajustes</string>
+    <string name="analysis_share">Compartir posición</string>
+    <string name="analysis_undo">Deshacer</string>
+    <string name="analysis_pass">Pasar</string>
+    <string name="analysis_edit">Editar tablero</string>
+    <string name="analysis_black_to_play">Juega Negro</string>
+    <string name="analysis_white_to_play">Juega Blanco</string>
+    <!-- %1$s = points, for example 1.5 -->
+    <string name="analysis_score_black">Negro lleva %1$s puntos de ventaja</string>
+    <string name="analysis_score_white">Blanco lleva %1$s puntos de ventaja</string>
+    <string name="analysis_score_even">La partida está igualada</string>
+    <!-- %1$d = playouts done, %2$d = playouts planned -->
+    <string name="analysis_progress">Pensando… %1$d de %2$d simulaciones</string>
+    <string name="analysis_done">Listo · %1$d simulaciones</string>
+    <string name="analysis_think_deeper">Pensar más a fondo</string>
+    <string name="analysis_search_failed">El análisis se detuvo.</string>
+    <string name="analysis_best_moves_black">Mejores jugadas para Negro</string>
+    <string name="analysis_best_moves_white">Mejores jugadas para Blanco</string>
+    <string name="analysis_visits">%1$d simulaciones</string>
+    <!-- %1$s = a list of moves, for example "D16 C3 D3" -->
+    <string name="analysis_variation">Secuencia esperada: %1$s</string>
+    <string name="analysis_play_move">Hacer esta jugada</string>
+    <string name="analysis_illegal_move">Esa jugada no está permitida aquí.</string>
+
+    <string name="welcome_title">Enséñame un tablero</string>
+    <string name="welcome_text">Toma una foto de un tablero de Go y el motor que lleva esta aplicación encuentra la mejor jugada. Todo funciona en tu teléfono, sin internet.</string>
+    <string name="welcome_tap_hint">O toca el tablero para colocar las piedras tú mismo.</string>
+
+    <string name="engine_unpacking">Preparando el motor. Solo hace falta una vez…</string>
+    <string name="engine_loading">Cargando la red neuronal…</string>
+    <string name="engine_no_network">Esta versión de la aplicación no incluye ninguna red neuronal, así que no puede analizar.</string>
+    <!-- What went wrong with the engine (ui/text/EngineFailureText.kt). The engine's own words are shown after it. -->
+    <string name="engine_failure_files">No se pudieron preparar los archivos del motor. Puede que el almacenamiento del teléfono esté lleno.</string>
+    <string name="engine_failure_library">El motor no puede funcionar en este dispositivo.</string>
+    <string name="engine_failure_start">El motor no arrancó.</string>
+    <string name="engine_failure_stopped">El motor se detuvo inesperadamente.</string>
+    <string name="engine_failure_not_running">El motor no está funcionando.</string>
+    <string name="engine_failure_request">El motor no pudo analizar esta posición.</string>
+    <string name="engine_retry">Reintentar</string>
+
+    <string name="edit_hint">Toca el tablero para colocar o quitar piedras.</string>
+    <string name="edit_black">Piedra negra</string>
+    <string name="edit_white">Piedra blanca</string>
+    <string name="edit_erase">Borrar</string>
+    <!-- %1$d = number of lines, for example 19 -->
+    <string name="edit_size">%1$d×%1$d</string>
+    <string name="edit_clear">Vaciar</string>
+    <string name="edit_done">Listo</string>
+    <string name="edit_clear_title">¿Vaciar el tablero?</string>
+    <string name="edit_clear_text">Se quitarán todas las piedras.</string>
+</resources>

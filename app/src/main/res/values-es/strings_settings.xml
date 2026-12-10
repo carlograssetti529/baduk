@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the settings screen (feature/settings). -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_about">Acerca de Baduk Lens</string>
+    <string name="settings_auto">Automático</string>
+    <!-- %1$d = the number that "automatic" stands for -->
+    <string name="settings_auto_with_value">Automático (%1$d)</string>
+
+    <string name="settings_engine">Motor</string>
+    <!-- %1$s = what the network is good for, %2$d = its size in megabytes -->
+    <string name="settings_network_line">%1$s %2$d MB.</string>
+    <string name="model_strong_title">Red fuerte</string>
+    <string name="model_strong_summary">Encuentra las mejores jugadas, pero necesita más tiempo.</string>
+    <string name="model_fast_title">Red rápida</string>
+    <string name="model_fast_summary">Responde rápido, juega un poco peor.</string>
+    <string name="settings_playouts">Simulaciones por posición</string>
+    <string name="settings_playouts_help">Cuántas variantes prueba el motor. Más es más fuerte y más lento.</string>
+    <string name="settings_threads">Hilos del procesador</string>
+    <string name="settings_threads_help">Más hilos van más rápido, pero gastan más batería.</string>
+
+    <string name="settings_rules">Reglas</string>
+    <string name="rules_korean">Coreanas</string>
+    <string name="rules_japanese">Japonesas</string>
+    <string name="rules_chinese">Chinas</string>
+    <string name="rules_aga">AGA</string>
+    <string name="rules_new_zealand">Neozelandesas</string>
+    <string name="rules_tromp_taylor">Tromp-Taylor</string>
+    <string name="settings_komi">Komi</string>
+    <string name="settings_komi_help">Puntos que recibe Blanco por jugar en segundo lugar.</string>
+    <string name="settings_komi_less">Menos komi</string>
+    <string name="settings_komi_more">Más komi</string>
+
+    <string name="settings_display">Tablero</string>
+    <!-- %1$d = how many moves -->
+    <string name="settings_suggestions">Jugadas sugeridas: %1$d</string>
+    <string name="settings_suggestions_help">Cuántas de las mejores jugadas del motor se marcan en el tablero.</string>
+    <string name="settings_territory">Mostrar territorio</string>
+    <string name="settings_territory_help">Sombrea los puntos que se espera que tenga cada bando.</string>
+    <string name="settings_coordinates">Mostrar coordenadas</string>
+    <string name="settings_coordinates_help">Letras y números alrededor del tablero.</string>
+
+    <!-- The languages themselves are named in their own words: data/AppLanguage.kt. -->
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Idioma del teléfono</string>
+</resources>

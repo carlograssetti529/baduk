@@ -38,6 +38,11 @@ android {
     }
 
     androidResources {
+        // Pack texts in the app's own languages only (docs/ARCHITECTURE.md, "Languages"). The libraries
+        // bring theirs in some 80 languages; with those inside, a phone set to "French, then Spanish"
+        // is told the app speaks French, and then shows the app's English texts instead of the Spanish.
+        localeFilters += listOf("en", "es", "ko")
+
         // Assets whose names end in ".gz" would be stored as they are. Today there are none in the
         // finished app: the packaging unpacks the networks ("x.bin.gz" becomes "x.bin", see engine/README.md).
         noCompress += "gz"
@@ -81,4 +86,12 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+// TranslationsTest reads the text files, the list of licences and this file as they are in the source folder.
+// Gradle has to know that, or it would not run the tests again after only a translation changed.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/res").withPropertyName("textFiles").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("src/main/assets/licenses/index.json").withPropertyName("licenceList").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("build.gradle.kts").withPropertyName("buildScript").withPathSensitivity(PathSensitivity.RELATIVE)
 }

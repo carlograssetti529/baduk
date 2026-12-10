@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.feature.analysis.explain.ExplanationCard
+import com.baduklens.app.ui.text.Formats
 import com.baduklens.app.ui.theme.BoardColors
 import com.baduklens.core.model.Stone
 import com.baduklens.core.notation.GtpCoordinates

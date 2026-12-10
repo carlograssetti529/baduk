@@ -18,6 +18,7 @@ engine.analyze(AnalysisRequest(position)).collect { result -> ... }   // better 
 | Path | What |
 |---|---|
 | `src/main/kotlin/.../AnalysisEngine.kt` | The interface the app uses. |
+| `src/main/kotlin/.../EngineState.kt`, `EngineFailure.kt` | What the engine is doing, and the kinds of failure. The engine only names the kind and adds KataGo's technical words; the sentence in the user's language is the app's (`app/.../ui/text/EngineFailureText.kt`). |
 | `src/main/kotlin/.../internal/KataGoEngine.kt` | Starting, stopping, state. |
 | `.../internal/EngineSession.kt`, `QueryRegistry.kt` | One run of the engine; which answer belongs to which question. |
 | `.../internal/EngineConfigFile.kt` | The settings KataGo is started with (threads, memory). |

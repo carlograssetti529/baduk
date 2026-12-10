@@ -17,17 +17,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
+import com.baduklens.app.ui.text.shownLocale
 
 /** The software inside the app. A tap on an entry opens its licence. */
 @Composable
 internal fun LicenseList(licenses: List<License>, onOpen: (License) -> Unit) {
     if (licenses.isEmpty()) return
+    val language = shownLocale().language
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.about_licenses), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         licenses.forEach { license ->
             Column(Modifier.fillMaxWidth().clickable { onOpen(license) }.padding(vertical = 8.dp)) {
-                Text(license.name, style = MaterialTheme.typography.bodyLarge)
-                Text(license.usedFor, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(license.name.inLanguage(language), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    license.usedFor.inLanguage(language),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -38,7 +44,7 @@ internal fun LicenseList(licenses: List<License>, onOpen: (License) -> Unit) {
 internal fun LicenseDialog(open: OpenLicense, onClose: () -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(open.license.name) },
+        title = { Text(open.license.name.inLanguage(shownLocale().language)) },
         text = {
             Text(
                 open.text,

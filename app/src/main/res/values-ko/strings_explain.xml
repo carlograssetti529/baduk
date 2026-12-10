@@ -15,7 +15,7 @@
     <string name="explain_outlook_behind">%1$s 이후 엔진이 보는 %2$s의 승률은 %3$s이며, %4$s집 뒤집니다.</string>
     <string name="explain_outlook_even">%1$s 이후 엔진이 보는 %2$s의 승률은 %3$s이며, 집 차이는 없습니다.</string>
 
-    <string name="explain_picture_played">그림 1 · %1$s이 %2$s에 둘 때</string>
+    <string name="explain_picture_played">그림 1 · %1$s %2$s</string>
     <string name="explain_picture_otherwise">그림 2 · %1$s이 이곳에 먼저 둘 때</string>
     <string name="explain_picture_numbers">숫자는 예상되는 수순입니다.</string>
     <string name="explain_picture_captured">흐리게 그린 돌은 이 수순에서 잡히는 돌입니다.</string>

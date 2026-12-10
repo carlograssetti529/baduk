@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the scan screen (feature/scan). -->
+    <string name="scan_title">Escanear un tablero</string>
+    <string name="scan_hint">Sujeta el teléfono sobre el tablero de modo que las cuatro esquinas queden dentro de la imagen.</string>
+    <string name="scan_take_photo">Tomar foto</string>
+    <string name="scan_gallery">Elegir una imagen</string>
+    <string name="scan_camera_failed">No se pudo tomar la foto. Inténtalo de nuevo.</string>
+    <string name="scan_camera_unavailable">Este dispositivo no tiene ninguna cámara que se pueda iniciar. Elige una imagen en su lugar.</string>
+    <string name="scan_no_camera_title">La cámara está desactivada para esta aplicación</string>
+    <string name="scan_no_camera_text">Permite el uso de la cámara para fotografiar un tablero, o elige una imagen que ya tengas. Las fotos se quedan en tu teléfono.</string>
+    <string name="scan_allow_camera">Permitir la cámara</string>
+    <string name="scan_reading">Leyendo el tablero…</string>
+    <string name="scan_unreadable">Este archivo no se pudo abrir como imagen.</string>
+    <string name="scan_try_another">Probar con otra imagen</string>
+    <string name="scan_photo_description">La foto del tablero, con la cuadrícula encontrada</string>
+    <!-- %1$d = board size, %2$d = black stones, %3$d = white stones -->
+    <string name="scan_found">He encontrado un tablero de %1$d×%1$d con %2$d piedras negras y %3$d blancas. Compáralo con la foto y después úsalo.</string>
+    <!-- The three parts of the message for a doubtful reading: what was read, what is doubtful, what to do. -->
+    <string name="scan_read_summary">He leído un tablero de %1$d×%1$d con %2$d piedras negras y %3$d blancas.</string>
+    <string name="scan_hard_to_read">La imagen no era nítida, así que algunas piedras pueden estar mal.</string>
+    <plurals name="scan_unsure_points">
+        <item quantity="one">%d punto fue difícil de leer: tiene un anillo naranja.</item>
+        <item quantity="many">%d puntos fueron difíciles de leer: tienen anillos naranjas.</item>
+        <item quantity="other">%d puntos fueron difíciles de leer: tienen anillos naranjas.</item>
+    </plurals>
+    <string name="scan_compare_hint">Compara el tablero de abajo con la foto y toca cualquier punto que esté mal.</string>
+    <string name="scan_not_found">No he podido leer el tablero. Arrastra los cuatro círculos hasta las esquinas de la cuadrícula, elige el tamaño del tablero y toca «Leer de nuevo». También puedes colocar las piedras a mano más abajo.</string>
+    <string name="scan_tap_to_fix">Toca un punto para corregirlo: vacío → negra → blanca</string>
+    <string name="scan_use_position">Usar esta posición</string>
+    <string name="scan_read_again">Leer de nuevo</string>
+    <string name="scan_retake">Nueva imagen</string>
+</resources>

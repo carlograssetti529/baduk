@@ -4,7 +4,7 @@
     <string name="analysis_settings">설정</string>
     <string name="analysis_share">국면 공유</string>
     <string name="analysis_undo">무르기</string>
-    <string name="analysis_pass">한 수 쉼</string>
+    <string name="analysis_pass">패스</string>
     <string name="analysis_edit">바둑판 편집</string>
     <string name="analysis_black_to_play">흑 차례</string>
     <string name="analysis_white_to_play">백 차례</string>
@@ -14,7 +14,7 @@
     <string name="analysis_progress">수읽기 중… %2$d회 중 %1$d회</string>
     <string name="analysis_done">완료 · 탐색 %1$d회</string>
     <string name="analysis_think_deeper">더 깊이 읽기</string>
-    <string name="analysis_search_failed">분석이 중단되었습니다. %1$s</string>
+    <string name="analysis_search_failed">분석이 중단되었습니다.</string>
     <string name="analysis_best_moves_black">흑의 좋은 수</string>
     <string name="analysis_best_moves_white">백의 좋은 수</string>
     <string name="analysis_visits">탐색 %1$d회</string>
@@ -29,7 +29,13 @@
     <string name="engine_unpacking">엔진을 준비하고 있습니다. 처음 한 번만 필요합니다…</string>
     <string name="engine_loading">신경망을 불러오는 중…</string>
     <string name="engine_no_network">이 앱 빌드에는 신경망이 들어 있지 않아 분석할 수 없습니다.</string>
-    <string name="engine_failed_title">엔진을 시작하지 못했습니다</string>
+    <!-- What went wrong with the engine (ui/text/EngineFailureText.kt). The engine's own words are shown after it. -->
+    <string name="engine_failure_files">엔진 파일을 준비하지 못했습니다. 휴대전화 저장 공간이 부족할 수 있습니다.</string>
+    <string name="engine_failure_library">이 기기에서는 엔진을 실행할 수 없습니다.</string>
+    <string name="engine_failure_start">엔진이 시작되지 않았습니다.</string>
+    <string name="engine_failure_stopped">엔진이 예기치 않게 멈췄습니다.</string>
+    <string name="engine_failure_not_running">엔진이 실행되고 있지 않습니다.</string>
+    <string name="engine_failure_request">엔진이 이 국면을 분석하지 못했습니다.</string>
     <string name="engine_retry">다시 시도</string>
 
     <string name="edit_hint">바둑판을 눌러 돌을 놓거나 지우세요.</string>

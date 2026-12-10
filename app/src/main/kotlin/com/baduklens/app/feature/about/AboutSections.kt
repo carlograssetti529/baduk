@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.ui.components.BrandMark
+import com.baduklens.app.ui.text.sentence
 import com.baduklens.engine.EngineState
 
 /** Logo, name, version and the one sentence that matters: it all runs on the phone. */
@@ -34,9 +35,13 @@ internal fun EngineInfo(engine: EngineState) {
         val line = when (engine) {
             is EngineState.Ready -> stringResource(R.string.about_engine_ready, engine.version, engine.model.fileName)
             is EngineState.Starting -> stringResource(R.string.about_engine_starting, engine.model.fileName)
-            is EngineState.Failed -> stringResource(R.string.about_engine_failed, engine.message)
+            is EngineState.Failed -> stringResource(engine.failure.sentence())
             EngineState.Stopped -> stringResource(R.string.about_engine_stopped)
         }
         Text(line)
+        // The engine's own words: technical, always English.
+        if (engine is EngineState.Failed && engine.detail.isNotBlank()) {
+            Text(engine.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

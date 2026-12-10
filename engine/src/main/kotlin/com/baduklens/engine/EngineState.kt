@@ -20,6 +20,9 @@ sealed interface EngineState {
     /** Ready to analyse. [version] is KataGo's version text. */
     data class Ready(val model: EngineModel, val version: String) : EngineState
 
-    /** The engine could not start, or it stopped by itself. [message] is technical text. */
-    data class Failed(val message: String) : EngineState
+    /**
+     * The engine could not start, or it stopped by itself. [failure] says which; [detail] is the
+     * engine's own technical text (English, may be empty).
+     */
+    data class Failed(val failure: EngineFailure, val detail: String) : EngineState
 }

@@ -9,7 +9,6 @@
     <!-- %1$s = KataGo version, %2$s = network file name -->
     <string name="about_engine_ready">KataGo %1$s is running with the network %2$s.</string>
     <string name="about_engine_starting">Starting with the network %1$s…</string>
-    <string name="about_engine_failed">The engine is not running: %1$s</string>
     <string name="about_engine_stopped">The engine is not running.</string>
     <string name="about_licenses">Software inside this app</string>
     <string name="about_close">Close</string>

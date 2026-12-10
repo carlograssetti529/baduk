@@ -5,6 +5,7 @@ import com.baduklens.core.analysis.AnalysisRequest
 import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.engine.AnalysisEngine
 import com.baduklens.engine.EngineException
+import com.baduklens.engine.EngineFailure
 import com.baduklens.engine.EngineModel
 import com.baduklens.engine.EngineOptions
 import com.baduklens.engine.EngineState
@@ -62,17 +63,18 @@ internal class KataGoEngine(context: Context) : AnalysisEngine {
             _state.value = EngineState.Stopped
             throw e
         } catch (e: IOException) {
-            fail("Cannot prepare the engine's files: ${e.message}")
+            fail(EngineFailure.FILES, e.message.orEmpty())
         } catch (e: EngineException) {
-            fail(e.message ?: "The engine failed to start")
+            // Whatever ended it (it refused to start, or it stopped while loading): the engine did not start.
+            fail(EngineFailure.START, e.detail)
         } catch (e: LinkageError) {
-            fail("The engine's native library cannot be loaded on this device: ${e.message}")
+            fail(EngineFailure.NATIVE_LIBRARY, e.message.orEmpty())
         }
     }
 
     override fun analyze(request: AnalysisRequest): Flow<AnalysisResult> = flow {
         val current = synchronized(sessionLock) { session.takeIf { _state.value is EngineState.Ready } }
-            ?: throw EngineException("The engine is not ready")
+            ?: throw EngineException(EngineFailure.NOT_RUNNING)
         emitAll(current.analyze(request))
     }
 
@@ -109,10 +111,10 @@ internal class KataGoEngine(context: Context) : AnalysisEngine {
         }
     }
 
-    private suspend fun fail(message: String) {
+    private suspend fun fail(failure: EngineFailure, detail: String) {
         stopSession()
-        log.add("app: $message")
-        _state.value = EngineState.Failed(message)
+        log.add("app: the engine failed ($failure) $detail".trim())
+        _state.value = EngineState.Failed(failure, detail)
     }
 
     /** Stops the running engine, if any, and waits until it has ended. */
@@ -125,13 +127,13 @@ internal class KataGoEngine(context: Context) : AnalysisEngine {
     }
 
     /** Called by a session when its engine has ended. Only an engine nobody asked to stop is a failure. */
-    private fun onSessionStopped(stopped: EngineSession, reason: String) {
+    private fun onSessionStopped(stopped: EngineSession, detail: String) {
         synchronized(sessionLock) {
             if (session !== stopped) return
             session = null
             loaded = null
-            log.add("app: $reason")
-            _state.value = EngineState.Failed(reason)
+            log.add("app: the engine stopped by itself. $detail".trim())
+            _state.value = EngineState.Failed(EngineFailure.STOPPED, detail)
         }
     }
 }

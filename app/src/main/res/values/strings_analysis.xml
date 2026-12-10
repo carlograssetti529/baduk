@@ -17,7 +17,7 @@
     <string name="analysis_progress">Thinking… %1$d of %2$d playouts</string>
     <string name="analysis_done">Done · %1$d playouts</string>
     <string name="analysis_think_deeper">Think deeper</string>
-    <string name="analysis_search_failed">The analysis stopped. %1$s</string>
+    <string name="analysis_search_failed">The analysis stopped.</string>
     <string name="analysis_best_moves_black">Best moves for Black</string>
     <string name="analysis_best_moves_white">Best moves for White</string>
     <string name="analysis_visits">%1$d playouts</string>
@@ -32,8 +32,14 @@
 
     <string name="engine_unpacking">Preparing the engine. This is needed only once…</string>
     <string name="engine_loading">Loading the neural network…</string>
-    <string name="engine_no_network">This build of the app contains no neural network, so it cannot analyse.</string>
-    <string name="engine_failed_title">The engine could not start</string>
+    <string name="engine_no_network">This build of the app contains no neural network, so it cannot analyze.</string>
+    <!-- What went wrong with the engine (ui/text/EngineFailureText.kt). The engine's own words are shown after it. -->
+    <string name="engine_failure_files">The engine\'s files could not be prepared. The phone\'s storage may be full.</string>
+    <string name="engine_failure_library">The engine cannot run on this device.</string>
+    <string name="engine_failure_start">The engine did not start.</string>
+    <string name="engine_failure_stopped">The engine stopped unexpectedly.</string>
+    <string name="engine_failure_not_running">The engine is not running.</string>
+    <string name="engine_failure_request">The engine could not analyze this position.</string>
     <string name="engine_retry">Try again</string>
 
     <string name="edit_hint">Tap the board to place or remove stones.</string>

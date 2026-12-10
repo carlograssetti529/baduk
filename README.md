@@ -17,7 +17,9 @@ app. Nothing is sent anywhere: the app does not even ask for the internet permis
    words: what happens if you play there, what happens if the opponent gets there first, how many
    points the move is worth, and how it compares with the other moves.
 4. Also: play moves, undo, pass, edit the board by hand, share the position as an SGF file,
-   settings (rules, komi, strong or fast network, number of playouts), English and Korean texts.
+   settings (rules, komi, strong or fast network, number of playouts).
+5. In English, Spanish and Korean: the app follows the phone's language, or the one chosen in
+   *Settings > Language*.
 
 ## Build it
 

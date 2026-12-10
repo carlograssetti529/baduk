@@ -39,4 +39,8 @@
     <string name="settings_territory_help">Shade the points each side is expected to own.</string>
     <string name="settings_coordinates">Show coordinates</string>
     <string name="settings_coordinates_help">Letters and numbers around the board.</string>
+
+    <!-- The languages themselves are named in their own words: data/AppLanguage.kt. -->
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">Phone\'s language</string>
 </resources>

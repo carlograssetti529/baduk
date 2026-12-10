@@ -5,6 +5,7 @@ import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.model.Position
 import com.baduklens.core.model.Stone
 import com.baduklens.engine.EngineException
+import com.baduklens.engine.EngineFailure
 import kotlinx.coroutines.channels.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -70,19 +71,20 @@ class QueryRegistryTest {
     @Test
     fun `a rejected search fails for its reader`() {
         val query = registry.open(request)
-        val error = EngineException("bad request")
+        val error = EngineException(EngineFailure.REQUEST, "bad request")
 
         registry.fail(query.id, error)
 
         val thrown = assertThrows(EngineException::class.java) { runBlocking { query.results.toList() } }
-        assertEquals("bad request", thrown.message)
+        assertEquals(EngineFailure.REQUEST, thrown.failure)
+        assertEquals("bad request", thrown.detail)
     }
 
     @Test
     fun `when the engine stops every search fails and no new one can start`() {
         val query = registry.open(request)
 
-        registry.failAll(EngineException("stopped"))
+        registry.failAll(EngineException(EngineFailure.STOPPED))
 
         assertThrows(EngineException::class.java) { runBlocking { query.results.toList() } }
         assertThrows(EngineException::class.java) { registry.open(request) }

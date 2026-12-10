@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.ui.components.StoneDot
+import com.baduklens.app.ui.text.Formats
 import com.baduklens.app.ui.theme.BoardColors
 import com.baduklens.core.model.Stone
 

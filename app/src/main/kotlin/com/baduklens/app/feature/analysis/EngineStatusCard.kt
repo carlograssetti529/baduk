@@ -19,13 +19,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
+import com.baduklens.app.ui.text.sentence
 import com.baduklens.engine.EngineState
 
 /** Tells the user why there is no advice yet: the engine is still loading, or it failed. */
 @Composable
 internal fun EngineStatusCard(engine: EngineState, hasNetworks: Boolean, onRetry: () -> Unit) {
     when {
-        engine is EngineState.Failed -> EngineFailedCard(engine.message, onRetry)
+        engine is EngineState.Failed -> EngineFailedCard(engine, onRetry)
         !hasNetworks -> BusyOrInfoCard(stringResource(R.string.engine_no_network), busy = false)
         engine is EngineState.Starting && engine.stage == EngineState.Starting.Stage.UNPACKING_NETWORK ->
             BusyOrInfoCard(stringResource(R.string.engine_unpacking), busy = true)
@@ -44,7 +45,7 @@ private fun BusyOrInfoCard(text: String, busy: Boolean) {
 }
 
 @Composable
-private fun EngineFailedCard(message: String, onRetry: () -> Unit) {
+private fun EngineFailedCard(failed: EngineState.Failed, onRetry: () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -53,8 +54,11 @@ private fun EngineFailedCard(message: String, onRetry: () -> Unit) {
         ),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.engine_failed_title), style = MaterialTheme.typography.titleMedium)
-            Text(message, style = MaterialTheme.typography.bodySmall, maxLines = 6, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(failed.failure.sentence()), style = MaterialTheme.typography.titleMedium)
+            // The engine's own words: technical, always English.
+            if (failed.detail.isNotBlank()) {
+                Text(failed.detail, style = MaterialTheme.typography.bodySmall, maxLines = 6, overflow = TextOverflow.Ellipsis)
+            }
             Button(onClick = onRetry) { Text(stringResource(R.string.engine_retry)) }
         }
     }

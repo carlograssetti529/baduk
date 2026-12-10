@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.baduklens.app.R
-import com.baduklens.app.feature.analysis.Formats
+import com.baduklens.app.ui.text.Formats
 import com.baduklens.core.model.Stone
 import kotlin.math.roundToInt
 
