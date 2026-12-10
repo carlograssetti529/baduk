@@ -66,6 +66,16 @@ RecognitionResult recognize_image(const cv::Mat& img_bgr,
         const double min_size_margin =
             userQuad != nullptr ? -std::numeric_limits<double>::infinity() : 2.0;
         det = detect_board(img_bgr, min_size_margin, userQuad, forcedSize);
+    } catch (const GridRejected& e) {
+        // BADUK LENS LOCAL CHANGE 2 (see SOURCE.txt): the detector gave up on a grid it had already
+        // fitted. Same status as upstream, but the grid is reported too. The app then checks it
+        // against the lines of the picture itself (internal/GridProof.kt) and reads the stones
+        // with its second look, so no stones are read here.
+        result.status = std::string("failed:") + e.what();
+        result.corners = e.grid.corners;
+        result.board_size = e.grid.board_size;
+        result.debug = e.grid.debug;
+        return result;
     } catch (const DetectionError& e) {
         // run.py: `except DetectionError as e: return RecognitionResult(
         //          status=f"failed:{e}")`. Only DetectionError is caught here
@@ -93,7 +103,7 @@ RecognitionResult recognize_image(const cv::Mat& img_bgr,
         result.confidence = cls.confidence;
         result.confidence_legacy = cls.confidence_legacy;
         result.debug = det.debug;
-        // BADUK LENS LOCAL CHANGE (the only one, see SOURCE.txt): also report where the grid was
+        // BADUK LENS LOCAL CHANGE 1 (see SOURCE.txt): also report where the grid was
         // found, its size and the stones as they were read. The app does not give up on such a
         // picture: it takes a second look at the stones (see jni/flat_board_jni.cpp) and shows
         // the result to the user with the doubtful points marked.

@@ -55,6 +55,14 @@ class PictureMathTest {
     }
 
     @Test
+    fun `a part of the recogniser's picture is found again in the photo`() {
+        val placement = Placement(scale = 2.5f, left = 50f, top = 100f)
+
+        assertEquals(Area(75, 150, 550, 600), placement.toPhoto(Area(10, 20, 200, 200), photoWidth = 4000, photoHeight = 3000))
+        assertEquals("cut to the photo", Area(75, 150, 500, 580), placement.toPhoto(Area(10, 20, 200, 200), photoWidth = 500, photoHeight = 580))
+    }
+
+    @Test
     fun `the search area is the corners' frame with a margin, cut to the photo`() {
         // x 90..310 (margin 17.6), y 200..420 (margin 17.6)
         assertEquals(Area(72, 182, 328, 438), SearchArea.around(corners, photoWidth = 1000, photoHeight = 1000))

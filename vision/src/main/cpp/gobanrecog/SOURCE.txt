@@ -20,4 +20,23 @@ Local changes (re-apply them after copying a newer version):
    stones itself (jni/flat_board_jni.cpp, internal/SecondLook.kt) and shows the result to the user
    with the doubtful points marked, instead of saying "could not read the board".
 
+2. A grid the detector gave up on is handed out instead of being thrown away
+   (all places are marked "BADUK LENS LOCAL CHANGE"):
+     gr_detect.h    a new struct GridRejected: a DetectionError that carries a BoardDetection.
+                    Also "#include <utility>".
+     gr_detect.cpp  function detect_board, near its end: a lambda "gridSoFar" that packs the grid
+                    as it stands (board size, corners, H_grid, size margin, source, size scores),
+                    and the two last checks throw GridRejected(reason, gridSoFar()) instead of
+                    DetectionError(reason):
+                      "stone lattice continues off-board (N aligned stones)"
+                      "ambiguous board size (margin ..., scores ...)"
+     gr_run.cpp     function recognize_image: a "catch (const GridRejected&)" in front of
+                    "catch (const DetectionError&)". It reports the status as upstream does
+                    ("failed:" + reason) and adds the grid's corners, its size and the debug notes.
+   Upstream answers "no board" in these two cases. But the grid it had at that moment is often
+   the right one, or one line beside it - for example when a bright margin surrounds the board.
+   The app lays that grid onto the lines of the picture and uses it only if the lines prove it
+   (internal/AnswerChecks.kt, internal/GridProof.kt). The reason text is unchanged, and so is
+   everything for a caller that only reads the status.
+
 Nothing else is changed. ../cli/main.cpp is upstream's gobanrecog-cli/main.cpp, unchanged.

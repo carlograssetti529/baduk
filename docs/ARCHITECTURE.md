@@ -24,13 +24,18 @@
 1. `ScanViewModel` gets a picture from the camera, the gallery or another app.
 2. `BoardRecognizer.recognize` (vision) shrinks it and hands it to the C++ recogniser, which finds
    the grid and reads the stones.
-3. If the grid was found, `GridGrow` makes sure it is the whole board (the recogniser sometimes
-   sees only 13 x 13 lines of a 19 x 19 board), and `GridRepair` compares it with the dark lines of
-   the picture and moves it onto them if it sits a line off somewhere. Then `SecondLook` cuts the board out flat and reads
-   the stones again with a certainty for every point. If that reading is doubtful (a washed-out
-   photo of a screen, say), it also reads copies with repaired contrast, and `BestReading` picks
-   the most believable one. Last, `LineCheck` takes away "white stones" that the grid lines show
-   through. `vision/README.md` describes every step with the numbers that were measured.
+3. `AnswerChecks` then checks that answer. If the grid was found, `GridGrow` makes sure it is the
+   whole board (the recogniser sometimes sees only 13 x 13 lines of a 19 x 19 board), and
+   `GridRepair` compares it with the dark lines of the picture and moves it onto them if it sits a
+   line off somewhere. A grid the recogniser fitted and then gave up on is used only if the lines
+   of the picture prove it (`GridProof`). Then `SecondLook` cuts the board out flat and reads the
+   stones again with a certainty for every point. If that reading is doubtful (a washed-out photo
+   of a screen, say), it also reads copies with repaired contrast, and `BestReading` picks the
+   most believable one. Last, `LineCheck` takes away "white stones" that the grid lines show
+   through.
+   If no board was found and the picture has a plain margin - a white page, a frame - `PlainMargin`
+   cuts the margin away and the search runs once more on the rest.
+   `vision/README.md` describes every step with the numbers that were measured.
 4. The result (`RecognitionResult.Found`: board, corners, doubtful points) becomes a
    `BoardReview`, which the review screen shows: grid over the photo, the board below, orange rings
    on doubtful points. The user corrects it and presses "Use this position".
@@ -77,11 +82,14 @@
 | the neural networks | `engine/README.md`, "Changing the neural network" |
 | KataGo itself | `engine/third_party/KataGo` and `engine/cmake/katago_sources.cmake` |
 | the scan screen | `app/.../feature/scan/` (`CaptureView.kt` = camera, `ReviewView.kt` = checking the result) |
-| when a small grid is taken for a part of a bigger board | `vision/.../internal/GridGrow.kt` (the limits) |
+| the order of the checks on the recogniser's answer | `vision/.../internal/AnswerChecks.kt`; the search itself, and the second search without the margin: `NativeBoardRecognizer.kt` |
+| when a small grid is taken for a part of a bigger board | `vision/.../internal/GridGrow.kt` (the limits), `SeenLines.kt` (when a line counts as seen) |
 | how a grid that sits beside the lines is repaired | `vision/.../internal/GridRepair.kt` (the limits), `GridSlide.kt`, `GridSearch.kt`, `LineFit.kt` |
+| when a grid the recogniser gave up on is believed | `vision/.../internal/GridProof.kt` (the limits), `SeenLines.kt` |
+| what counts as a plain margin, and where it is cut | `vision/.../internal/PlainMargin.kt` (the cut), `PaperCells.kt` (paper or not), `BusyBlock.kt` (which block is the board) |
 | how doubtful photos are handled | `vision/.../internal/SecondLook.kt`, `ContrastRepair.kt`, `BestReading.kt`, `StoneReading.kt`; measurements in `vision/README.md` |
 | which "white stones" are taken away again | `vision/.../internal/LineCheck.kt`, `GridLines.kt` |
-| the recogniser itself (C++) | `vision/src/main/cpp/gobanrecog/` (copied from upstream, see `SOURCE.txt` there) |
+| the recogniser itself (C++) | `vision/src/main/cpp/gobanrecog/` (copied from upstream; `SOURCE.txt` there lists the two local changes). Afterwards run `tools\update-native-libs.bat` |
 | a setting: add or change | `app/.../data/AppSettings.kt`, `SettingsKeys.kt`, and a control in `feature/settings/` |
 | the rules of Go (captures, ko) | `core/.../rules/GoRules.kt` |
 | SGF reading and writing | `core/.../sgf/` |
@@ -126,7 +134,7 @@ Because drawing code only gets plain data, most logic can be tested without a ph
 |---|---|---|
 | core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
-| vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, moving a grid onto the lines (also on a real photo), contrast repair, choosing a reading, the line check |
+| vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
 | app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts

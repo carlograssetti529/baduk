@@ -1505,13 +1505,27 @@ BoardDetection detect_board(const cv::Mat& img_bgr, double min_size_margin,
         st = std::nullopt;
     }
 
+    // BADUK LENS LOCAL CHANGE (see SOURCE.txt): the grid as it stands. The two checks below give
+    // up on a grid that is already fitted; they hand it out with the reason (GridRejected), and
+    // the app looks at the lines of the picture itself before it believes or drops that grid.
+    const auto gridSoFar = [&]() {
+        BoardDetection grid;
+        grid.board_size = size_res.board_size;
+        grid.corners = corners.clone();
+        grid.H_grid = H_grid.clone();
+        grid.size_margin = size_res.margin;
+        grid.debug.quad_source = src;
+        grid.debug.size_scores = size_res.scores;
+        return grid;
+    };
+
     if (st.has_value()) {
         if (st->B >= std::max(4.0, 0.25 * size_res.board_size)) {
             char buf[128];
             std::snprintf(buf, sizeof(buf),
                           "stone lattice continues off-board (%d aligned stones)",
                           static_cast<int>(st->B));
-            throw DetectionError(buf);
+            throw GridRejected(buf, gridSoFar());  // BADUK LENS LOCAL CHANGE: was DetectionError(buf)
         }
         // correction: adopt the stone-anchored refit if it does not degrade the
         // lattice evidence; else try the polished variant.
@@ -1575,8 +1589,9 @@ BoardDetection detect_board(const cv::Mat& img_bgr, double min_size_margin,
         sc += "}";
         char mb[64];
         std::snprintf(mb, sizeof(mb), "%.2f", size_res.margin);
-        throw DetectionError("ambiguous board size (margin " + std::string(mb) + ", scores " +
-                             sc + ")");
+        // BADUK LENS LOCAL CHANGE: was DetectionError(...)
+        throw GridRejected("ambiguous board size (margin " + std::string(mb) + ", scores " + sc + ")",
+                           gridSoFar());
     }
 
     // corners inside image (+-5px slack).

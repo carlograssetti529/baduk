@@ -92,6 +92,20 @@ class RecognitionMapperTest {
     }
 
     @Test
+    fun `a grid the recogniser gave up on becomes a board only if it was proven, and then asks for a check`() {
+        val givenUp = answer(status = "failed:ambiguous board size", rows = emptyList())
+        val look = Look(reading(rows), fromRepairedPicture = false)
+
+        val proven = RecognitionMapper.toResult(givenUp, look, Placement(1f), gridWasProven = true) as RecognitionResult.Found
+
+        assertEquals(Stone.BLACK, proven.board[Point(1, 0)])
+        assertTrue(proven.needsCheck)
+        assertEquals("not proven", "ambiguous board size", notFound(givenUp, look).reason)
+        val unread = RecognitionMapper.toResult(givenUp, look = null, Placement(1f), gridWasProven = true) as RecognitionResult.NotFound
+        assertEquals("proven, but the stones could not be read", "ambiguous board size", unread.reason)
+    }
+
+    @Test
     fun `a second look is possible only when the grid and its size are known`() {
         assertTrue(RecognitionMapper.hasReadableGrid(answer()))
         assertTrue(RecognitionMapper.hasReadableGrid(answer(status = "failed:low_confidence")))
@@ -99,6 +113,16 @@ class RecognitionMapperTest {
         assertFalse(RecognitionMapper.hasReadableGrid(answer(corners = null)))
         assertFalse(RecognitionMapper.hasReadableGrid(answer(size = 0)))
         assertFalse(RecognitionMapper.hasReadableGrid(answer(size = 25)))
+    }
+
+    @Test
+    fun `a grid the recogniser gave up on is looked at only where that is asked for`() {
+        val givenUp = answer(status = "failed:ambiguous board size")
+
+        assertFalse(RecognitionMapper.hasReadableGrid(givenUp))
+        assertTrue(RecognitionMapper.hasReadableGrid(givenUp, orDoubted = true))
+        assertFalse(RecognitionMapper.hasReadableGrid(givenUp.copy(corners = null), orDoubted = true))
+        assertFalse(RecognitionMapper.hasReadableGrid(givenUp.copy(boardSize = 0), orDoubted = true))
     }
 
     @Test

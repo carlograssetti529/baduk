@@ -12,17 +12,28 @@ internal object RecognitionMapper {
      */
     private const val SURE_ENOUGH = 0.45
 
-    /** A board size the second look can work with. */
-    fun hasReadableGrid(answer: NativeRecognition): Boolean =
-        (answer.isOk || answer.isUnsure) && answer.corners != null && answer.boardSize in Board.MIN_SIZE..Board.MAX_SIZE
+    /**
+     * A grid the second look can work with. A grid the recogniser itself gave up on counts only if
+     * [orDoubted] - and then it still has to be proved ([GridProof]).
+     */
+    fun hasReadableGrid(answer: NativeRecognition, orDoubted: Boolean = false): Boolean =
+        (answer.isOk || answer.isUnsure || (orDoubted && answer.isDoubted)) &&
+            answer.corners != null && answer.boardSize in Board.MIN_SIZE..Board.MAX_SIZE
 
     /**
      * [look] is the second look at the stones, or `null` if there was none (no grid, or it failed).
      * [gridWasMoved]: the recogniser's grid did not lie on the lines and was replaced ([GridRepair]).
+     * [gridWasProven]: the recogniser gave up on its grid, but the lines of the picture prove it ([GridProof]).
      */
-    fun toResult(answer: NativeRecognition, look: Look?, placement: Placement, gridWasMoved: Boolean = false): RecognitionResult {
+    fun toResult(
+        answer: NativeRecognition,
+        look: Look?,
+        placement: Placement,
+        gridWasMoved: Boolean = false,
+        gridWasProven: Boolean = false,
+    ): RecognitionResult {
         val corners = answer.corners?.let(placement::toPhoto)
-        if (!answer.isOk && !answer.isUnsure) return RecognitionResult.NotFound(answer.failureReason, corners)
+        if (!answer.isOk && !answer.isUnsure && !gridWasProven) return RecognitionResult.NotFound(answer.failureReason, corners)
         if (corners == null) return RecognitionResult.NotFound("unusable_result", null)
 
         if (look != null) {
@@ -31,7 +42,7 @@ internal object RecognitionMapper {
                 board = Board.fromRows(reading.rows),
                 corners = corners,
                 confidence = reading.confidence.coerceIn(0.0, 1.0),
-                needsCheck = gridWasMoved || look.fromRepairedPicture || !reading.isSolid,
+                needsCheck = gridWasMoved || gridWasProven || look.fromRepairedPicture || !reading.isSolid,
                 unsure = reading.unsurePoints,
             )
         }
@@ -42,7 +53,7 @@ internal object RecognitionMapper {
             board = board,
             corners = corners,
             confidence = answer.confidence.coerceIn(0.0, 1.0),
-            needsCheck = answer.isUnsure || (answer.source.startsWith("user") && answer.confidence < SURE_ENOUGH),
+            needsCheck = !answer.isOk || (answer.source.startsWith("user") && answer.confidence < SURE_ENOUGH),
         )
     }
 

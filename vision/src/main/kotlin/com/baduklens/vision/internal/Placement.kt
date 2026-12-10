@@ -2,6 +2,7 @@ package com.baduklens.vision.internal
 
 import com.baduklens.vision.BoardCorners
 import com.baduklens.vision.ImagePoint
+import kotlin.math.roundToInt
 
 /**
  * Where the picture given to the recogniser sits in the user's photo. The recogniser gets a smaller
@@ -17,6 +18,14 @@ internal data class Placement(val scale: Float, val left: Float = 0f, val top: F
         BoardCorners.fromList(
             corners.chunked(2).map { (x, y) -> ImagePoint(left + x.toFloat() * scale, top + y.toFloat() * scale) },
         )
+
+    /** A part of the copy, in the copy's pixels -> the same part of the photo, which is [photoWidth] x [photoHeight] pixels. */
+    fun toPhoto(part: Area, photoWidth: Int, photoHeight: Int): Area = Area(
+        left = (left + part.left * scale).roundToInt().coerceIn(0, photoWidth),
+        top = (top + part.top * scale).roundToInt().coerceIn(0, photoHeight),
+        right = (left + part.right * scale).roundToInt().coerceIn(0, photoWidth),
+        bottom = (top + part.bottom * scale).roundToInt().coerceIn(0, photoHeight),
+    )
 
     /** Corners in the photo's pixels -> the 8 numbers the recogniser wants, in the copy's pixels. */
     fun toPicture(corners: BoardCorners): DoubleArray =

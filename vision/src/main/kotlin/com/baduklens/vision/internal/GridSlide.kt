@@ -7,7 +7,8 @@ package com.baduklens.vision.internal
  * printed diagram, or when the board fills the whole photo. Every stone near that corner is then
  * read at the wrong point. Here the grid is moved for as long as it comes to lie better on the dark
  * lines ([LineFit]): by whole and half cells first, then by small steps, then by whole lines - and
- * all of that again until nothing helps any more ([GridSearch] has the moves).
+ * all of that again until nothing helps any more. Then the search looks one line to each side, to
+ * be sure that it has not stopped one line beside the board ([GridSearch] has the moves).
  */
 internal object GridSlide {
 
@@ -26,7 +27,8 @@ internal object GridSlide {
             search.takeBestBigSteps()
             search.takeSmallSteps()
             search.takeBestWholeLineMove()
-            if (search.best <= atStartOfRound * GridSearch.GAIN) break
+            // Nothing helped any more: before giving up, look one line to each side.
+            if (search.best <= atStartOfRound * GridSearch.GAIN && !search.takeBestLineBeside()) break
         }
         return Result(search.corners, before, search.best)
     }

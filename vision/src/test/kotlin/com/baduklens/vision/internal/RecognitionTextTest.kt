@@ -34,6 +34,16 @@ class RecognitionTextTest {
     }
 
     @Test
+    fun `a failure that still carries a grid is a grid the recogniser gave up on`() {
+        val grid = "size=19\nconfidence=0\nsource=texture\ncorners=1,2,3,4,5,6,7,8\n"
+
+        assertTrue(RecognitionText.parse("status=failed:ambiguous board size (margin 0.31)\n$grid").isDoubted)
+        assertFalse("no grid at all", RecognitionText.parse("status=failed:no board found\nsize=0\n").isDoubted)
+        assertFalse("the grid was found, only the stones are unsure", RecognitionText.parse("status=failed:low_confidence\n$grid").isDoubted)
+        assertFalse(RecognitionText.parse("status=ok\n$grid").isDoubted)
+    }
+
+    @Test
     fun `text that is no answer counts as a failure`() {
         assertEquals("no_answer", RecognitionText.parse("").failureReason)
         assertEquals("unknown", RecognitionText.parse("status=failed:").failureReason)

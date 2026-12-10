@@ -63,20 +63,11 @@ internal class GridSearch(private val fit: LineFit, start: DoubleArray, private 
      * through the grid's own perspective so that it stays on the lines. Takes the best one if it helps.
      */
     fun takeBestWholeLineMove() {
-        val shape = GridShape(corners, boardSize)
-        val last = (boardSize - 1).toDouble()
         var top = best
         var topCorners: DoubleArray? = null
         for (right in -WHOLE_LINES..WHOLE_LINES) for (down in -WHOLE_LINES..WHOLE_LINES) {
             if (right == 0 && down == 0) continue
-            val left = right.toDouble()
-            val up = down.toDouble()
-            val trial = doubleArrayOf(
-                shape.x(left, up), shape.y(left, up),
-                shape.x(left + last, up), shape.y(left + last, up),
-                shape.x(left + last, up + last), shape.y(left + last, up + last),
-                shape.x(left, up + last), shape.y(left, up + last),
-            )
+            val trial = movedByLines(right, down)
             val score = fit.score(trial)
             if (score > top) {
                 top = score
@@ -87,6 +78,39 @@ internal class GridSearch(private val fit: LineFit, start: DoubleArray, private 
             best = top
             corners = topCorners
         }
+    }
+
+    /**
+     * The line beside: the grid moved by ONE line up, down, left and right - and each of these four
+     * set right with small steps BEFORE it is compared. A grid that sits one line beside the board
+     * has a slightly wrong shape as well, so the plain move of [takeBestWholeLineMove] does not land
+     * on the lines and looks worse than it is. Takes the best of the four if it helps; says whether it did.
+     */
+    fun takeBestLineBeside(): Boolean {
+        var top: GridSearch? = null
+        for ((right, down) in LINES_BESIDE) {
+            val beside = GridSearch(fit, movedByLines(right, down), boardSize)
+            beside.takeSmallSteps()
+            if (beside.best > (top?.best ?: (best * GAIN))) top = beside
+        }
+        if (top == null) return false
+        best = top.best
+        corners = top.corners
+        return true
+    }
+
+    /** The grid moved by whole lines: [right] lines to the right and [down] lines down (negative: left, up). */
+    private fun movedByLines(right: Int, down: Int): DoubleArray {
+        val shape = GridShape(corners, boardSize)
+        val last = (boardSize - 1).toDouble()
+        val left = right.toDouble()
+        val up = down.toDouble()
+        return doubleArrayOf(
+            shape.x(left, up), shape.y(left, up),
+            shape.x(left + last, up), shape.y(left + last, up),
+            shape.x(left + last, up + last), shape.y(left + last, up + last),
+            shape.x(left, up + last), shape.y(left, up + last),
+        )
     }
 
     companion object {
@@ -104,6 +128,9 @@ internal class GridSearch(private val fit: LineFit, start: DoubleArray, private 
 
         /** Whole-line moves are tried up to this many lines. */
         private const val WHOLE_LINES = 3
+
+        /** The four moves of [takeBestLineBeside]: lines to the right, lines down. */
+        private val LINES_BESIDE = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
 
         /** What is moved together: each corner alone, each side (two corners), the whole grid. */
         private val GROUPS = listOf(

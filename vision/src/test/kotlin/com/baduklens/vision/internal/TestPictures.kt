@@ -88,6 +88,17 @@ internal object TestPictures {
         return BgrImage(bytes, image.width, image.height, image.placement)
     }
 
+    /** [image] with a plain grey frame of [pixels] pixels and the given [brightness] around it. */
+    fun framed(image: BgrImage, pixels: Int, brightness: Int): BgrImage {
+        val channels = BgrPixels.BYTES_PER_PIXEL
+        val width = image.width + 2 * pixels
+        val bytes = ByteArray(width * (image.height + 2 * pixels) * channels) { brightness.toByte() }
+        for (y in 0 until image.height) {
+            image.bytes.copyInto(bytes, ((y + pixels) * width + pixels) * channels, y * image.width * channels, (y + 1) * image.width * channels)
+        }
+        return BgrImage(bytes, width, image.height + 2 * pixels, image.placement)
+    }
+
     private fun disc(grey: IntArray, side: Int, centreX: Int, centreY: Int, brightness: Int) {
         for (dy in -STONE_RADIUS..STONE_RADIUS) for (dx in -STONE_RADIUS..STONE_RADIUS) {
             if (dx * dx + dy * dy <= STONE_RADIUS * STONE_RADIUS) grey[(centreY + dy) * side + centreX + dx] = brightness

@@ -22,6 +22,7 @@
 
 #include <map>
 #include <string>
+#include <utility>
 
 #include <opencv2/core.hpp>
 
@@ -44,6 +45,16 @@ struct BoardDetection {
     cv::Mat H_grid;   // CV_64F 3x3, grid coords (col,row) -> image pixels
     double size_margin = 0.0;
     DebugInfo debug;
+};
+
+// BADUK LENS LOCAL CHANGE (see SOURCE.txt), no Python counterpart: the detector had fitted a grid
+// and then gave up on it in one of its two last checks ("stone lattice continues off-board",
+// "ambiguous board size"). It is a DetectionError like before, with the same reason text, and
+// carries that grid, so that the caller can look at it instead of having nothing at all.
+struct GridRejected : DetectionError {
+    BoardDetection grid;
+    GridRejected(const std::string& reason, BoardDetection rejected)
+        : DetectionError(reason), grid(std::move(rejected)) {}
 };
 
 // ports detect.py::detect_board. IMPLEMENTED IN TASK 8 (gr_detect.cpp) - declared

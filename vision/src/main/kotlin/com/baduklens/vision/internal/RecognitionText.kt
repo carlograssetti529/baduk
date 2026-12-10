@@ -18,6 +18,12 @@ internal data class NativeRecognition(
     /** The grid was found, but the recogniser did not trust its reading of the stones. */
     val isUnsure: Boolean get() = status == "failed:low_confidence"
 
+    /**
+     * The recogniser fitted a grid and then gave up on it: it was not sure of the board size, or
+     * stones seemed to lie on lines beyond the grid. The grid is in [corners] and [boardSize]; no stones were read.
+     */
+    val isDoubted: Boolean get() = !isOk && !isUnsure && corners != null
+
     /** The reason of a failure, without the "failed:" in front. */
     val failureReason: String get() = status.removePrefix("failed:").trim().ifEmpty { "unknown" }
 }
