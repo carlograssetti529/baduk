@@ -21,7 +21,7 @@ ask: ¿Quién juega la primera piedra de la partida?
 2: Blanco
 3: El que quiera
 right: Sí. Negro empieza siempre, y después los jugadores se turnan.
-wrong: No del todo. Negro juega siempre primero.
+wrong: Negro juega siempre primero.
 
 [centre]
 ask: Toca el punto que está justo en el centro del tablero.
@@ -45,5 +45,5 @@ ask: Mira otra vez el tablero. ¿Quién ha rodeado más puntos vacíos?
 1: Negro
 2: Blanco
 3: Los dos igual
-right: Correcto. Negro tiene 4 columnas vacías de 9 puntos cada una y Blanco solo 3. Negro gana esta partida.
+right: Negro tiene 4 columnas vacías de 9 puntos cada una y Blanco solo 3. Negro gana esta partida.
 wrong: Cuenta las columnas vacías: hay 4 en el lado de Negro y 3 en el de Blanco.

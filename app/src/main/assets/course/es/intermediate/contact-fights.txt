@@ -22,7 +22,7 @@ ask: Negro ha jugado la piedra marcada. ¿Cuántas libertades tienen ahora las d
 1: Dos
 2: Tres
 3: Cuatro
-right: Correcto, tres: una en la primera línea y dos al lado. El punto de su cabeza ya no está.
+right: Tres: una en la primera línea y dos al lado. El punto de su cabeza ya no está.
 wrong: Cuenta los puntos vacíos junto a las dos piedras blancas: uno debajo, en la primera línea, y dos a su derecha. El punto de arriba ahora es negro. Tres.
 
 [white-first]
@@ -61,7 +61,7 @@ text: Aquí Negro dio atari con 1, y Blanco simplemente extendió con 2.
 ask: Otro corte cruzado. Juega Negro: ¿el atari en a o la extensión en b?
 1: a
 2: b
-right: Correcto. Después de b, Negro tiene una pareja fuerte con cuatro libertades, y Blanco sigue teniendo dos piedras débiles.
+right: Después de b, Negro tiene una pareja fuerte con cuatro libertades, y Blanco sigue teniendo dos piedras débiles.
 wrong: El atari en a hace que Blanco extienda: sus piedras se hacen más fuertes y las tuyas siguen separadas. Extiende en b: una de tus piedras se hace fuerte, y entonces puedes luchar.
 
 [summary]

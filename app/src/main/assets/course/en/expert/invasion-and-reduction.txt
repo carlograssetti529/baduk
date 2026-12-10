@@ -35,7 +35,7 @@ text: White 1 stays on the border line. Whichever side Black defends, the framew
 ask: Black has added the marked stone: the corner is closed. White to play. Go in at a, or reduce at b?
 1: a
 2: b
-right: Right. Inside there is no room left: on the lower edge a stone cannot extend two spaces in either direction, and the corner is shut. At b White takes away what can still be taken, in safety.
+right: Inside there is no room left: on the lower edge a stone cannot extend two spaces in either direction, and the corner is shut. At b White takes away what can still be taken, in safety.
 wrong: A stone at a has no room for a base: on the lower edge it cannot extend two spaces in either direction, and the corner is closed. Black would chase it and build walls all around. Reduce at b instead.
 
 [when-invade]
@@ -43,7 +43,7 @@ ask: Which is the best reason to invade instead of reducing?
 1: Inside there is room for a base, or a way to connect to your own stones
 2: The stones around the framework are strong and have no weak point
 3: You are well ahead on points
-right: Right. An invasion must be able to live or to get out. If it can, it takes much more than a reduction.
+right: An invasion must be able to live or to get out. If it can, it takes much more than a reduction.
 wrong: Strong stones all around are a reason not to invade: the invader would only be chased. And a player who is ahead needs no risk: a reduction is enough. Invade when the stone can live inside or connect out.
 
 [shoulder-and-cap]
@@ -59,7 +59,7 @@ ask: You have reduced a framework, and your opponent attacks the reducing stone.
 1: Save it at any price: every stone counts
 2: Treat it lightly: jump out, or give it up if it has done its work
 3: Help it with another stone even deeper inside
-right: Right. The stone was played to make the framework smaller, and it has done that. If saving it is easy, jump out. If not, let it go and take your profit elsewhere.
+right: The stone was played to make the framework smaller, and it has done that. If saving it is easy, jump out. If not, let it go and take your profit elsewhere.
 wrong: A reducing stone is not there to be saved at any price, and going deeper only gives your opponent more to attack. The stone has already made the framework smaller. Jump out if that is easy; otherwise give it up.
 
 [timing]

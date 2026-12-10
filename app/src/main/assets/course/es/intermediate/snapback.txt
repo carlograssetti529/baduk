@@ -50,7 +50,7 @@ hint: Una de las dos libertades toca otras dos piedras blancas.
 ask: Blanco acaba de capturar una piedra negra en a. Negro puede volver a capturar ahí enseguida. ¿Por qué no lo prohíbe la regla del ko?
 1: Negro captura tres piedras, así que la posición anterior no vuelve
 2: La regla del ko no vale en el borde del tablero
-right: Correcto. En un ko se captura una piedra y se vuelve a capturar una piedra, una y otra vez. Aquí Negro captura tres, y nada se repite.
+right: En un ko se captura una piedra y se vuelve a capturar una piedra, una y otra vez. Aquí Negro captura tres, y nada se repite.
 wrong: La regla del ko es la misma en todo el tablero. Solo prohíbe la captura que repite la posición de una jugada antes. Aquí salen tres piedras del tablero, así que la posición es nueva.
 
 [summary]

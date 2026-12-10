@@ -12,7 +12,7 @@ ask: ¿Dónde es más fácil hacer territorio?
 1: En las esquinas
 2: En los lados
 3: En el centro
-right: Correcto. En una esquina los bordes del tablero hacen la mitad del trabajo por ti.
+right: En una esquina los bordes del tablero hacen la mitad del trabajo por ti.
 wrong: Vuelve a contar las piedras del tablero: 6 en la esquina, 9 en el lado, 12 en el centro.
 
 [order]

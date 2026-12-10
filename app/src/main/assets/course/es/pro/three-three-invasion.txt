@@ -38,7 +38,7 @@ text: Blanco consigue la esquina: un grupo que vive enseguida, unos pocos puntos
 ask: ¿Cuándo es más atractiva para Blanco la invasión en 3-3?
 1: Cuando el muro que consigue Negro mirará hacia piedras blancas fuertes
 2: Cuando el muro que consigue Negro trabajará junto con otras piedras negras
-right: Correcto. Entonces el muro no tiene nada que atacar ni nada que construir, y Blanco se ha llevado la esquina gratis.
+right: Entonces el muro no tiene nada que atacar ni nada que construir, y Blanco se ha llevado la esquina gratis.
 wrong: Un muro que trabaja junto con otras piedras negras es justo lo que Negro quiere. Blanco invade con gusto cuando el muro mirará hacia fuerza blanca y servirá de poco.
 
 [explore]

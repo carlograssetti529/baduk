@@ -29,7 +29,7 @@ text: The engine shows two things for every move: the chance to win, and the lea
 ask: You played a move, and the engine likes another one 0.3 points better. What should you do?
 1: Learn the engine's move by heart
 2: Move on and look for a bigger mistake
-right: Right. Such a small difference means nothing in a human game. Your time is better spent on the moves that lost three points or more.
+right: Such a small difference means nothing in a human game. Your time is better spent on the moves that lost three points or more.
 wrong: A difference of 0.3 points is smaller than the engine's own uncertainty. Spend your time on the moves that lost three points or more.
 
 [deeper]

@@ -26,7 +26,7 @@ hint: Divide el espacio vacío en dos partes.
 
 [kill]
 ask: Ahora los tres puntos son de Blanco. Impide que Blanco haga dos ojos.
-right: Exacto. Con tu piedra en el punto del medio, Blanco ya no puede hacer dos ojos. El grupo está muerto.
+right: Con tu piedra en el punto del medio, Blanco ya no puede hacer dos ojos. El grupo está muerto.
 wrong: Blanco responde en el punto del medio, captura tu piedra y tiene dos ojos. Ocupa tú el medio.
 hint: Es el mismo punto de antes: el del medio.
 

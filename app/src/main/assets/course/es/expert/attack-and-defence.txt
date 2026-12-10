@@ -19,7 +19,7 @@ text: Aquí la piedra todavía tiene sitio a la izquierda. Blanco 1 se extiende 
 ask: Eres Blanco. La piedra negra marcada acaba de quitarte el sitio de la derecha. ¿Qué juegas: la extensión en a, o el punto grande del lado izquierdo en b?
 1: a
 2: b
-right: Correcto. La base no puede esperar. Si Blanco juega en b, Negro ocupa a: entonces la piedra blanca no tiene sitio a ningún lado, y Negro la ataca mientras construye en los dos. Lo urgente va antes que lo grande.
+right: La base no puede esperar. Si Blanco juega en b, Negro ocupa a: entonces la piedra blanca no tiene sitio a ningún lado, y Negro la ataca mientras construye en los dos. Lo urgente va antes que lo grande.
 wrong: Después de b, Negro juega en a. Entonces la piedra blanca no tiene sitio a ningún lado, y Negro la perseguirá construyendo en los dos lados. Una jugada que asienta un grupo débil va antes que cualquier punto grande.
 
 [run]
@@ -34,7 +34,7 @@ text: Ahora Negro ha ocupado los dos lados. Ya no hay base posible en el borde.
 ask: Ahora eres Negro. La piedra blanca marcada todavía tiene sitio para una base. ¿Qué jugada la ataca: a o b?
 1: a
 2: b
-right: Correcto. La jugada en a le quita a la piedra el único sitio que tenía, y a la vez es una extensión desde la esquina negra. Una jugada de ataque que además construye es la mejor que hay.
+right: La jugada en a le quita a la piedra el único sitio que tenía, y a la vez es una extensión desde la esquina negra. Una jugada de ataque que además construye es la mejor que hay.
 wrong: Después de b, Blanco se extiende hasta a y tiene una base: el ataque ha terminado antes de empezar. Primero quita la base en a. El punto que más necesita tu rival es el punto que debes ocupar.
 
 [distance]
@@ -49,7 +49,7 @@ text: Blanco ha saltado hacia fuera. Negro persigue con el salto de caballo de 1
 ask: Negro quiere seguir atacando las dos piedras blancas. ¿Qué es mejor: la jugada de contacto en a, o el salto de caballo en b?
 1: a
 2: b
-right: Correcto. La jugada en b guarda la distancia y no le da a Blanco nada contra lo que apoyarse. Blanco tiene que seguir huyendo, todavía sin ojos.
+right: La jugada en b guarda la distancia y no le da a Blanco nada contra lo que apoyarse. Blanco tiene que seguir huyendo, todavía sin ojos.
 wrong: En a, Negro toca la piedra. Blanco responde con un hane o estirándose a su lado, y con cada intercambio el grupo blanco gana libertades y mejor forma. Las jugadas de contacto fortalecen las piedras: las tuyas y las del rival. Úsalas para defender, no para atacar.
 
 [profit]
@@ -65,7 +65,7 @@ ask: El grupo débil de tu rival huye hacia el centro. ¿Qué debe buscar tu ata
 1: Capturar el grupo, cueste lo que cueste
 2: Ganar territorio o fuerza con cada jugada que lo persigue
 3: Rodearlo por completo antes de hacer cualquier otra cosa
-right: Correcto. Las jugadas de persecución que construyen algo son puro beneficio. Que el grupo viva al final casi no importa.
+right: Las jugadas de persecución que construyen algo son puro beneficio. Que el grupo viva al final casi no importa.
 wrong: Intentar matar suele fracasar: la red es demasiado fina, y los cortes que tiene cuestan más de lo que ganó el ataque. Persigue de modo que cada jugada tuya construya territorio o fuerza, y confórmate con eso.
 
 [summary]

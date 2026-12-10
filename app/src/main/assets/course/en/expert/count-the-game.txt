@@ -24,7 +24,7 @@ ask: The lower edge is still open here. Count as if both walls ran straight down
 1: 28
 2: 32
 3: 36
-right: Right, 32. The two open points on the first line will be filled with stones, one by each player, so they are nobody's territory.
+right: 32 points. The two open points on the first line will be filled with stones, one by each player, so they are nobody's territory.
 wrong: Imagine a black stone and a white stone on the two open points of the first line. Then count the empty points on the left in blocks: 8 at the top, 12 in the middle, 12 at the bottom.
 
 [dead-stone]
@@ -32,7 +32,7 @@ ask: The marked black stone has no room to live: it is dead. How many points is 
 1: 26
 2: 27
 3: 28
-right: Right, 28. At the end of the game the dead stone is taken off the board: its point is territory again, and the stone itself is a prisoner. A dead stone counts twice.
+right: 28 points. At the end of the game the dead stone is taken off the board: its point is territory again, and the stone itself is a prisoner. A dead stone counts twice.
 wrong: The dead stone will be taken off the board at the end. Then White has all 27 points of territory, and one prisoner on top: 28.
 
 [komi]
@@ -48,7 +48,7 @@ ask: Black has 32 points, White has 27. Nobody has prisoners, and the komi is 6.
 1: White, by 1.5 points
 2: Black, by 5 points
 3: Black, by 1.5 points
-right: Right. 27 and 6.5 make 33.5 for White against 32 for Black. Black has more on the board and is still behind.
+right: 27 and 6.5 make 33.5 for White against 32 for Black. Black has more on the board and is still behind.
 wrong: Add the komi to White's points: 27 and 6.5 make 33.5. Black has 32. White is ahead by 1.5 points, although Black has more territory on the board.
 
 [what-now]
@@ -64,7 +64,7 @@ ask: You have counted: you are about 12 points ahead. You could invade deep insi
 1: The invasion: more points are always better
 2: The defence: when you are ahead, take away your opponent's chances
 3: Neither: start a ko
-right: Right. Twelve points are enough to win. The only way to lose now is a disaster - and a cutting point in your own wall is where disasters start.
+right: Twelve points are enough to win. The only way to lose now is a disaster - and a cutting point in your own wall is where disasters start.
 wrong: You are winning by twelve points. An invasion or a ko can go wrong and turn the game around; the defence cannot. When you are ahead, remove the risks.
 
 [behind]
@@ -72,7 +72,7 @@ ask: You are about 8 points behind, and only small endgame moves are left: the b
 1: Play the endgame calmly and hope for a mistake
 2: Look for one last place to fight: an invasion, a cut, a ko
 3: Pass
-right: Right. Small endgame moves cannot make up eight points. Only a risk can. This is why you count: to see in time that the quiet road leads to a loss.
+right: Small endgame moves cannot make up eight points. Only a risk can. This is why you count: to see in time that the quiet road leads to a loss.
 wrong: With the endgame moves that are left you cannot win eight points back. Your only chance is a fight your opponent may get wrong: an invasion, a cut or a ko.
 
 [check]

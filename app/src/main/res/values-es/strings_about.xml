@@ -4,7 +4,7 @@
     <string name="about_title">Acerca de</string>
     <!-- %1$s = version number -->
     <string name="about_version">Versión %1$s</string>
-    <string name="about_offline">Baduk Lens funciona sin internet. El motor de Go y sus redes neuronales están dentro de la aplicación; tus fotos y posiciones nunca salen del teléfono.</string>
+    <string name="about_offline">Baduk Lens funciona sin internet. El motor de go y sus redes neuronales están dentro de la aplicación; tus fotos y posiciones nunca salen del teléfono.</string>
     <string name="about_engine">Motor</string>
     <!-- %1$s = KataGo version, %2$s = network file name -->
     <string name="about_engine_ready">KataGo %1$s está funcionando con la red %2$s.</string>

@@ -51,7 +51,7 @@ ask: White plays a anyway. What happens next?
 1: White captures the black group
 2: Black captures the white group
 3: Nothing. It is still a seki
-right: Right. White's group has only its eye left as a liberty. Black plays inside the eye and captures all ten stones.
+right: White's group has only its eye left as a liberty. Black plays inside the eye and captures all ten stones.
 wrong: Count White's liberties after the move: only the eye is left. Black may play inside it now, because that captures the whole group.
 
 [summary]

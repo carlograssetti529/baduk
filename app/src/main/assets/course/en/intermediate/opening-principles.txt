@@ -30,7 +30,7 @@ ask: It is the opening and this side is empty. One of the three points is too lo
 1: a
 2: b
 3: c
-right: Right, a is on the second line: it makes almost no territory and has no influence. The third line (b) is the line of territory, safe and solid. The fourth line (c) is the line of influence: it reaches towards the centre, but can be undercut. Good openings mix the two.
+right: The point a is on the second line: it makes almost no territory and has no influence. The third line (b) is the line of territory, safe and solid. The fourth line (c) is the line of influence: it reaches towards the centre, but can be undercut. Good openings mix the two.
 wrong: Count the lines from the edge. The third line is the line of territory and the fourth the line of influence. One of the points is lower than both.
 
 [urgent]

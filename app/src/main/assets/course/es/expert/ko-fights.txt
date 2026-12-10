@@ -38,7 +38,7 @@ ask: Tu rival juega una amenaza de ko. ¿Cuándo debes responderla?
 1: Siempre. Una amenaza es una amenaza
 2: Solo cuando amenaza más de lo que vale el ko
 3: Nunca. Siempre hay que acabar antes el ko
-right: Correcto. Compara las dos cosas: lo que pierdes si no haces caso a la amenaza, y lo que ganas si acabas el ko ahora. Quédate con la mayor.
+right: Compara las dos cosas: lo que pierdes si no haces caso a la amenaza, y lo que ganas si acabas el ko ahora. Quédate con la mayor.
 wrong: Depende de los tamaños. Si la amenaza es mayor que el ko, respóndela. Si el ko es mayor, acaba el ko y deja que tu rival cumpla la amenaza.
 
 [decide]

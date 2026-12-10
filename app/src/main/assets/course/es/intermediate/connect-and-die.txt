@@ -37,7 +37,7 @@ ask: Eres Blanco. Negro acaba de jugar la piedra marcada: tus tres piedras de la
 1: Sí: las piedras conectadas son fuertes
 2: No: el grupo conectado tendría una sola libertad
 3: No: primero hay que capturar la piedra marcada
-right: Correcto. Después de a, siete piedras quedan en atari y Negro las captura todas. Deja ir las tres piedras y usa tu jugada para las que todavía se pueden salvar.
+right: Después de a, siete piedras quedan en atari y Negro las captura todas. Deja ir las tres piedras y usa tu jugada para las que todavía se pueden salvar.
 wrong: Cuenta las libertades después de conectar en a: el grupo entero tiene una sola. Tampoco se puede capturar la piedra negra marcada: tiene dos libertades. Las tres piedras están perdidas; no les añadas otras cuatro.
 
 [capture-first]

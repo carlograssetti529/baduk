@@ -19,7 +19,7 @@ hint: One of the four points touches all the others.
 ask: Four points in a bent row. White plays first. Can White kill this group?
 1: Yes
 2: No
-right: Right. If White plays a, Black plays b. If White plays b, Black plays a. Either way Black gets two eyes, so the bent four is alive as it stands.
+right: If White plays a, Black plays b. If White plays b, Black plays a. Either way Black gets two eyes, so the bent four is alive as it stands.
 wrong: Try it: if White plays a, Black plays b; if White plays b, Black plays a. Either way Black gets two eyes. The bent four is alive as it stands.
 
 [kill-cross]

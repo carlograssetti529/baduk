@@ -19,7 +19,7 @@ hint: Uno de los cuatro puntos toca a todos los demás.
 ask: Cuatro puntos en una fila doblada. Blanco juega primero. ¿Puede Blanco matar a este grupo?
 1: Sí
 2: No
-right: Correcto. Si Blanco juega en a, Negro juega en b. Si Blanco juega en b, Negro juega en a. En los dos casos Negro consigue dos ojos, así que el cuatro doblado está vivo tal como está.
+right: Si Blanco juega en a, Negro juega en b. Si Blanco juega en b, Negro juega en a. En los dos casos Negro consigue dos ojos, así que el cuatro doblado está vivo tal como está.
 wrong: Pruébalo: si Blanco juega en a, Negro juega en b; si Blanco juega en b, Negro juega en a. En los dos casos Negro consigue dos ojos. El cuatro doblado está vivo tal como está.
 
 [kill-cross]

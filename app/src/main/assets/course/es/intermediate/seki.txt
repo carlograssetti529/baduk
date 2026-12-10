@@ -51,7 +51,7 @@ ask: Blanco juega en a de todos modos. ¿Qué pasa después?
 1: Blanco captura el grupo negro
 2: Negro captura el grupo blanco
 3: Nada. Sigue siendo un seki
-right: Correcto. Al grupo blanco solo le queda el ojo como libertad. Negro juega dentro del ojo y captura las diez piedras.
+right: Al grupo blanco solo le queda el ojo como libertad. Negro juega dentro del ojo y captura las diez piedras.
 wrong: Cuenta las libertades de Blanco después de la jugada: solo le queda el ojo. Ahora Negro sí puede jugar dentro, porque así captura todo el grupo.
 
 [summary]

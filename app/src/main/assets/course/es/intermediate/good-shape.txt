@@ -30,7 +30,7 @@ ask: Blanco ha jugado la piedra marcada, justo delante de la boca de tigre. ¿Qu
 1: Jugar en otra parte: una boca de tigre no se puede cortar
 2: Conectar en a
 3: Capturar la piedra marcada
-right: Correcto. La piedra marcada cierra el lado abierto de la boca: una piedra blanca en a ya no podría ser capturada, y Negro quedaría cortado. Una jugada así es una amenaza de corte. Negro tiene que responder: es el precio de la boca de tigre.
+right: La piedra marcada cierra el lado abierto de la boca: una piedra blanca en a ya no podría ser capturada, y Negro quedaría cortado. Una jugada así es una amenaza de corte. Negro tiene que responder: es el precio de la boca de tigre.
 wrong: Mira otra vez el punto a. Con la piedra marcada al lado, una piedra blanca en a estaría conectada y a salvo, y Negro quedaría cortado. La piedra marcada tiene cuatro libertades y no se puede capturar. Negro debe conectar en a.
 
 [bamboo]
@@ -56,7 +56,7 @@ ask: ¿Cuántas libertades tienen estas tres piedras negras?
 1: Seis
 2: Siete
 3: Ocho
-right: Correcto, siete. Es un triángulo vacío: el punto de dentro del ángulo es libertad de dos piedras, pero solo cuenta una vez.
+right: Siete. Es un triángulo vacío: el punto de dentro del ángulo es libertad de dos piedras, pero solo cuenta una vez.
 wrong: Cuenta una sola vez cada punto vacío que toca las piedras. El punto de dentro del ángulo toca dos de ellas, y es fácil contarlo dos veces. Son siete.
 
 [make-mouth]

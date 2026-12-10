@@ -41,5 +41,5 @@ text: La piedra blanca del borde está en atari e intenta huir con 1. Negro simp
 ask: La piedra blanca del borde está en atari. ¿Qué debería hacer Blanco?
 1: Huir por el borde
 2: Dejar la piedra y jugar en otro sitio
-right: Correcto. Huir por el borde solo hace más grande la pérdida. Entrega esa piedra y usa tu jugada en otro sitio.
+right: Huir por el borde solo hace más grande la pérdida. Entrega esa piedra y usa tu jugada en otro sitio.
 wrong: Mira otra vez el último tablero: cada paso por el borde recibe un nuevo atari, y al final Blanco lo pierde todo.

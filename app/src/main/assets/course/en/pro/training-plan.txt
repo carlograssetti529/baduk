@@ -22,7 +22,7 @@ ask: Which problems should you practise every day?
 1: Very hard ones that take an hour each
 2: Ones you can solve in your head in a minute or two, and many of them
 3: Ones whose answers you already know by heart
-right: Right. Speed and certainty in reading come from many repetitions at a level you can manage. Hard problems have their place too, but not as daily bread.
+right: Speed and certainty in reading come from many repetitions at a level you can manage. Hard problems have their place too, but not as daily bread.
 wrong: Reading is trained by repetition. An hour on one problem trains patience more than reading, and answers you know by heart train nothing. Take problems you can solve in a minute or two, and do many.
 
 [when-check]
@@ -30,7 +30,7 @@ ask: You are solving a problem, and it gets difficult. When do you look at the a
 1: As soon as it gets difficult
 2: Never: looking at answers is cheating
 3: After you have read a line to the end and decided on it - right or wrong
-right: Right. The training is in the reading itself. Decide first; then the answer shows you exactly which move you missed.
+right: The training is in the reading itself. Decide first; then the answer shows you exactly which move you missed.
 wrong: If you look early, you train nothing. If you never look, you never find out what you missed. Read a line to the end, decide, and then compare.
 
 [games]
@@ -62,7 +62,7 @@ ask: You have about four hours a week for Go. Which plan makes you stronger fast
 1: A little almost every day: problems, one or two serious games, and a review of each
 2: One long evening of fast games
 3: Four hours of reading about opening theory
-right: Right. Regular short sessions beat one long one, and the mix matters: problems for reading, games for experience, reviews for understanding.
+right: Regular short sessions beat one long one, and the mix matters: problems for reading, games for experience, reviews for understanding.
 wrong: Strength grows from regular work on reading, serious play and honest review. One long session of fast games, or theory alone, leaves most of that out.
 
 [measure]

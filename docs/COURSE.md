@@ -173,6 +173,8 @@ step called `atari`. A name (`text`, `ask` ...) stands at the very start of a li
 | `tap` | `ask`, `right`, `wrong` | `hint` |
 
 `right` and `wrong` are what the learner reads after answering: say *why*, not only "correct".
+The app writes "Right!" or "Not quite" above them, so do not begin the text with the same word
+("Right. Black gets ..."): begin with the reason.
 
 `names.txt` has the names of the levels and chapters:
 
@@ -288,6 +290,7 @@ A lesson may quote a button of the app ("Scan board"); use the button's words in
 - every step has the words it needs, in English, Spanish and Korean, and no words for steps or
   mistakes that do not exist;
 - a translation has the same texts per step as the English original;
+- no answer text begins with the verdict the app writes above it ("Right!", "Not quite");
 - every level and chapter has a name in every language.
 
 `ExamContentTest` (app) does the same for the exams, and also checks that

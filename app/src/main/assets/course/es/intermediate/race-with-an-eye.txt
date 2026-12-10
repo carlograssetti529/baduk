@@ -30,7 +30,7 @@ ask: Volvamos al principio. Le toca a Blanco. ¿Puede ganar esta carrera?
 1: Sí, porque Blanco juega primero
 2: No: cualquier jugada de Blanco aquí pone sus propias piedras en atari
 3: No gana nadie: es un seki
-right: Correcto. Negro tiene un ojo, Blanco no tiene ninguno, y todas las libertades que hay entre los dos son compartidas. Blanco está muerto tal como está.
+right: Negro tiene un ojo, Blanco no tiene ninguno, y todas las libertades que hay entre los dos son compartidas. Blanco está muerto tal como está.
 wrong: Juégalo hasta el final. Blanco en a: a Blanco le queda una libertad, a Negro dos, y Negro captura. Solo sería un seki si Negro tampoco tuviera ojo.
 
 [rule]
@@ -53,7 +53,7 @@ ask: La misma posición. ¿Cuántas libertades cuenta Negro en esta carrera?
 1: Una: solo el ojo
 2: Dos: las libertades compartidas
 3: Tres: el ojo y las dos libertades compartidas
-right: Correcto: tres. Blanco solo cuenta sus dos libertades de fuera. Tres contra dos: Negro gana aunque Blanco juegue primero.
+right: Tres. Blanco solo cuenta sus dos libertades de fuera. Tres contra dos: Negro gana aunque Blanco juegue primero.
 wrong: Con un ojo, las libertades compartidas son tuyas: Blanco no puede rellenarlas sin quedarse antes sin libertades. Así que Negro cuenta el ojo y las dos libertades compartidas.
 
 [no-eye-wins]

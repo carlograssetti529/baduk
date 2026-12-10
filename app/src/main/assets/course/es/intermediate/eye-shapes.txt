@@ -31,7 +31,7 @@ text: Cuatro puntos en fila tienen dos puntos centrales, a y b. Si Blanco juega 
 ask: Otra vez cuatro puntos, pero en cuadrado. Juega Negro. ¿Puede Negro hacer todavía dos ojos?
 1: Sí
 2: No
-right: Correcto. Ocupe Negro el punto que ocupe, quedan tres puntos en forma doblada, y Blanco juega en el del medio. El cuatro en cuadrado está muerto tal como está.
+right: Ocupe Negro el punto que ocupe, quedan tres puntos en forma doblada, y Blanco juega en el del medio. El cuatro en cuadrado está muerto tal como está.
 wrong: Pruébalo: ocupe Negro el punto que ocupe, quedan tres puntos en forma doblada, y Blanco juega en el del medio.
 
 [kill-five]

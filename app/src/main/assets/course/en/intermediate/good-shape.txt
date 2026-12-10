@@ -30,7 +30,7 @@ ask: White has played the marked stone, right in front of the tiger's mouth. Wha
 1: Play somewhere else: a tiger's mouth cannot be cut
 2: Connect at a
 3: Capture the marked stone
-right: Right. The marked stone closes the open side of the mouth: a white stone at a could no longer be captured, and Black would be cut. A move like this is called a peep. Black has to answer it - that is the price of the tiger's mouth.
+right: The marked stone closes the open side of the mouth: a white stone at a could no longer be captured, and Black would be cut. A move like this is called a peep. Black has to answer it - that is the price of the tiger's mouth.
 wrong: Look at the point a again. With the marked stone next to it, a white stone at a would be connected and safe, and Black would be cut apart. The marked stone itself has four liberties and cannot be captured. Black must connect at a.
 
 [bamboo]
@@ -56,7 +56,7 @@ ask: How many liberties do these three black stones have?
 1: Six
 2: Seven
 3: Eight
-right: Right, seven. It is an empty triangle: the point inside the bend is a liberty of two stones, but it counts only once.
+right: Seven. It is an empty triangle: the point inside the bend is a liberty of two stones, but it counts only once.
 wrong: Count every empty point next to the stones once. The point inside the bend touches two of the stones, so it is easy to count it twice. There are seven.
 
 [make-mouth]

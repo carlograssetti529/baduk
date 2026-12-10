@@ -31,7 +31,7 @@ text: Four points in a row have two middle points, a and b. If White plays a, Bl
 ask: Four points again, but in a square. Black to play. Can Black still make two eyes?
 1: Yes
 2: No
-right: Right. Whichever point Black takes, three points in a bent shape remain, and White takes their middle. The square four is dead as it stands.
+right: Whichever point Black takes, three points in a bent shape remain, and White takes their middle. The square four is dead as it stands.
 wrong: Try it: whichever point Black takes, three points in a bent shape remain, and White plays the middle of those.
 
 [kill-five]

@@ -12,7 +12,7 @@ ask: Esta piedra está en el borde del tablero. ¿Cuántas libertades tiene?
 1: Dos
 2: Tres
 3: Cuatro
-right: Correcto. En el borde falta un lado, así que quedan tres libertades.
+right: En el borde falta un lado, así que quedan tres libertades.
 wrong: Cuenta las líneas que van de la piedra a un punto vacío: izquierda, derecha y arriba.
 
 [corner]

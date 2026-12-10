@@ -34,7 +34,7 @@ ask: Look at the result. Who has done better?
 1: Black: the corner is the most valuable place
 2: White: a whole group on the lower side
 3: Neither: both have a safe group and something to show for it
-right: Right. Black has the corner and a start on the left side, and it is Black's turn. White has a safe group on the lower side. Neither can complain: that is what makes it a joseki.
+right: Black has the corner and a start on the left side, and it is Black's turn. White has a safe group on the lower side. Neither can complain: that is what makes it a joseki.
 wrong: Black has the corner and a start on the left side. White has a safe group on the lower side. The result is even - that is what the word joseki means.
 
 [extension]
@@ -56,7 +56,7 @@ ask: In the joseki White slides to the point a. What is that move for?
 1: It takes away Black's room for eyes in the corner and makes room for White's own
 2: It captures the black corner stone
 3: It makes as much territory as possible on the second line
-right: Right. The fight is about bases. The slide undermines Black's base and builds White's - which is why Black answers on the 3-3 point at once.
+right: The fight is about bases. The slide undermines Black's base and builds White's - which is why Black answers on the 3-3 point at once.
 wrong: Nothing is captured, and the second line makes very little territory. The slide is about eyes: it takes room away from Black's corner stones and gives room to White's.
 
 [meaning]

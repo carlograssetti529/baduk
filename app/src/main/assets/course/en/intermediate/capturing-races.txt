@@ -25,7 +25,7 @@ hint: White's liberties are the three empty points on the left.
 ask: Now White has already filled one of Black's liberties: Black has two, White has three. It is Black's move. Can Black win this race?
 1: Yes
 2: No
-right: Right. Black needs three moves, White only two. Black should not fight here at all: every move in a lost race is wasted, and the stones may still be useful later.
+right: Black needs three moves, White only two. Black should not fight here at all: every move in a lost race is wasted, and the stones may still be useful later.
 wrong: Count it out: Black fills one (White has 2), White fills one (Black has 1), Black again (White has 1), and White captures first.
 
 [shared]

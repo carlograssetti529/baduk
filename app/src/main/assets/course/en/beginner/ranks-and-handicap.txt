@@ -14,7 +14,7 @@ ask: Three players: one is 15 kyu, one is 3 kyu, one is 3 dan. Who is the weakes
 1: 15 kyu is the weakest, 3 dan the strongest
 2: 3 kyu is the weakest, 15 kyu the strongest
 3: 3 dan is the weakest, 15 kyu the strongest
-right: Right. Kyu numbers count down as you improve, and the dan ranks come after them.
+right: Kyu numbers count down as you improve, and the dan ranks come after them.
 wrong: Kyu numbers count down: 15 kyu is weaker than 3 kyu. The dan ranks come after 1 kyu, so 3 dan is the strongest of the three.
 
 [handicap]
@@ -30,7 +30,7 @@ ask: A 9 kyu plays a 5 kyu on the big board. How many handicap stones make the g
 1: Two
 2: Four
 3: Nine
-right: Right. Four ranks of difference, four stones.
+right: Four ranks of difference, four stones.
 wrong: Count the ranks between them: from 9 kyu to 5 kyu is four steps. One stone for each: four handicap stones.
 
 [who-first]
@@ -43,7 +43,7 @@ text: The handicap stones count as Black's first move. So in a handicap game Whi
 ask: The handicap stones are on the board. Who plays next?
 1: Black
 2: White
-right: Right. Placing the handicap stones was Black's move. Now it is White's turn.
+right: Placing the handicap stones was Black's move. Now it is White's turn.
 wrong: Placing the handicap stones was Black's first move. So White plays next.
 
 [use]

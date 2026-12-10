@@ -23,7 +23,7 @@ text: Esta forma se llama ko. La regla es sencilla: justo después de una captur
 ask: Negro acaba de capturar en el ko y le toca a Blanco. ¿Puede Blanco volver a capturar en el anillo ahora mismo?
 1: Sí
 2: No, en esta jugada no
-right: Correcto. Blanco tiene que jugar primero en otro sitio. Después la captura vuelve a estar permitida.
+right: Blanco tiene que jugar primero en otro sitio. Después la captura vuelve a estar permitida.
 wrong: Enseguida no. Volver a capturar de inmediato repetiría la posición, y la regla del ko lo prohíbe.
 
 [take]

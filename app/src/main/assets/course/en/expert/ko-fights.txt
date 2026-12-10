@@ -38,7 +38,7 @@ ask: Your opponent plays a ko threat. When should you answer it?
 1: Always. A threat is a threat
 2: Only when it threatens more than the ko is worth
 3: Never. Always end the ko first
-right: Right. Compare the two: what you lose if you ignore the threat, and what you win if you end the ko now. Take the bigger one.
+right: Compare the two: what you lose if you ignore the threat, and what you win if you end the ko now. Take the bigger one.
 wrong: It depends on the sizes. If the threat is bigger than the ko, answer it. If the ko is bigger, end the ko and let your opponent carry out the threat.
 
 [decide]

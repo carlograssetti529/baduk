@@ -39,7 +39,7 @@ text: A ladder only works if nothing is in its way. Here a white stone (marked) 
 ask: White's marked stone stands on the path of the ladder. Should Black start the ladder?
 1: Yes
 2: No
-right: Right. The running stones would connect to the marked stone and escape. Black needs another idea here.
+right: The running stones would connect to the marked stone and escape. Black needs another idea here.
 wrong: Follow the zigzag down to the right: it runs straight into the marked stone. White connects there and escapes.
 
 [far]

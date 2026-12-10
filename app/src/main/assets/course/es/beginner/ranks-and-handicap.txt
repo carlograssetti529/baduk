@@ -14,7 +14,7 @@ ask: Tres jugadores: uno es 15 kyu, otro 3 kyu y otro 3 dan. ¿Quién es el más
 1: 15 kyu es el más débil; 3 dan, el más fuerte
 2: 3 kyu es el más débil; 15 kyu, el más fuerte
 3: 3 dan es el más débil; 15 kyu, el más fuerte
-right: Correcto. Los números de kyu bajan cuando mejoras, y los rangos dan vienen después.
+right: Los números de kyu bajan cuando mejoras, y los rangos dan vienen después.
 wrong: Los números de kyu van hacia abajo: 15 kyu es más débil que 3 kyu. Los rangos dan vienen después de 1 kyu, así que 3 dan es el más fuerte de los tres.
 
 [handicap]
@@ -30,7 +30,7 @@ ask: Un 9 kyu juega contra un 5 kyu en el tablero grande. ¿Cuántas piedras de 
 1: Dos
 2: Cuatro
 3: Nueve
-right: Correcto. Cuatro rangos de diferencia, cuatro piedras.
+right: Cuatro rangos de diferencia, cuatro piedras.
 wrong: Cuenta los rangos que hay entre los dos: de 9 kyu a 5 kyu van cuatro pasos. Una piedra por cada uno: cuatro piedras de hándicap.
 
 [who-first]
@@ -43,7 +43,7 @@ text: Las piedras de hándicap cuentan como la primera jugada de Negro. Por eso,
 ask: Las piedras de hándicap ya están en el tablero. ¿Quién juega ahora?
 1: Negro
 2: Blanco
-right: Correcto. Colocar las piedras de hándicap fue la jugada de Negro. Ahora le toca a Blanco.
+right: Colocar las piedras de hándicap fue la jugada de Negro. Ahora le toca a Blanco.
 wrong: Colocar las piedras de hándicap fue la primera jugada de Negro. Así que ahora juega Blanco.
 
 [use]

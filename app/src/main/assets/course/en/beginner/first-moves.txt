@@ -12,7 +12,7 @@ ask: Where is it easiest to make territory?
 1: In the corners
 2: On the sides
 3: In the centre
-right: Right. In a corner the edges of the board do half of the work for you.
+right: In a corner the edges of the board do half of the work for you.
 wrong: Count the stones on the board again: 6 in the corner, 9 on the side, 12 in the centre.
 
 [order]

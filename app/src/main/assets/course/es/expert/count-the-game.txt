@@ -24,7 +24,7 @@ ask: Aquí el borde inferior todavía está abierto. Cuenta como si los dos muro
 1: 28
 2: 32
 3: 36
-right: Correcto, 32. Los dos puntos abiertos de la primera línea se llenarán con piedras, una de cada jugador, así que no son territorio de nadie.
+right: Son 32 puntos. Los dos puntos abiertos de la primera línea se llenarán con piedras, una de cada jugador, así que no son territorio de nadie.
 wrong: Imagina una piedra negra y una blanca en los dos puntos abiertos de la primera línea. Después cuenta por bloques los puntos vacíos de la izquierda: 8 arriba, 12 en el medio y 12 abajo.
 
 [dead-stone]
@@ -32,7 +32,7 @@ ask: La piedra negra marcada no tiene sitio para vivir: está muerta. ¿Cuántos
 1: 26
 2: 27
 3: 28
-right: Correcto, 28. Al final de la partida la piedra muerta se retira del tablero: su punto vuelve a ser territorio, y la piedra es un prisionero. Una piedra muerta cuenta dos veces.
+right: Son 28 puntos. Al final de la partida la piedra muerta se retira del tablero: su punto vuelve a ser territorio, y la piedra es un prisionero. Una piedra muerta cuenta dos veces.
 wrong: La piedra muerta se retirará del tablero al final. Entonces Blanco tiene los 27 puntos de territorio, y además un prisionero: 28.
 
 [komi]
@@ -48,7 +48,7 @@ ask: Negro tiene 32 puntos y Blanco 27. Nadie tiene prisioneros, y el komi es de
 1: Blanco, por 1,5 puntos
 2: Negro, por 5 puntos
 3: Negro, por 1,5 puntos
-right: Correcto. 27 más 6,5 son 33,5 para Blanco, contra 32 de Negro. Negro tiene más en el tablero y aun así va por detrás.
+right: 27 más 6,5 son 33,5 para Blanco, contra 32 de Negro. Negro tiene más en el tablero y aun así va por detrás.
 wrong: Suma el komi a los puntos de Blanco: 27 más 6,5 son 33,5. Negro tiene 32. Blanco va por delante por 1,5 puntos, aunque Negro tenga más territorio en el tablero.
 
 [what-now]
@@ -64,7 +64,7 @@ ask: Has contado: vas unos 12 puntos por delante. Podrías invadir muy adentro e
 1: La invasión: cuantos más puntos, mejor
 2: La defensa: cuando vas por delante, quítale las oportunidades a tu rival
 3: Ninguna: empieza un ko
-right: Correcto. Doce puntos bastan para ganar. La única manera de perder ahora es un desastre, y un punto de corte en tu propio muro es donde empiezan los desastres.
+right: Doce puntos bastan para ganar. La única manera de perder ahora es un desastre, y un punto de corte en tu propio muro es donde empiezan los desastres.
 wrong: Vas ganando por doce puntos. Una invasión o un ko pueden salir mal y darle la vuelta a la partida; la defensa no. Cuando vas por delante, elimina los riesgos.
 
 [behind]
@@ -72,7 +72,7 @@ ask: Vas unos 8 puntos por detrás, y solo quedan jugadas pequeñas de final: la
 1: Jugar el final con calma y esperar un error
 2: Buscar un último lugar donde luchar: una invasión, un corte, un ko
 3: Pasar
-right: Correcto. Las jugadas pequeñas de final no pueden recuperar ocho puntos. Solo un riesgo puede. Para eso se cuenta: para ver a tiempo que el camino tranquilo lleva a la derrota.
+right: Las jugadas pequeñas de final no pueden recuperar ocho puntos. Solo un riesgo puede. Para eso se cuenta: para ver a tiempo que el camino tranquilo lleva a la derrota.
 wrong: Con las jugadas de final que quedan no puedes recuperar ocho puntos. Tu única oportunidad es una lucha en la que tu rival pueda equivocarse: una invasión, un corte o un ko.
 
 [check]

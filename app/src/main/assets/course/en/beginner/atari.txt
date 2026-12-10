@@ -41,5 +41,5 @@ text: White's stone on the edge is in atari and tries to run with 1. Black simpl
 ask: White's stone on the edge is in atari. What should White do?
 1: Run along the edge
 2: Leave the stone and play elsewhere
-right: Right. Running along the edge only makes the loss bigger. Give up the one stone and use your move elsewhere.
+right: Running along the edge only makes the loss bigger. Give up the one stone and use your move elsewhere.
 wrong: Look at the last board again: each step along the edge is answered by a new atari, and in the end White loses everything.

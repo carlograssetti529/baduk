@@ -39,7 +39,7 @@ text: Una escalera solo funciona si no hay nada en su camino. Aquí una piedra b
 ask: La piedra marcada de Blanco está en el camino de la escalera. ¿Debería Negro empezar la escalera?
 1: Sí
 2: No
-right: Correcto. Las piedras que huyen se conectarían con la piedra marcada y escaparían. Negro necesita otra idea.
+right: Las piedras que huyen se conectarían con la piedra marcada y escaparían. Negro necesita otra idea.
 wrong: Sigue el zigzag hacia abajo a la derecha: va directo a la piedra marcada. Blanco conecta ahí y escapa.
 
 [far]

@@ -45,7 +45,7 @@ ask: Negro quiere capturar la piedra marcada. ¿Dónde debe dar atari?
 1: En a, en el borde
 2: En b, en el lado abierto
 3: Da lo mismo
-right: Correcto. Después de b, la piedra solo puede huir hacia el borde, y allí Negro vuelve a dar atari después de cada paso.
+right: Después de b, la piedra solo puede huir hacia el borde, y allí Negro vuelve a dar atari después de cada paso.
 wrong: Mira hacia dónde huye la piedra. Tras un atari en a, sale por b hacia el tablero abierto, con tres libertades. Tras b, solo puede huir por el borde.
 
 [from-above]

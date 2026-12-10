@@ -11,7 +11,7 @@ text: White's stones surround the point a. A black stone there would have no lib
 ask: May Black play at a in this corner?
 1: Yes
 2: No
-right: Correct. A black stone at a would have no liberties, and it would capture nothing. The move is not allowed.
+right: A black stone at a would have no liberties, and it would capture nothing. The move is not allowed.
 wrong: Look at the two neighbours of a: both are white. A black stone there could not breathe, and it captures nothing.
 
 [exception]
@@ -30,5 +30,5 @@ hint: Play inside the white group.
 ask: Back to the first board. May White play at a?
 1: Yes
 2: No
-right: Right. A white stone there joins the white stones around it, and together they have plenty of liberties on the outside.
+right: A white stone there joins the white stones around it, and together they have plenty of liberties on the outside.
 wrong: For White the point is fine: the new stone joins its friends, and the group has plenty of liberties on the outside.

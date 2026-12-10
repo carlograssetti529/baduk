@@ -11,7 +11,7 @@ text: Las piedras de Blanco rodean el punto a. Una piedra negra ahí no tendría
 ask: ¿Puede Negro jugar en a en esta esquina?
 1: Sí
 2: No
-right: Correcto. Una piedra negra en a no tendría libertades y no capturaría nada. La jugada no está permitida.
+right: Una piedra negra en a no tendría libertades y no capturaría nada. La jugada no está permitida.
 wrong: Mira los dos vecinos de a: los dos son blancos. Una piedra negra ahí no podría respirar, y no captura nada.
 
 [exception]
@@ -30,5 +30,5 @@ hint: Juega dentro del grupo blanco.
 ask: Volvamos al primer tablero. ¿Puede Blanco jugar en a?
 1: Sí
 2: No
-right: Correcto. Una piedra blanca ahí se une a las piedras blancas que la rodean, y juntas tienen muchas libertades por fuera.
+right: Una piedra blanca ahí se une a las piedras blancas que la rodean, y juntas tienen muchas libertades por fuera.
 wrong: Para Blanco el punto es bueno: la nueva piedra se une a sus compañeras, y el grupo tiene muchas libertades por fuera.

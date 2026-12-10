@@ -41,7 +41,7 @@ text: Puedes reconocer un ojo falso sin leer ninguna jugada. Mira los puntos que
 ask: Blanco tiene un ojo en a, en el centro del tablero. Negro ocupa los dos puntos con anillo, en diagonal junto al ojo. ¿Es un ojo de verdad?
 1: No, es falso
 2: Sí, es de verdad
-right: Correcto. Las dos piedras negras parten las piedras blancas en dos mitades, y solo el punto a las une. Cuando Negro dé atari a una mitad, Blanco tendrá que rellenar a.
+right: Las dos piedras negras parten las piedras blancas en dos mitades, y solo el punto a las une. Cuando Negro dé atari a una mitad, Blanco tendrá que rellenar a.
 wrong: En el centro del tablero bastan dos de los cuatro puntos en diagonal para que un ojo sea falso, y Negro los tiene. Las piedras blancas son dos mitades que solo se unen en a, así que algún día Blanco tendrá que rellenarlo.
 
 [break]

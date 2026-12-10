@@ -22,7 +22,7 @@ ask: Black has played the marked stone. How many liberties do the two white ston
 1: Two
 2: Three
 3: Four
-right: Right, three: one on the first line and two at the side. The point at their head is gone.
+right: Three: one on the first line and two at the side. The point at their head is gone.
 wrong: Count the empty points next to the two white stones: one below them on the first line, and two on their right. The point above them is black now. Three.
 
 [white-first]
@@ -61,7 +61,7 @@ text: Here Black gave atari with 1 instead, and White simply extended with 2.
 ask: A crosscut again. Black to play: the atari at a, or the extension at b?
 1: a
 2: b
-right: Right. After b Black has one strong pair with four liberties, and White still has two weak stones.
+right: After b Black has one strong pair with four liberties, and White still has two weak stones.
 wrong: The atari at a makes White extend, and White's stones get stronger while yours stay split. Extend at b: one of your stones becomes strong, and then you can fight.
 
 [summary]

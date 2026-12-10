@@ -27,7 +27,7 @@
     <string name="analysis_illegal_move">Esa jugada no está permitida aquí.</string>
 
     <string name="welcome_title">Enséñame un tablero</string>
-    <string name="welcome_text">Toma una foto de un tablero de Go y el motor que lleva esta aplicación encuentra la mejor jugada. Todo funciona en tu teléfono, sin internet.</string>
+    <string name="welcome_text">Toma una foto de un tablero de go y el motor que lleva esta aplicación encuentra la mejor jugada. Todo funciona en tu teléfono, sin internet.</string>
     <string name="welcome_tap_hint">O toca el tablero para colocar las piedras tú mismo.</string>
 
     <string name="engine_unpacking">Preparando el motor. Solo hace falta una vez…</string>

@@ -21,7 +21,7 @@ ask: Who plays the first stone of the game?
 2: White
 3: Whoever wants to
 right: Yes. Black always starts, and then the players take turns.
-wrong: Not quite. Black always plays first.
+wrong: Black always plays first.
 
 [centre]
 ask: Tap the point in the very centre of the board.
@@ -45,5 +45,5 @@ ask: Look at the board again. Who has surrounded more empty points?
 1: Black
 2: White
 3: Both the same
-right: Right. Black has 4 empty columns of 9 points each, White only 3. Black wins this game.
+right: Black has 4 empty columns of 9 points each, White only 3. Black wins this game.
 wrong: Count the empty columns: there are 4 on Black's side and 3 on White's.

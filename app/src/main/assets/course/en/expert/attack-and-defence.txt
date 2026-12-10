@@ -19,7 +19,7 @@ text: Here the stone still has room on the left. White 1 extends two spaces alon
 ask: You are White. Black's marked stone has just taken away your room on the right. What do you play: the extension at a, or the big point on the left side at b?
 1: a
 2: b
-right: Right. The base cannot wait. If White plays b, Black takes a himself: then the white stone has room on neither side, and Black attacks it while building on both. Urgent moves come before big moves.
+right: The base cannot wait. If White plays b, Black takes a himself: then the white stone has room on neither side, and Black attacks it while building on both. Urgent moves come before big moves.
 wrong: After b Black plays a himself. Then the white stone has room on neither side, and Black will chase it and build on both sides while doing so. A move that settles a weak group comes before any big point.
 
 [run]
@@ -34,7 +34,7 @@ text: Now Black has taken both sides. There is no base to be had on the edge.
 ask: Now you are Black. The marked white stone still has room for a base. Which move attacks it: a or b?
 1: a
 2: b
-right: Right. The move at a takes away the only room the stone had - and it is an extension from Black's corner at the same time. An attacking move that also builds is the best kind.
+right: The move at a takes away the only room the stone had - and it is an extension from Black's corner at the same time. An attacking move that also builds is the best kind.
 wrong: After b White extends to a and has a base: the attack is over before it began. First take away the base at a. The point your opponent needs most is the point to take.
 
 [distance]
@@ -49,7 +49,7 @@ text: White has jumped out. Black chases with the knight's move at 1: it starts 
 ask: Black wants to go on attacking the two white stones. Which is better: the contact move at a, or the knight's move at b?
 1: a
 2: b
-right: Right. The move at b keeps its distance and gives White nothing to push against. White must run on, still without eyes.
+right: The move at b keeps its distance and gives White nothing to push against. White must run on, still without eyes.
 wrong: At a Black touches the stone. White answers with a hane or by standing up next to it, and with every exchange the white group gets more liberties and a better shape. Contact moves make stones strong - yours and your opponent's. Use them to defend, not to attack.
 
 [profit]
@@ -65,7 +65,7 @@ ask: Your opponent's weak group is running into the centre. What should your att
 1: Capturing the group, whatever it costs
 2: Gaining territory or strength with every move that chases it
 3: Surrounding it completely before doing anything else
-right: Right. Chasing moves that build something are pure profit. Whether the group lives in the end hardly matters.
+right: Chasing moves that build something are pure profit. Whether the group lives in the end hardly matters.
 wrong: Trying to kill usually fails: the net is thin, and the cuts in it cost more than the attack gained. Chase so that each of your moves builds territory or strength, and be content with that.
 
 [summary]

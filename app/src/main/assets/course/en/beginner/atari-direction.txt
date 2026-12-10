@@ -45,7 +45,7 @@ ask: Black wants to capture the marked stone. Where should Black give atari?
 1: At a, on the edge
 2: At b, on the open side
 3: It makes no difference
-right: Right. After b the stone can only run to the edge, and there Black gives atari again after every step.
+right: After b the stone can only run to the edge, and there Black gives atari again after every step.
 wrong: Look where the stone runs. After an atari at a it runs out at b into the open board, with three liberties. After b it can only run along the edge.
 
 [from-above]

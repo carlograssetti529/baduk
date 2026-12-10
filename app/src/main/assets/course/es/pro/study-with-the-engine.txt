@@ -29,7 +29,7 @@ text: El motor muestra dos cosas para cada jugada: la probabilidad de ganar y la
 ask: Jugaste una jugada, y al motor le gusta otra 0,3 puntos más. ¿Qué deberías hacer?
 1: Aprenderte de memoria la jugada del motor
 2: Seguir adelante y buscar un error más grande
-right: Correcto. Una diferencia tan pequeña no significa nada en una partida entre personas. Aprovechas mejor tu tiempo con las jugadas que perdieron tres puntos o más.
+right: Una diferencia tan pequeña no significa nada en una partida entre personas. Aprovechas mejor tu tiempo con las jugadas que perdieron tres puntos o más.
 wrong: Una diferencia de 0,3 puntos es menor que la propia incertidumbre del motor. Dedica tu tiempo a las jugadas que perdieron tres puntos o más.
 
 [deeper]

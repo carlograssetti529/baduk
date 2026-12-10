@@ -50,7 +50,7 @@ hint: One of the two liberties touches two more white stones.
 ask: White has just captured a black stone at a. Black may capture back there at once. Why does the ko rule not forbid it?
 1: Black takes three stones, so the old position does not come back
 2: The ko rule does not apply on the edge of the board
-right: Right. In a ko one stone is taken and one stone is taken back, again and again. Here Black takes three stones, and nothing repeats.
+right: In a ko one stone is taken and one stone is taken back, again and again. Here Black takes three stones, and nothing repeats.
 wrong: The ko rule is the same everywhere on the board. It only forbids a capture that brings back the position of one move earlier. Here three stones leave the board, so the position is new.
 
 [summary]

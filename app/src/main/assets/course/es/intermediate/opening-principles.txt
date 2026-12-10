@@ -30,7 +30,7 @@ ask: Es la apertura y este lado está vacío. Uno de los tres puntos es demasiad
 1: a
 2: b
 3: c
-right: Correcto, a está en la segunda línea: casi no hace territorio y no tiene influencia. La tercera línea (b) es la línea del territorio, segura y sólida. La cuarta línea (c) es la línea de la influencia: mira hacia el centro, pero el rival puede colarse por debajo. Las buenas aperturas combinan las dos.
+right: El punto a está en la segunda línea: casi no hace territorio y no tiene influencia. La tercera línea (b) es la línea del territorio, segura y sólida. La cuarta línea (c) es la línea de la influencia: mira hacia el centro, pero el rival puede colarse por debajo. Las buenas aperturas combinan las dos.
 wrong: Cuenta las líneas desde el borde. La tercera es la línea del territorio y la cuarta, la de la influencia. Uno de los puntos está más abajo que las dos.
 
 [urgent]

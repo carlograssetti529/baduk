@@ -41,7 +41,7 @@ text: You can spot a false eye without reading it out. Look at the points diagon
 ask: White has an eye at a, in the middle of the board. Black holds the two ringed points diagonally next to it. Is it a real eye?
 1: No, it is false
 2: Yes, it is real
-right: Right. Black's two stones split the white stones into two halves, and only the point a joins them. When Black gives atari to one half, White has to fill a.
+right: Black's two stones split the white stones into two halves, and only the point a joins them. When Black gives atari to one half, White has to fill a.
 wrong: In the middle of the board two of the four diagonal points are enough to make an eye false, and Black has them. The white stones are two halves that only a joins, so one day White has to fill it.
 
 [break]

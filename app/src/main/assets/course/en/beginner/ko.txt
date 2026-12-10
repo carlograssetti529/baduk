@@ -23,7 +23,7 @@ text: This shape is called ko. The rule is simple: right after a ko capture, the
 ask: Black has just captured in the ko, and it is White's turn. May White capture back at the ring right now?
 1: Yes
 2: No, not on this move
-right: Right. White has to play somewhere else first. After that the capture is allowed again.
+right: White has to play somewhere else first. After that the capture is allowed again.
 wrong: Not at once. Capturing back immediately would repeat the position, and the ko rule forbids that.
 
 [take]

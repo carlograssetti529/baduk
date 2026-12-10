@@ -118,6 +118,28 @@ class CourseContentTest {
         assertEquals(emptyList<String>(), problems)
     }
 
+    /** The app writes "Right!" or "Not quite" above an answer text, so the text itself begins with the reason. */
+    @Test
+    fun `an answer text does not begin with the verdict the app writes above it`() {
+        val problems = ArrayList<String>()
+        for (language in languages) {
+            val labels = TextFiles.read(if (language == CourseLibrary.FALLBACK) "values" else "values-$language")
+            fun label(name: String) = labels[name]?.forms?.get("").orEmpty().trim { !it.isLetter() }
+            val afterRight = listOf(label("lesson_right")) + ALSO_MEANS_RIGHT[language].orEmpty()
+            val afterWrong = listOf(label("lesson_wrong"))
+            for (id in outline.lessonIds) {
+                val texts = library.texts(id, language) ?: continue
+                for (step in texts.stepIds) for (name in texts.namesOf(step)) {
+                    val verdicts = if (name == "right") afterRight else if (name.startsWith("wrong")) afterWrong else continue
+                    val text = texts.of(step, name) ?: continue
+                    verdicts.filter { it.isNotEmpty() && text.startsWith(it, ignoreCase = true) && (text.getOrNull(it.length) ?: '.') in ".,:;!" }
+                        .forEach { problems += "$language/$id [$step] $name: begins with \"$it\"" }
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), problems)
+    }
+
     @Test
     fun `the review sheet is written`() {
         val sheet = File("build/course-review.txt")
@@ -129,5 +151,8 @@ class CourseContentTest {
     private companion object {
         /** The lesson that sends the learner to the app's own buttons. */
         const val ENGINE_LESSON = "study-with-the-engine"
+
+        /** Words that say the same as the app's "Right!": a `right` text does not begin with them either. */
+        val ALSO_MEANS_RIGHT = mapOf("en" to listOf("Correct"), "es" to listOf("Exacto"), "ko" to listOf("맞습니다"))
     }
 }

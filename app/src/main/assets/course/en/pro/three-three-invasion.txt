@@ -38,7 +38,7 @@ text: White gets the corner: a group that is alive at once, a handful of points,
 ask: When is the 3-3 invasion most attractive for White?
 1: When the wall Black gets will face strong white stones
 2: When the wall Black gets will work together with other black stones
-right: Right. Then the wall has nothing to attack and nothing to build, and White has taken the corner for free.
+right: Then the wall has nothing to attack and nothing to build, and White has taken the corner for free.
 wrong: A wall that works together with other black stones is exactly what Black wants. White invades gladly when the wall will face white strength and achieve little.
 
 [explore]

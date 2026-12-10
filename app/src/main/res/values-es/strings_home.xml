@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Texts of the home screen (feature/home). The words of the lessons themselves are in assets/course. -->
-    <string name="home_learn_title">Aprende Go paso a paso</string>
+    <string name="home_learn_title">Aprende go paso a paso</string>
     <string name="home_choose_level">¿Por dónde quieres empezar? Todas las lecciones están abiertas y puedes cambiar de nivel cuando quieras.</string>
     <string name="home_next_lesson">Siguiente lección</string>
     <string name="home_start">Empezar</string>

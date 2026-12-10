@@ -30,7 +30,7 @@ ask: Back to the start. It is White's move. Can White win this race?
 1: Yes, because White moves first
 2: No: every move White can make here puts his own stones in atari
 3: Nobody wins: it is seki
-right: Right. Black has an eye, White has none, and all the liberties between them are shared. White is dead as he stands.
+right: Black has an eye, White has none, and all the liberties between them are shared. White is dead as he stands.
 wrong: Play it through. White at a: White has one liberty left, Black two, and Black captures. It would be seki only if Black had no eye either.
 
 [rule]
@@ -53,7 +53,7 @@ ask: The same position. How many liberties does Black count in this race?
 1: One: only the eye
 2: Two: the shared liberties
 3: Three: the eye and the two shared liberties
-right: Right: three. White counts only his two outside liberties. Three against two - Black wins even if White moves first.
+right: Three. White counts only his two outside liberties. Three against two - Black wins even if White moves first.
 wrong: With an eye the shared liberties are yours: White cannot fill them without running out of liberties first. So Black counts the eye and both shared liberties.
 
 [no-eye-wins]

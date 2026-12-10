@@ -21,7 +21,7 @@ hint: Las dos piedras blancas tocan el mismo punto vacío.
 
 [again]
 ask: Aquí Blanco tiene un grupo de dos piedras y una piedra suelta. Encuentra el doble atari y después captura lo que Blanco no salve.
-right: Exacto. Blanco salvó el grupo más grande, y tú te llevaste la otra piedra.
+right: Blanco salvó el grupo más grande, y tú te llevaste la otra piedra.
 wrong: Busca el punto vacío que toca tanto al grupo de dos piedras como a la piedra suelta. Tras la respuesta de Blanco, captura lo que siga en atari.
 wrong.c4: Atari, pero solo a las dos piedras. Blanco juega en el punto clave, lo conecta todo y escapa.
 wrong.e3: Atari, pero solo a la piedra suelta. Blanco juega en el punto clave, lo conecta todo y escapa.

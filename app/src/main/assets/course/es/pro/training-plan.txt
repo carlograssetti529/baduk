@@ -22,7 +22,7 @@ ask: ¿Qué problemas conviene practicar todos los días?
 1: Muy difíciles, de una hora cada uno
 2: Los que puedes resolver de cabeza en uno o dos minutos, y muchos
 3: Aquellos cuya solución ya te sabes de memoria
-right: Correcto. La rapidez y la seguridad en la lectura vienen de muchas repeticiones a un nivel que puedes manejar. Los problemas difíciles también tienen su sitio, pero no como pan de cada día.
+right: La rapidez y la seguridad en la lectura vienen de muchas repeticiones a un nivel que puedes manejar. Los problemas difíciles también tienen su sitio, pero no como pan de cada día.
 wrong: La lectura se entrena con repetición. Una hora con un solo problema entrena más la paciencia que la lectura, y las soluciones que ya te sabes no entrenan nada. Elige problemas que puedas resolver en uno o dos minutos, y haz muchos.
 
 [when-check]
@@ -30,7 +30,7 @@ ask: Estás resolviendo un problema y se pone difícil. ¿Cuándo miras la soluc
 1: En cuanto se pone difícil
 2: Nunca: mirar las soluciones es hacer trampa
 3: Después de leer una línea hasta el final y decidirte por ella, sea correcta o no
-right: Correcto. El entrenamiento está en la lectura misma. Decide primero; entonces la solución te muestra exactamente qué jugada se te escapó.
+right: El entrenamiento está en la lectura misma. Decide primero; entonces la solución te muestra exactamente qué jugada se te escapó.
 wrong: Si miras pronto, no entrenas nada. Si no miras nunca, no te enteras de lo que se te escapó. Lee una línea hasta el final, decide, y después compara.
 
 [games]
@@ -62,7 +62,7 @@ ask: Tienes unas cuatro horas a la semana para el go. ¿Qué plan te hace más f
 1: Un poco casi todos los días: problemas, una o dos partidas serias y la revisión de cada una
 2: Una tarde larga de partidas rápidas
 3: Cuatro horas leyendo teoría de aperturas
-right: Correcto. Las sesiones cortas y regulares valen más que una larga, y la mezcla importa: problemas para la lectura, partidas para la experiencia, revisiones para entender.
+right: Las sesiones cortas y regulares valen más que una larga, y la mezcla importa: problemas para la lectura, partidas para la experiencia, revisiones para entender.
 wrong: La fuerza crece con el trabajo regular de lectura, el juego serio y la revisión sincera. Una sola sesión larga de partidas rápidas, o solo teoría, deja fuera casi todo eso.
 
 [measure]

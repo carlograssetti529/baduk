@@ -37,7 +37,7 @@ ask: You are White. Black has just played the marked stone: your three stones on
 1: Yes: connected stones are strong
 2: No: the connected group would have only one liberty
 3: No: capture the marked stone first
-right: Right. After a, seven stones stand in atari, and Black takes them all. Let the three stones go and use your move for the stones that can still be saved.
+right: After a, seven stones stand in atari, and Black takes them all. Let the three stones go and use your move for the stones that can still be saved.
 wrong: Count the liberties after connecting at a: the whole group has a single one. The marked black stone cannot be captured either - it has two liberties. The three stones are lost; do not add four more to them.
 
 [capture-first]

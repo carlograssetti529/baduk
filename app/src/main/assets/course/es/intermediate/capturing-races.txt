@@ -25,7 +25,7 @@ hint: Las libertades de Blanco son los tres puntos vacíos de la izquierda.
 ask: Ahora Blanco ya ha rellenado una de las libertades de Negro: Negro tiene dos y Blanco tiene tres. Le toca a Negro. ¿Puede Negro ganar esta carrera?
 1: Sí
 2: No
-right: Correcto. Negro necesita tres jugadas y Blanco solo dos. Negro no debería luchar aquí: cada jugada en una carrera perdida es una jugada malgastada, y las piedras aún pueden ser útiles más tarde.
+right: Negro necesita tres jugadas y Blanco solo dos. Negro no debería luchar aquí: cada jugada en una carrera perdida es una jugada malgastada, y las piedras aún pueden ser útiles más tarde.
 wrong: Haz la cuenta: Negro quita una (a Blanco le quedan 2), Blanco quita una (a Negro le queda 1), Negro otra (a Blanco le queda 1), y Blanco captura primero.
 
 [shared]
