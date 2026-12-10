@@ -1,0 +1,63 @@
+title: Atari from the right side
+about: A stone in atari runs. Decide where it will run before you give atari.
+
+[two-ways]
+title: Two ways to give atari
+text: The marked white stone has two liberties, a and b. Black can give atari on either of them.
+
+  After the atari White will run out through the other liberty. So before you play, ask yourself: where do I want this stone to run?
+
+[wrong-side]
+title: From the wrong side
+text: Black gives atari from below with 1. White runs out with 2, away from the edge, and now has three liberties.
+
+  The chase is over. Worse: the black stone 1 is alone on the edge, and weak.
+
+[right-side]
+title: From the right side
+text: This time Black 1 closes the open side. The only way out is along the edge.
+
+  White runs with 2, Black gives atari again with 3, White runs with 4 - and Black 5 takes all three stones. The edge of the board has no liberties to give: after every step of the running stone, Black's next move is atari again.
+
+[edge]
+ask: The same at the top of the board. Black to play: give atari from the right side, then keep giving atari until the stone is yours.
+right: Captured. You closed the open side first, and along the edge the stone never found enough liberties.
+wrong: Not that one. Close the open side, so that the stone has to run along the edge. After that every move is an atari.
+wrong.e9: From the edge it does not work: White runs out into the open and has three liberties.
+hint: The stone has two liberties: one on the edge, one on the open side. Take the open one.
+
+[own-stones]
+ask: No edge is near, but black stones are waiting on the right. Black to play: capture the marked stone.
+right: Captured. The stone ran into your stones and found no liberty there. Your own stones work like an edge.
+wrong: Not that one. Give atari so that the stone can only run towards your stones on the right.
+wrong.f5: Now White runs out below and has three liberties. Give atari from below, and the stone must run into your stones.
+hint: Where would the stone like to run? Close that side.
+
+[friends]
+ask: A white friend is waiting on the right. Black to play: capture the marked stone before it gets there.
+right: Captured. Your first stone stood between the two white stones, so the marked one had to run the other way - into your stones.
+wrong: Not that one. Play between the marked stone and its friend. Then it can only run where your stones are.
+wrong.e4: White runs to the right and joins the other white stone. Together they have four liberties. Never chase a stone towards its friends.
+hint: First cut the stone off from its friend.
+
+[which-side]
+ask: Black wants to capture the marked stone. Where should Black give atari?
+1: At a, on the edge
+2: At b, on the open side
+3: It makes no difference
+right: Right. After b the stone can only run to the edge, and there Black gives atari again after every step.
+wrong: Look where the stone runs. After an atari at a it runs out at b into the open board, with three liberties. After b it can only run along the edge.
+
+[from-above]
+ask: Tap the point where Black should give atari.
+right: Yes. Now the stone can only run to the right, where black stones are waiting. The next move captures it.
+wrong: Not there. The stone has two liberties. See where it runs after each atari: one way leads into the open board, the other into black stones.
+hint: Let the stone run to the right, between the black stones.
+
+[summary]
+title: Where will it run?
+text: Before every atari, look at the liberty you leave open. That is where the stone will go.
+
+  Open space and friendly stones save it. The edge of the board and your own stones do not. So give atari from the side where the stone would be free, as the ring shows here.
+
+  And if no atari works yet, do not give one. An atari that only helps a stone to run makes it stronger.

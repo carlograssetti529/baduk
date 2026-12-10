@@ -12,13 +12,13 @@ app. Nothing is sent anywhere: the app does not even ask for the internet permis
 **Learn** - a course in four levels: Beginner, Intermediate, Expert and Pro. A lesson explains one
 idea with board pictures and then lets the learner try it: play the move on the board, tap the
 right stone, or choose an answer. Every answer is explained, right or wrong. The app remembers
-what is done and offers the next lesson. Now 24 lessons with 73 exercises; a lesson is a few
+what is done and offers the next lesson. Now 28 lessons with 91 exercises; a lesson is a few
 text files, so adding one needs no programming ([docs/COURSE.md](docs/COURSE.md)).
 
 **Exams** - every level ends with an exam: questions picked at random, one try each, the solution
 explained after every answer, and at the end the score and the lessons to look at again. A
 **level test** on the home screen asks questions of every level, easiest first, and tells a new
-user where to start. Now 64 exam questions.
+user where to start. Now 72 exam questions.
 
 **Analyse your own games:**
 

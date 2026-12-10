@@ -1,0 +1,61 @@
+title: Connect and die
+about: When connecting does not save your stones: groups that are short of liberties.
+
+[atari]
+title: In atari
+text: Black 1 gives atari to the two marked stones. Their last liberty is a - and at a they can connect to the white stones on the left.
+
+  That looks like a rescue. Count before you believe it.
+
+[connect]
+title: Connected...
+text: White connects with 2. Now seven white stones form one group. How many liberties does this group have?
+
+  Only one: the point b. White has joined two stones in atari to a group that had hardly any liberties itself.
+
+[die]
+title: ...and captured
+text: Black 3 takes all seven stones.
+
+  Players call this "connect and die". Its Japanese name, oiotoshi, is used all over the world. The two stones could not be saved; by connecting them White lost five more.
+
+[two-groups]
+title: The liberty both need
+text: The three marked stones have two liberties, a and b. The white stones above them have three: a, b and c.
+
+  The point a is where the two groups connect. Black cannot play there: a stone at a would have no liberty. But b is a liberty of both groups. That is the point to look for.
+
+[shared]
+ask: Black to play. Give atari to the marked stones in such a way that connecting does not help them.
+right: Seven stones! You took the liberty that both groups needed. After White's connection only one liberty was left. Without the connection the three marked stones would have been yours.
+wrong: Not that one. Find the liberty that the marked stones share with the white stones above them, and play there.
+wrong.g5: Now White plays on the shared liberty himself. All his stones are connected and have three liberties.
+hint: One point is a liberty of both white groups, and Black can play on it safely.
+
+[should-connect]
+ask: You are White. Black has just played the marked stone: your three stones on the left are in atari. Should you connect at a?
+1: Yes: connected stones are strong
+2: No: the connected group would have only one liberty
+3: No: capture the marked stone first
+right: Right. After a, seven stones stand in atari, and Black takes them all. Let the three stones go and use your move for the stones that can still be saved.
+wrong: Count the liberties after connecting at a: the whole group has a single one. The marked black stone cannot be captured either - it has two liberties. The three stones are lost; do not add four more to them.
+
+[capture-first]
+ask: Now you are Black, and it is your stones that are in atari: White has just played the marked stone. Do not connect. Look at the marked stone itself.
+right: Captured. The marked stone had only one liberty. With it gone your stones have two liberties again, and nothing needs to be connected.
+wrong: Not that one. Count the liberties of the marked stone. It is in atari too - and it is your move.
+wrong.e5: Connect and die: your seven stones had one liberty left, and White took them. Before you connect, look for a stone you can capture instead.
+wrong.g5: Now White captures your three stones. The marked stone was in atari: capturing it would have saved them.
+hint: The marked stone has exactly one liberty.
+
+[last-liberty]
+ask: White has just connected his stones along the edge. Tap the point where Black captures all five.
+right: Yes. The five stones had this one liberty left.
+wrong: Not there. Go around the five white stones and look for the one empty point that touches them.
+hint: Black stones or the edge are on every side but one.
+
+[summary]
+title: Count before you connect
+text: When your stones are in atari, connecting is not always the answer. Count first: how many liberties will the connected group have? If the answer is one, you are about to lose everything. Capture a stone instead, or let the stones in atari go.
+
+  When you attack, look for the point that two enemy groups both need, like the ring here. An atari there makes their connection worthless.

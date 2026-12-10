@@ -1,0 +1,150 @@
+# Good shape: the tiger's mouth, the bamboo joint, and the empty triangle.
+#
+# The first position: Black's D4 and E5 touch at a corner, White's D5 sits in one of the two
+# cutting points, so E4 is the cut. A third black stone at F4 or E3 makes a tiger's mouth: a white
+# stone at E4 then has one liberty. A white stone in front of the mouth (the peep) takes that away.
+lesson good-shape
+
+page cut-point
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X a . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page solid
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X 1 . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page tigers-mouth
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X a 1 . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# White's E4 has the single liberty E3.
+play bite
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X W X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal capture
+
+# The peep at E3: a white stone at E4 would now be connected to it.
+quiz peep
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X a X . . .
+  . . . . W . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+page bamboo
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X b X . . .
+  . . . X a X . . .
+  . . . . O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+play bamboo-answer
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . X . . .
+  . . . X W X . . .
+  . . . . O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line E6
+
+# Left: the empty triangle C6 C5 D5 with 7 liberties. Right: three in a row with 8.
+page empty-triangle
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X a . . X . .
+  . . X X . . X . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# E5 E4 F4: the liberties are D5 E6 F5 D4 E3 G4 F3.
+quiz count-triangle
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . . X X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+tap make-mouth
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X a . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right F4 E3
+
+# Left: a tiger's mouth around C5. Right: a bamboo joint.
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X . . X . X .
+  . X * X . X . X .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .

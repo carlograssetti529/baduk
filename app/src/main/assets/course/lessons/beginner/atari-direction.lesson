@@ -1,0 +1,133 @@
+# Atari from the right side: a stone in atari runs out through its last liberty. So the side the
+# atari comes from decides where it runs: into the open board, to its friends - or along the edge
+# and into the attacker's stones, where it finds no liberties.
+#
+# The first position: White's E2 has the liberties F2 and E1. After the atari at F2 White can only
+# crawl along the first line (E1, then D1 or F1) and is captured. After the atari at E1 White runs
+# to F2 and has three liberties.
+lesson atari-direction
+
+page two-ways
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . X W a . . .
+  . . . . b . . . .
+
+page wrong-side
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . X O 2 . . .
+  . . . . 1 . . . .
+
+# Black 5 takes three stones.
+page right-side
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . X O 1 . . .
+  . . 5 4 2 3 . . .
+
+# The same shape at the top. After D8 and E9 both ataris capture: D9 (White F9, Black G9)
+# and F9 (White D9, Black C9).
+play edge
+board 9
+  . . . . . . . . .
+  . . . . W X . . .
+  . . . . X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line D8 E9 D9 F9 G9
+line D8 E9 F9 D9 C9
+wrong E9 D8
+
+# No edge, but black stones at F6 and G5: after E4 the stone can only go to F5, and is still in atari.
+play own-stones
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X W . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line E4 F5 F4
+wrong F5 E4
+
+# A white friend at G5. Black F5 goes between; White E4 runs into D4 and F4 and has one liberty.
+play friends
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . X W . O . .
+  . . . X . X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line F5 E4 E3
+wrong E4 F5
+
+# On the left side: a is the liberty on the edge, b the one on the open side.
+quiz which-side
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . X . . . . . . .
+  a W X . . . . . .
+  . b . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+# The liberties are E6 and F5. After E6 the stone runs to F5 between G5 and F4, and F6 captures.
+tap from-above
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X W . X . .
+  . . . . X X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E6
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . . X W * . . .
+  . . . . . . . . .

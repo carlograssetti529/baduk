@@ -337,3 +337,35 @@ quiz order
 from first-moves
 options 3
 answer 2
+
+# White's H5 has the liberties H6 (open) and J5 (edge). After H6 it can only crawl along the edge.
+play atari-edge
+from atari-direction
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . X W .
+  . . . . . . . X .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line H6 J5 J6 J4 J3
+line H6 J5 J4 J6 J7
+wrong J5 H6
+
+# The liberties are D5 and E4. D5 goes between the stone and its friend at C5.
+tap atari-friend
+from atari-direction
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+  . . O . W X . . .
+  . . . X . X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right D5

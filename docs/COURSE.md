@@ -344,13 +344,13 @@ The best result per exam is stored with the lesson progress (`data/course/ExamSc
 
 ## What is in the course now
 
-24 lessons with 162 steps; 73 of the steps are exercises. Four exams with 64 questions, and the
+28 lessons with 201 steps; 91 of the steps are exercises. Four exams with 72 questions, and the
 level test made from them. Every level is open from the start.
 
 | Exam | Questions | One sitting asks | Right answers to pass |
 |---|---|---|---|
-| Beginner | 25 | 15 | 12 |
-| Intermediate | 16 | 10 | 8 |
+| Beginner | 27 | 15 | 12 |
+| Intermediate | 22 | 12 | 10 |
 | Expert | 12 | 8 | 7 |
 | Pro | 11 | 8 | 7 |
 
@@ -360,19 +360,18 @@ level test made from them. Every level is open from the start.
 | | Stones that work together | Connect and cut · Double atari |
 | | Special rules | Forbidden moves · Ko |
 | | Life and death | Two eyes |
-| | Catching stones | The ladder · The net |
+| | Catching stones | Atari from the right side · The ladder · The net |
 | | Your first game | Territory and the end of the game · Your first moves |
 | **Intermediate** - shapes and habits that win fights | Living shapes | The vital point · False eyes |
-| | Fighting | The snapback · Capturing races · Seki |
+| | Tactics: tricks that capture | The snapback · Connect and die |
+| | Capturing races and seki | Capturing races · Seki · An eye wins the race |
+| | Good shape | Good shape |
 | | The opening | Opening principles |
 | **Expert** - for club players | The endgame | Sente and gote |
 | | The whole board | Thickness · Ko fights |
 | **Pro** - study the way professionals do today | How to study | Study with the engine |
 | | The modern opening | The early 3-3 invasion |
 
-Ideas for the next lessons, in the order a learner needs them: good shape (the tiger's mouth, the
-bamboo joint, the empty triangle), shortage of liberties and "connect and die", throw-ins in a
-capturing race, races between a group with an eye and one without, more life-and-death shapes (the
-corner, the second line), the monkey jump and other endgame moves with their values, invasion and
-reduction, the common joseki of the 4-4 and 3-4 points, and reviewing one's own game with the
-engine step by step.
+Ideas for the next lessons, in the order a learner needs them: throw-ins in a capturing race, more
+life-and-death shapes (the corner, the second line), the common joseki of the 4-4 and 3-4 points,
+the monkey jump and other endgame moves, and a whole game explained move by move.

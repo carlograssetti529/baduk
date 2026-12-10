@@ -1,7 +1,7 @@
 # The exam at the end of the Intermediate level. How to write an exam: docs/COURSE.md.
 
 exam intermediate-exam
-ask 10
+ask 12
 pass 80
 
 play bent-three
@@ -212,3 +212,102 @@ board 19 bottom-left 9
   . . . . . . . . .
   . . . . . . . . .
 right E3 F3 E4 F4
+
+# The marked stones F5 F4 E4 have the liberties E5 and D4; the stones D6 E6 D5 have E5, D4 and C5.
+# D4 is a liberty of both: after it and White's connection at E5 only C5 is left.
+play oiotoshi
+from connect-and-die
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O O X . . .
+  . . . O . W X . .
+  . . . . W W X . .
+  . . . . X X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line D4 E5 C5
+wrong C5 D4
+
+# White has connected at E1. The seven stones have the single liberty H1.
+quiz oiotoshi-count
+from connect-and-die
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X X X X X .
+  . . X O O X O O X
+  . . X X W O O . .
+options 3
+answer 1
+
+# Black's corner (J2 H2 H1, eye J1) and White's F1 F2 F3 G3 H3 J3 share a and b; nobody has outside liberties.
+quiz eye-race
+from race-with-an-eye
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X X X X
+  . . . . X O O O O
+  . . . . X O a X X
+  . . . . X O b X .
+to-play white
+options 3
+answer 3
+
+# As above, but White has the outside liberties E2 and E1. Black fills those first.
+play eye-race-order
+from race-with-an-eye
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X X X X
+  . . . X X O O O O
+  . . . X . O . X X
+  . . . X . O . X .
+line E2 G2 E1
+line E1 G2 E2
+wrong G2 G1
+wrong G1 G2
+wrong J1 G2
+
+# White's E5 stands in a tiger's mouth: its only liberty is E6.
+play tigers-mouth
+from good-shape
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X W X . . .
+  . . . . X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+goal capture
+
+# A bamboo joint on its side: the pairs D6 E6 and D4 E4. White has pushed in at D5.
+tap bamboo
+from good-shape
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . O W . . . . .
+  . . . X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E5

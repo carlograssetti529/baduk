@@ -1,0 +1,134 @@
+# Connect and die (oiotoshi): stones in atari connect to their friends - and the whole group still
+# has only one liberty.
+#
+# The first position is the shape of the snapback lesson, but here the white stones on the left
+# (B2 C2 C1 D1) are short of liberties themselves: B1 and E1 are all they have. After Black F1 and
+# White E1 the seven white stones have the single liberty B1.
+#
+# The second position: the marked stones D5 D4 E4 have the liberties E5 and F4; the white stones
+# E6 F6 F5 have E5, F4 and G5. Black F4 takes a liberty from both groups, and after White's
+# connection at E5 only G5 is left. Black G5 first is wrong: White plays F4 himself and has three
+# liberties.
+lesson connect-and-die
+
+page atari
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . X X X X X X . .
+  X O O X W W X . .
+  . . O O a 1 X . .
+
+page connect
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . X X X X X X . .
+  X O O X W W X . .
+  . b O O 2 1 X . .
+
+# Black 3 takes seven stones.
+page die
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . X X X X X X . .
+  X O O X W W X . .
+  . 3 O O 2 1 X . .
+
+page two-groups
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X O O X . .
+  . . X W a O c . .
+  . . X W W b . . .
+  . . . X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+play shared
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X O O X . .
+  . . X W . O . . .
+  . . X W W . . . .
+  . . . X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line F4 E5 G5
+wrong G5 F4
+
+# The same position after Black F4, seen by White. The black stone has the liberties G4 and F3.
+quiz should-connect
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X O O X . .
+  . . X O a O . . .
+  . . X O O B . . .
+  . . . X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+options 3
+answer 2
+
+# The colours changed, and a black stone more at G4: now White's F4 has the single liberty F3.
+# Black E5 (connecting) leaves seven stones with the one liberty G5.
+play capture-first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O O . . .
+  . . . O X X O . .
+  . . O X . X . . .
+  . . O X X W X . .
+  . . . O O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line F3
+wrong E5 G5
+wrong G5 E5
+
+# White has connected at E1: his five stones have the single liberty G1.
+tap last-liberty
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X X X X . .
+  . . X O X O X . .
+  . . X O O O . . .
+right G1
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X . . .
+  . . . X O O X . .
+  . . X W . O . . .
+  . . X W W * . . .
+  . . . X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .

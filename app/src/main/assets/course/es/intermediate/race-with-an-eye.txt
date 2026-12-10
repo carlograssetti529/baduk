@@ -1,0 +1,72 @@
+title: El ojo gana la carrera
+about: Carreras de captura en las que solo un grupo tiene un ojo: por qué las libertades compartidas son suyas.
+
+[no-eye]
+title: Primero, un seki
+text: Ya conoces este tipo de posición. Las piedras negras de la esquina y las piedras blancas que las rodean comparten dos libertades, a y b. Ningún grupo tiene un ojo ni libertades por fuera.
+
+  Quien juegue en a o en b pone sus propias piedras en atari. Así que nadie juega ahí: es un seki.
+
+[one-eye]
+title: Ahora con un ojo
+text: Quita una piedra negra, y Negro tiene un ojo en c. Vuelve a contar.
+
+  Negro tiene tres libertades: a, b y el ojo. Blanco tiene dos: a y b. Esa única libertad lo cambia todo.
+
+[cannot-approach]
+title: Blanco no puede acercarse
+text: Para capturar, Blanco tiene que rellenar a y b antes de poder jugar dentro del ojo. Pero después de Blanco 1 son sus propias piedras las que están en atari, mientras que a Negro le quedan dos libertades. Negro 2 captura siete piedras.
+
+  Blanco nunca puede empezar. Las libertades compartidas no le sirven.
+
+[black-takes]
+title: Negro puede empezar cuando quiera
+text: Para Negro, la misma jugada es segura. Después de Negro 1, Blanco está en atari y a Negro le queda el ojo como libertad.
+
+  Blanco no tiene defensa. Juega 2 en otra parte, y Negro 3 captura. Las piedras blancas estaban muertas desde el principio.
+
+[who-wins]
+ask: Volvamos al principio. Le toca a Blanco. ¿Puede ganar esta carrera?
+1: Sí, porque Blanco juega primero
+2: No: cualquier jugada de Blanco aquí pone sus propias piedras en atari
+3: No gana nadie: es un seki
+right: Correcto. Negro tiene un ojo, Blanco no tiene ninguno, y todas las libertades que hay entre los dos son compartidas. Blanco está muerto tal como está.
+wrong: Juégalo hasta el final. Blanco en a: a Blanco le queda una libertad, a Negro dos, y Negro captura. Solo sería un seki si Negro tampoco tuviera ojo.
+
+[rule]
+title: La regla
+text: Aquí Blanco tiene dos libertades por fuera, c y d. ¿Quién va por delante?
+
+  En una carrera entre un grupo con ojo y un grupo sin ojo, las libertades compartidas cuentan para el grupo que tiene el ojo. Así que cuenta de este modo. Negro: el ojo y las dos libertades compartidas, tres. Blanco: solo las libertades de fuera, dos.
+
+[outside-first]
+ask: Juega Negro. Gana la carrera, y piensa bien qué libertad rellenas primero.
+right: Blanco está en atari y no puede escapar; tu próxima jugada captura siete piedras. Rellenaste las libertades de fuera y dejaste en paz las compartidas.
+wrong: Esa no. Blanco tiene dos libertades por fuera. Rellena esas primero.
+wrong.c2: Demasiado pronto. Una libertad compartida también es tuya: ahora estás en atari, y a Blanco todavía le quedan dos libertades.
+wrong.c1: Demasiado pronto. Una libertad compartida también es tuya: ahora estás en atari, y a Blanco todavía le quedan dos libertades.
+wrong.a1: Has rellenado tu propio ojo. Sin él, las libertades compartidas no cuentan para nadie, y gana Blanco, que tiene dos más por fuera.
+hint: Primero las libertades de fuera. Las compartidas, al final.
+
+[count]
+ask: La misma posición. ¿Cuántas libertades cuenta Negro en esta carrera?
+1: Una: solo el ojo
+2: Dos: las libertades compartidas
+3: Tres: el ojo y las dos libertades compartidas
+right: Correcto: tres. Blanco solo cuenta sus dos libertades de fuera. Tres contra dos: Negro gana aunque Blanco juegue primero.
+wrong: Con un ojo, las libertades compartidas son tuyas: Blanco no puede rellenarlas sin quedarse antes sin libertades. Así que Negro cuenta el ojo y las dos libertades compartidas.
+
+[no-eye-wins]
+ask: Un ojo no es magia. Aquí eres Blanco: no tienes ojo, pero sí tres libertades por fuera, y te toca jugar. Tres contra tres: gana quien juega primero. Captura las piedras negras.
+right: Capturadas, una jugada antes que Negro. Sin ojo tienes que rellenar tú las libertades compartidas, y solo puedes permitírtelo si tienes bastantes libertades por fuera.
+wrong: Esa no. Necesitas tres jugadas: las dos libertades compartidas y después el ojo. Empieza ya: cualquier otra jugada le regala la carrera a Negro.
+wrong.d4: Has rellenado una de tus propias libertades. Ahora son dos contra tres, y gana Negro.
+wrong.e2: Has rellenado una de tus propias libertades. Ahora son dos contra tres, y gana Negro.
+wrong.e1: Has rellenado una de tus propias libertades. Ahora son dos contra tres, y gana Negro.
+hint: Rellena una libertad compartida. Tienes bastantes libertades por fuera para hacerlo.
+
+[summary]
+title: Cuenta así
+text: Cuando solo un grupo tiene un ojo, dale a ese grupo las libertades compartidas. Cuenta su ojo, las libertades compartidas (a y b) y sus libertades de fuera. El grupo sin ojo solo cuenta sus libertades de fuera (c y d). Gana quien tiene más libertades; con el mismo número, gana quien juega primero.
+
+  En la lucha: rellena primero las libertades de fuera y al final las compartidas. Y nunca rellenes tu propio ojo, el punto del anillo.

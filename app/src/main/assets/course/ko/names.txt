@@ -16,7 +16,9 @@ chapter.life-and-death: 삶과 죽음
 chapter.catching-stones: 돌 잡는 기술
 chapter.your-first-game: 첫 대국
 chapter.living-shapes: 사는 모양
-chapter.fighting: 싸움
+chapter.tactics: 전술: 돌을 잡는 수법
+chapter.fighting: 수상전과 빅
+chapter.shape: 좋은 모양
 chapter.opening: 포석
 chapter.endgame: 끝내기
 chapter.whole-board: 판 전체

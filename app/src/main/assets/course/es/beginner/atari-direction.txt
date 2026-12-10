@@ -1,0 +1,63 @@
+title: El atari por el lado bueno
+about: Una piedra en atari huye. Decide hacia dónde antes de dar atari.
+
+[two-ways]
+title: Dos maneras de dar atari
+text: La piedra blanca marcada tiene dos libertades, a y b. Negro puede dar atari en cualquiera de las dos.
+
+  Después del atari, Blanco escapará por la otra libertad. Así que antes de jugar pregúntate: ¿hacia dónde quiero que huya esta piedra?
+
+[wrong-side]
+title: Por el lado malo
+text: Negro da atari desde abajo con 1. Blanco escapa con 2, lejos del borde, y ahora tiene tres libertades.
+
+  La persecución ha terminado. Y algo peor: la piedra negra 1 se ha quedado sola en el borde, y es débil.
+
+[right-side]
+title: Por el lado bueno
+text: Esta vez Negro 1 cierra el lado abierto. La única salida es a lo largo del borde.
+
+  Blanco huye con 2, Negro vuelve a dar atari con 3, Blanco huye con 4... y Negro 5 captura las tres piedras. El borde del tablero no da libertades: tras cada paso de la piedra que huye, la jugada siguiente de Negro vuelve a ser atari.
+
+[edge]
+ask: Lo mismo en la parte de arriba del tablero. Juega Negro: da atari por el lado bueno y sigue dando atari hasta que la piedra sea tuya.
+right: Capturada. Primero cerraste el lado abierto, y a lo largo del borde la piedra nunca encontró libertades suficientes.
+wrong: Esa no. Cierra el lado abierto para que la piedra tenga que huir por el borde. Después, cada jugada es un atari.
+wrong.e9: Desde el borde no funciona: Blanco sale hacia el espacio abierto y tiene tres libertades.
+hint: La piedra tiene dos libertades: una en el borde y otra en el lado abierto. Ocupa la del lado abierto.
+
+[own-stones]
+ask: Aquí no hay borde cerca, pero a la derecha esperan piedras negras. Juega Negro: captura la piedra marcada.
+right: Capturada. La piedra huyó hacia tus piedras y allí no encontró ninguna libertad. Tus propias piedras hacen de borde.
+wrong: Esa no. Da atari de modo que la piedra solo pueda huir hacia tus piedras de la derecha.
+wrong.f5: Ahora Blanco escapa por abajo y tiene tres libertades. Da atari desde abajo, y la piedra tendrá que huir hacia tus piedras.
+hint: ¿Hacia dónde le gustaría huir a la piedra? Cierra ese lado.
+
+[friends]
+ask: A la derecha espera una compañera blanca. Juega Negro: captura la piedra marcada antes de que llegue hasta ella.
+right: Capturada. Tu primera piedra se puso entre las dos piedras blancas, así que la marcada tuvo que huir hacia el otro lado: hacia tus piedras.
+wrong: Esa no. Juega entre la piedra marcada y su compañera. Entonces solo podrá huir hacia donde están tus piedras.
+wrong.e4: Blanco huye hacia la derecha y se une a la otra piedra blanca. Juntas tienen cuatro libertades. Nunca persigas una piedra hacia sus compañeras.
+hint: Primero separa la piedra de su compañera.
+
+[which-side]
+ask: Negro quiere capturar la piedra marcada. ¿Dónde debe dar atari?
+1: En a, en el borde
+2: En b, en el lado abierto
+3: Da lo mismo
+right: Correcto. Después de b, la piedra solo puede huir hacia el borde, y allí Negro vuelve a dar atari después de cada paso.
+wrong: Mira hacia dónde huye la piedra. Tras un atari en a, sale por b hacia el tablero abierto, con tres libertades. Tras b, solo puede huir por el borde.
+
+[from-above]
+ask: Toca el punto donde Negro debe dar atari.
+right: Sí. Ahora la piedra solo puede huir hacia la derecha, donde esperan piedras negras. La jugada siguiente la captura.
+wrong: Ahí no. La piedra tiene dos libertades. Mira hacia dónde huye después de cada atari: un camino lleva al tablero abierto y el otro a las piedras negras.
+hint: Haz que la piedra huya hacia la derecha, entre las piedras negras.
+
+[summary]
+title: ¿Hacia dónde huirá?
+text: Antes de cada atari, mira la libertad que dejas abierta. Por ahí se irá la piedra.
+
+  El espacio abierto y las piedras amigas la salvan. El borde del tablero y tus propias piedras, no. Da atari, pues, por el lado donde la piedra quedaría libre, como muestra aquí el anillo.
+
+  Y si todavía no funciona ningún atari, no lo des. Un atari que solo ayuda a una piedra a huir la hace más fuerte.

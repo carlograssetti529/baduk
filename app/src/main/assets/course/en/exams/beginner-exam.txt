@@ -124,3 +124,11 @@ ask: The board is empty. In which order do good players usually take the big poi
 2: The corners, then the sides, then the centre
 3: The sides, then the corners, then the centre
 explain: Corners first. In a corner two edges already help to fence in territory, on the side one edge helps, and in the centre none. That is why the first moves of a game go to the corners.
+
+[atari-edge]
+ask: Black to play. Give atari to the marked stone so that it cannot get away.
+explain: The stone has two liberties: one on the edge, one on the open side. Black gives atari on the open side. Then the stone can only run along the edge, where each black move is atari again, until it is captured. An atari from the edge would let it run out into the board.
+
+[atari-friend]
+ask: Black wants to capture the marked stone. Tap the point where Black should give atari.
+explain: Between the marked stone and its friend on the left. From there the stone can only run downwards, between two black stones, and the next move captures it. After an atari from below it would join its friend and be safe.

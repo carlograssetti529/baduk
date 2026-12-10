@@ -1,0 +1,61 @@
+title: Conectar y morir
+about: Cuando conectar no salva tus piedras: grupos a los que les faltan libertades.
+
+[atari]
+title: En atari
+text: Negro 1 da atari a las dos piedras marcadas. Su última libertad es a, y en a pueden conectar con las piedras blancas de la izquierda.
+
+  Parece una salvación. Cuenta antes de creértelo.
+
+[connect]
+title: Conectadas...
+text: Blanco conecta con 2. Ahora siete piedras blancas forman un solo grupo. ¿Cuántas libertades tiene ese grupo?
+
+  Solo una: el punto b. Blanco ha unido dos piedras en atari a un grupo que casi no tenía libertades.
+
+[die]
+title: ...y capturadas
+text: Negro 3 captura las siete piedras.
+
+  Los jugadores lo llaman «conectar y morir». Su nombre japonés, oiotoshi, se usa en todo el mundo. Las dos piedras no tenían salvación; al conectarlas, Blanco perdió otras cinco.
+
+[two-groups]
+title: La libertad que necesitan los dos
+text: Las tres piedras marcadas tienen dos libertades, a y b. Las piedras blancas de arriba tienen tres: a, b y c.
+
+  En a se conectan los dos grupos. Negro no puede jugar ahí: una piedra en a no tendría ninguna libertad. Pero b es una libertad de los dos grupos. Ese es el punto que hay que buscar.
+
+[shared]
+ask: Juega Negro. Da atari a las piedras marcadas de modo que conectar no les sirva de nada.
+right: ¡Siete piedras! Ocupaste la libertad que necesitaban los dos grupos. Después de la conexión de Blanco solo quedaba una libertad. Sin la conexión, las tres piedras marcadas habrían sido tuyas.
+wrong: Esa no. Busca la libertad que las piedras marcadas comparten con las piedras blancas de arriba, y juega ahí.
+wrong.g5: Ahora Blanco juega él mismo en la libertad compartida. Todas sus piedras están conectadas y tienen tres libertades.
+hint: Hay un punto que es libertad de los dos grupos blancos, y Negro puede jugar en él sin peligro.
+
+[should-connect]
+ask: Eres Blanco. Negro acaba de jugar la piedra marcada: tus tres piedras de la izquierda están en atari. ¿Debes conectar en a?
+1: Sí: las piedras conectadas son fuertes
+2: No: el grupo conectado tendría una sola libertad
+3: No: primero hay que capturar la piedra marcada
+right: Correcto. Después de a, siete piedras quedan en atari y Negro las captura todas. Deja ir las tres piedras y usa tu jugada para las que todavía se pueden salvar.
+wrong: Cuenta las libertades después de conectar en a: el grupo entero tiene una sola. Tampoco se puede capturar la piedra negra marcada: tiene dos libertades. Las tres piedras están perdidas; no les añadas otras cuatro.
+
+[capture-first]
+ask: Ahora eres Negro, y son tus piedras las que están en atari: Blanco acaba de jugar la piedra marcada. No conectes. Mira bien la piedra marcada.
+right: Capturada. La piedra marcada solo tenía una libertad. Sin ella, tus piedras vuelven a tener dos libertades y no hace falta conectar nada.
+wrong: Esa no. Cuenta las libertades de la piedra marcada. También está en atari, y te toca a ti.
+wrong.e5: Conectar y morir: a tus siete piedras les quedaba una libertad, y Blanco las capturó. Antes de conectar, busca una piedra que puedas capturar.
+wrong.g5: Ahora Blanco captura tus tres piedras. La piedra marcada estaba en atari: capturarla las habría salvado.
+hint: La piedra marcada tiene exactamente una libertad.
+
+[last-liberty]
+ask: Blanco acaba de conectar sus piedras a lo largo del borde. Toca el punto donde Negro captura las cinco.
+right: Sí. A las cinco piedras solo les quedaba esta libertad.
+wrong: Ahí no. Recorre las cinco piedras blancas y busca el único punto vacío que las toca.
+hint: Por todos los lados menos uno hay piedras negras o el borde.
+
+[summary]
+title: Cuenta antes de conectar
+text: Cuando tus piedras están en atari, conectar no siempre es la respuesta. Cuenta primero: ¿cuántas libertades tendrá el grupo conectado? Si la respuesta es una, estás a punto de perderlo todo. Captura una piedra, o deja ir las piedras en atari.
+
+  Cuando ataques, busca el punto que necesitan dos grupos enemigos a la vez, como el anillo de aquí. Un atari en ese punto hace que su conexión no valga nada.

@@ -1,0 +1,72 @@
+title: An eye wins the race
+about: Capturing races when only one group has an eye: why the shared liberties belong to it.
+
+[no-eye]
+title: First, a seki
+text: You know this kind of position. The black stones in the corner and the white stones around them share two liberties, a and b. Neither group has an eye or an outside liberty.
+
+  Whoever plays a or b puts his own stones in atari. So nobody plays there: seki.
+
+[one-eye]
+title: Now with an eye
+text: Take one black stone away, and Black has an eye at c. Count again.
+
+  Black has three liberties: a, b and the eye. White has two: a and b. That one liberty changes everything.
+
+[cannot-approach]
+title: White cannot come near
+text: To capture, White must fill a and b before he may play into the eye. But after White 1 his own stones are in atari, while Black still has two liberties. Black 2 takes seven stones.
+
+  White can never start. The shared liberties do not work for him.
+
+[black-takes]
+title: Black can start any time
+text: For Black the same move is safe. After Black 1 White is in atari, and Black still has the eye as a liberty.
+
+  White has no defence. He plays 2 somewhere else, and Black 3 captures. The white stones were dead all along.
+
+[who-wins]
+ask: Back to the start. It is White's move. Can White win this race?
+1: Yes, because White moves first
+2: No: every move White can make here puts his own stones in atari
+3: Nobody wins: it is seki
+right: Right. Black has an eye, White has none, and all the liberties between them are shared. White is dead as he stands.
+wrong: Play it through. White at a: White has one liberty left, Black two, and Black captures. It would be seki only if Black had no eye either.
+
+[rule]
+title: The rule
+text: Here White has two outside liberties, c and d. Who is ahead?
+
+  In a race between a group with an eye and a group without one, the shared liberties count for the group with the eye. So count like this. Black: the eye and the two shared liberties - three. White: only the outside liberties - two.
+
+[outside-first]
+ask: Black to play. Win the race - and think about which liberty to fill first.
+right: White is in atari and cannot escape; your next move takes seven stones. You filled the outside liberties and left the shared ones alone.
+wrong: Not that one. White has two outside liberties. Fill those first.
+wrong.c2: Too early. A shared liberty is your liberty as well: now you are in atari, and White still has two liberties.
+wrong.c1: Too early. A shared liberty is your liberty as well: now you are in atari, and White still has two liberties.
+wrong.a1: You have filled your own eye. Without it the shared liberties count for nobody, and White, who has two more outside, wins.
+hint: Outside liberties first. The shared liberties come last.
+
+[count]
+ask: The same position. How many liberties does Black count in this race?
+1: One: only the eye
+2: Two: the shared liberties
+3: Three: the eye and the two shared liberties
+right: Right: three. White counts only his two outside liberties. Three against two - Black wins even if White moves first.
+wrong: With an eye the shared liberties are yours: White cannot fill them without running out of liberties first. So Black counts the eye and both shared liberties.
+
+[no-eye-wins]
+ask: An eye is not magic. Here you are White: no eye, but three outside liberties, and it is your move. Three against three - whoever moves first wins. Capture the black stones.
+right: Captured, one move ahead of Black. Without an eye you have to fill the shared liberties yourself, and you can afford that only with enough liberties outside.
+wrong: Not that one. You need three moves: both shared liberties, then the eye. Start now - any other move gives Black the race.
+wrong.d4: That filled one of your own liberties. Now it is two against three, and Black wins.
+wrong.e2: That filled one of your own liberties. Now it is two against three, and Black wins.
+wrong.e1: That filled one of your own liberties. Now it is two against three, and Black wins.
+hint: Fill a shared liberty. You have enough liberties outside to do it.
+
+[summary]
+title: Count like this
+text: When only one group has an eye, give the shared liberties to that group. It counts its eye, the shared liberties (a and b) and its outside liberties. The group without an eye counts only its outside liberties (c and d). More liberties win; with the same number, whoever moves first wins.
+
+  In the fight itself: fill outside liberties first and shared liberties last. And never fill your own eye, the point with the ring.

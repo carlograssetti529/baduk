@@ -124,3 +124,11 @@ ask: El tablero está vacío. ¿En qué orden suelen ocupar los buenos jugadores
 2: Las esquinas, después los lados, después el centro
 3: Los lados, después las esquinas, después el centro
 explain: Primero las esquinas. En una esquina dos bordes ayudan ya a cercar territorio, en el lado ayuda uno, y en el centro ninguno. Por eso las primeras jugadas de una partida van a las esquinas.
+
+[atari-edge]
+ask: Juega Negro. Da atari a la piedra marcada de modo que no pueda escapar.
+explain: La piedra tiene dos libertades: una en el borde y otra en el lado abierto. Negro da atari por el lado abierto. Entonces la piedra solo puede huir por el borde, donde cada jugada de Negro vuelve a ser atari, hasta que es capturada. Un atari desde el borde la dejaría salir hacia el tablero.
+
+[atari-friend]
+ask: Negro quiere capturar la piedra marcada. Toca el punto donde debe dar atari.
+explain: Entre la piedra marcada y su compañera de la izquierda. Desde ahí la piedra solo puede huir hacia abajo, entre dos piedras negras, y la jugada siguiente la captura. Tras un atari desde abajo se uniría a su compañera y estaría a salvo.

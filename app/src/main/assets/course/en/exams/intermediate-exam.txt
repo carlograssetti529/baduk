@@ -87,3 +87,33 @@ explain: The attack. A group without a base has to run, and while you chase it y
 [enclose]
 ask: Black to play. Make the corner secure with an enclosure.
 explain: An enclosure is a second stone two or three lines along the side from the first, on the third or fourth line. The two stones hold the corner together and look out along both sides.
+
+[oiotoshi]
+ask: Black to play. Give atari to the marked stones so that connecting does not save them.
+explain: One point is a liberty of the marked stones and of the white stones next to them. Black plays there. Now the marked stones are in atari, and if White connects, all seven stones have a single liberty: connect and die. Taking the other group's outside liberty first would let White play on the shared point himself.
+
+[oiotoshi-count]
+ask: White has just connected with the marked stone. How many liberties does the white group have now?
+1: One
+2: Two
+3: Three
+explain: One: the point on the first line next to its right end. Black stones or the edge of the board close every other side. White has connected and died - Black captures seven stones with the next move.
+
+[eye-race]
+ask: Black's corner stones have an eye. The two groups share the liberties a and b, and neither has a liberty outside. It is White's move. Who wins?
+1: White, because he moves first
+2: Nobody: it is seki
+3: Black: White cannot fill a or b without putting his own stones in atari
+explain: Black wins. To reach the eye White would have to fill a and b, but after the first of them his own stones are in atari while Black still has two liberties. It would be seki only if Black had no eye either.
+
+[eye-race-order]
+ask: Black to play. Win the capturing race.
+explain: Black has an eye, so the two liberties between the groups count for Black: three against White's two outside liberties. Black fills the outside liberties first. A shared liberty filled too early costs Black a liberty of his own, and filling the eye gives the race away.
+
+[tigers-mouth]
+ask: Black to play. Capture a stone.
+explain: The marked stone stands in a tiger's mouth: black stones on three sides, and a single liberty. Black plays on that liberty and takes the stone off the board.
+
+[bamboo]
+ask: White has pushed into the bamboo joint with the marked stone. Tap the point where Black must answer.
+explain: A bamboo joint has two points between its pairs. When the opponent takes one, take the other: then all the stones are connected. Anywhere else, White plays on the second point and cuts the pairs apart.

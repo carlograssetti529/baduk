@@ -1,0 +1,155 @@
+# A capturing race between a group with an eye and a group without one.
+#
+# The position: Black's corner stones A2 B2 B1 (with the eye A1) and White's stones A3 B3 C3 D3 D2 D1
+# share the liberties C2 and C1. The black wall outside (row 4 and column E) has no part in the race.
+#
+# Without the eye it is the seki of the seki lesson. With the eye White cannot fill a shared
+# liberty: his own stones would be in atari first. The rule that follows: the shared liberties count
+# for the group with the eye. Black counts 3 (eye + 2 shared), White counts only his outside liberties.
+#   White has 0 outside liberties: dead as he stands.
+#   White has 2 (E2, E1): Black wins, also when White moves first - but Black must fill the outside
+#     liberties first. Black C2? White C1: Black has one liberty (the eye), White two.
+#   White has 3 (D4, E2, E1) and moves first: White wins by one move (C2, C1, then A1).
+lesson race-with-an-eye
+
+page no-eye
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X . . . .
+  X X a O X . . . .
+  X X b O X . . . .
+
+page one-eye
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X . . . .
+  X X a O X . . . .
+  c X b O X . . . .
+
+# White 1 puts his own seven stones in atari; Black 2 takes them.
+page cannot-approach
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X . . . .
+  X X 1 O X . . . .
+  . X 2 O X . . . .
+to-play white
+
+# Black 1 is atari and safe; White 2 is played somewhere else; Black 3 takes six stones.
+page black-takes
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . 2 . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X . . . .
+  X X 1 O X . . . .
+  . X 3 O X . . . .
+
+quiz who-wins
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X . . . .
+  X X a O X . . . .
+  . X b O X . . . .
+to-play white
+options 3
+answer 2
+
+# White has the outside liberties c (E2) and d (E1).
+page rule
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X X . . .
+  X X a O c X . . .
+  . X b O d X . . .
+
+play outside-first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X X . . .
+  X X . O . X . . .
+  . X . O . X . . .
+line E2 C2 E1
+line E1 C2 E2
+wrong C2 C1
+wrong C1 C2
+wrong A1 C2
+
+quiz count
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X X . . .
+  X X . O . X . . .
+  . X . O . X . . .
+options 3
+answer 3
+
+# White has three outside liberties (D4, E2, E1) and moves first: C2, C1 and A1 are one move
+# faster than Black's E2, E1 and D4.
+play no-eye-wins
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X X . . . .
+  X X X . X . . . .
+  O O O O X X . . .
+  X X . O . X . . .
+  . X . O . X . . .
+to-play white
+line C2 E2 C1 E1 A1
+line C1 E2 C2 E1 A1
+wrong D4 E2
+wrong E2 E1
+wrong E1 E2
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  O O O O X X . . .
+  X X a O c X . . .
+  * X b O d X . . .

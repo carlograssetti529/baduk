@@ -87,3 +87,33 @@ explain: El ataque. Un grupo sin base tiene que huir, y mientras lo persigues ga
 [enclose]
 ask: Juega Negro. Asegura la esquina con un cierre.
 explain: Un cierre es una segunda piedra a dos o tres líneas de la primera a lo largo del lado, en la tercera o la cuarta línea. Las dos piedras sujetan juntas la esquina y miran hacia los dos lados.
+
+[oiotoshi]
+ask: Juega Negro. Da atari a las piedras marcadas de modo que conectar no las salve.
+explain: Hay un punto que es libertad de las piedras marcadas y también de las piedras blancas vecinas. Negro juega ahí. Ahora las piedras marcadas están en atari, y si Blanco conecta, las siete piedras tienen una sola libertad: conectar y morir. Si Negro rellena primero la libertad exterior del otro grupo, Blanco juega él mismo en el punto compartido.
+
+[oiotoshi-count]
+ask: Blanco acaba de conectar con la piedra marcada. ¿Cuántas libertades tiene ahora el grupo blanco?
+1: Una
+2: Dos
+3: Tres
+explain: Una: el punto de la primera línea que está junto a su extremo derecho. Todos los demás lados están cerrados por piedras negras o por el borde del tablero. Blanco ha conectado y ha muerto: Negro captura siete piedras con la jugada siguiente.
+
+[eye-race]
+ask: Las piedras negras de la esquina tienen un ojo. Los dos grupos comparten las libertades a y b, y ninguno tiene libertades por fuera. Le toca a Blanco. ¿Quién gana?
+1: Blanco, porque juega primero
+2: Nadie: es un seki
+3: Negro: Blanco no puede rellenar a ni b sin poner sus propias piedras en atari
+explain: Gana Negro. Para llegar al ojo, Blanco tendría que rellenar a y b, pero después de la primera son sus propias piedras las que están en atari, mientras que a Negro le quedan dos libertades. Solo sería un seki si Negro tampoco tuviera ojo.
+
+[eye-race-order]
+ask: Juega Negro. Gana la carrera de captura.
+explain: Negro tiene un ojo, así que las dos libertades que hay entre los grupos cuentan para él: tres contra las dos libertades exteriores de Blanco. Negro rellena primero las libertades de fuera. Una libertad compartida rellenada demasiado pronto le cuesta a Negro una libertad propia, y rellenar el ojo regala la carrera.
+
+[tigers-mouth]
+ask: Juega Negro. Captura una piedra.
+explain: La piedra marcada está dentro de una boca de tigre: piedras negras por tres lados, y una sola libertad. Negro juega en esa libertad y retira la piedra del tablero.
+
+[bamboo]
+ask: Blanco ha empujado dentro de la junta de bambú con la piedra marcada. Toca el punto donde Negro debe responder.
+explain: Una junta de bambú tiene dos puntos entre sus parejas. Cuando el rival ocupa uno, ocupa tú el otro: así todas las piedras quedan conectadas. Si Negro juega en otra parte, Blanco ocupa el segundo punto y corta las parejas.

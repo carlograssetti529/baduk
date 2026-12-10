@@ -1,0 +1,72 @@
+title: La buena forma
+about: Piedras que trabajan juntas: la boca de tigre, la junta de bambú... y el triángulo vacío, que hay que evitar.
+
+[cut-point]
+title: Un punto de corte
+text: Las dos piedras negras solo se tocan en diagonal. Blanco amenaza con jugar en a y cortarlas: entonces cada piedra negra tendría que luchar sola.
+
+  Negro quiere proteger el punto a. Hay más de una manera de hacerlo.
+
+[solid]
+title: La conexión sólida
+text: Negro 1 conecta. Ya nada puede separar estas piedras.
+
+  El precio: las tres piedras están muy juntas. Están a salvo, pero no llegan más lejos que antes.
+
+[tigers-mouth]
+title: La boca de tigre
+text: Negro 1 protege el corte desde un paso de distancia. Ahora hay tres piedras negras alrededor del punto a. Si Blanco juega ahí, su piedra tiene una sola libertad y Negro la captura enseguida.
+
+  Esta forma se llama boca de tigre. Protege el corte, y llega más lejos por el tablero que la conexión sólida.
+
+[bite]
+ask: Blanco ha jugado dentro de la boca de tigre a pesar de todo. Juega Negro: castiga la piedra marcada.
+right: Capturada. Por eso nadie juega dentro de una boca de tigre sin un plan.
+wrong: Esa no. La piedra marcada tiene una sola libertad. Ocúpala.
+hint: La piedra que está dentro de la boca tiene una sola libertad.
+
+[peep]
+ask: Blanco ha jugado la piedra marcada, justo delante de la boca de tigre. ¿Qué debe hacer Negro?
+1: Jugar en otra parte: una boca de tigre no se puede cortar
+2: Conectar en a
+3: Capturar la piedra marcada
+right: Correcto. La piedra marcada cierra el lado abierto de la boca: una piedra blanca en a ya no podría ser capturada, y Negro quedaría cortado. Una jugada así es una amenaza de corte. Negro tiene que responder: es el precio de la boca de tigre.
+wrong: Mira otra vez el punto a. Con la piedra marcada al lado, una piedra blanca en a estaría conectada y a salvo, y Negro quedaría cortado. La piedra marcada tiene cuatro libertades y no se puede capturar. Negro debe conectar en a.
+
+[bamboo]
+title: La junta de bambú
+text: Dos parejas de piedras negras, a un punto de distancia. Es la junta de bambú.
+
+  Si Blanco empuja en a, Negro juega en b. Si Blanco juega en b, Negro juega en a. A Negro siempre le queda uno de los dos puntos, así que la junta no se puede cortar... siempre que Negro responda.
+
+[bamboo-answer]
+ask: Blanco ha empujado dentro de la junta de bambú con la piedra marcada. Juega Negro: mantén tus piedras conectadas.
+right: Conectadas. Las cinco piedras negras son ahora un solo grupo, y el empujón de Blanco no ha conseguido nada.
+wrong: Esa no. Blanco jugará después en el otro punto de la junta y cortará tus parejas. Ocupa tú ese punto.
+hint: La junta tiene dos puntos. Blanco ha ocupado uno; tú necesitas el otro.
+
+[empty-triangle]
+title: El triángulo vacío
+text: Tres piedras a la izquierda y tres a la derecha. Las tres en fila tienen ocho libertades. Las tres de la izquierda solo tienen siete: dos de ellas comparten el punto a.
+
+  Tres piedras dobladas alrededor de un punto vacío forman el triángulo vacío. Es la mala forma más conocida. La tercera piedra aporta poco: menos libertades que una fila recta, y no llega más lejos de lo que llegaban dos piedras.
+
+[count-triangle]
+ask: ¿Cuántas libertades tienen estas tres piedras negras?
+1: Seis
+2: Siete
+3: Ocho
+right: Correcto, siete. Es un triángulo vacío: el punto de dentro del ángulo es libertad de dos piedras, pero solo cuenta una vez.
+wrong: Cuenta una sola vez cada punto vacío que toca las piedras. El punto de dentro del ángulo toca dos de ellas, y es fácil contarlo dos veces. Son siete.
+
+[make-mouth]
+ask: Negro quiere proteger el punto de corte a con una boca de tigre. Toca un punto que la forme.
+right: Sí. Ahora hay tres piedras negras alrededor de a, y una piedra blanca ahí sería capturada enseguida.
+wrong: Ahí no. Una boca de tigre son tres piedras alrededor del punto de corte. Dos ya están en el tablero; pon la tercera junto a a, no encima.
+hint: La tercera piedra va al otro lado de a, enfrente de una de las dos piedras negras.
+
+[summary]
+title: Formas para recordar
+text: Buena forma quiere decir que tus piedras se protegen entre sí sin estorbarse.
+
+  La boca de tigre, a la izquierda, protege un corte a distancia; una piedra rival en el punto del anillo sería capturada enseguida. La junta de bambú, a la derecha, no se puede cortar. El triángulo vacío malgasta una piedra: cuando estés a punto de formar uno, busca antes una jugada mejor.

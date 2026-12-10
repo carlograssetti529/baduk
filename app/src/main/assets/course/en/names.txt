@@ -16,7 +16,9 @@ chapter.life-and-death: Life and death
 chapter.catching-stones: Catching stones
 chapter.your-first-game: Your first game
 chapter.living-shapes: Living shapes
-chapter.fighting: Fighting
+chapter.tactics: Tactics: tricks that capture
+chapter.fighting: Capturing races and seki
+chapter.shape: Good shape
 chapter.opening: The opening
 chapter.endgame: The endgame
 chapter.whole-board: The whole board

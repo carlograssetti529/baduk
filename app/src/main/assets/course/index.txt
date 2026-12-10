@@ -24,6 +24,7 @@ lesson ko
 chapter life-and-death
 lesson two-eyes
 chapter catching-stones
+lesson atari-direction
 lesson ladder
 lesson net
 chapter your-first-game
@@ -35,10 +36,15 @@ level intermediate
 chapter living-shapes
 lesson eye-shapes
 lesson false-eyes
-chapter fighting
+chapter tactics
 lesson snapback
+lesson connect-and-die
+chapter fighting
 lesson capturing-races
 lesson seki
+lesson race-with-an-eye
+chapter shape
+lesson good-shape
 chapter opening
 lesson opening-principles
 exam intermediate-exam

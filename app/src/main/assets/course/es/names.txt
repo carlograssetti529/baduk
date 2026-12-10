@@ -16,7 +16,9 @@ chapter.life-and-death: Vida y muerte
 chapter.catching-stones: Atrapar piedras
 chapter.your-first-game: Tu primera partida
 chapter.living-shapes: Formas vivas
-chapter.fighting: La lucha
+chapter.tactics: Táctica: trucos para capturar
+chapter.fighting: Carreras de captura y seki
+chapter.shape: La buena forma
 chapter.opening: La apertura
 chapter.endgame: El final
 chapter.whole-board: Todo el tablero

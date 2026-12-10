@@ -1,0 +1,72 @@
+title: Good shape
+about: Stones that work together: the tiger's mouth, the bamboo joint - and the empty triangle to avoid.
+
+[cut-point]
+title: A cutting point
+text: Black's two stones touch only at a corner. White threatens to play at a and cut them apart - then each black stone has to fight on its own.
+
+  Black wants to protect the point a. There is more than one way to do it.
+
+[solid]
+title: The solid connection
+text: Black 1 connects. Nothing can separate these stones any more.
+
+  The price: the three stones stand close together. They are safe, but they reach no further than before.
+
+[tigers-mouth]
+title: The tiger's mouth
+text: Black 1 protects the cut from one step away. Three black stones now stand around the point a. If White plays there, the stone has a single liberty and Black captures it at once.
+
+  This shape is called the tiger's mouth. It protects the cut, and it reaches further along the board than the solid connection.
+
+[bite]
+ask: White has played into the tiger's mouth all the same. Black to play: punish the marked stone.
+right: Captured. That is why nobody plays into a tiger's mouth without a plan.
+wrong: Not that one. The marked stone has one liberty. Take it.
+hint: The stone inside the mouth has a single liberty.
+
+[peep]
+ask: White has played the marked stone, right in front of the tiger's mouth. What should Black do?
+1: Play somewhere else: a tiger's mouth cannot be cut
+2: Connect at a
+3: Capture the marked stone
+right: Right. The marked stone closes the open side of the mouth: a white stone at a could no longer be captured, and Black would be cut. A move like this is called a peep. Black has to answer it - that is the price of the tiger's mouth.
+wrong: Look at the point a again. With the marked stone next to it, a white stone at a would be connected and safe, and Black would be cut apart. The marked stone itself has four liberties and cannot be captured. Black must connect at a.
+
+[bamboo]
+title: The bamboo joint
+text: Two pairs of black stones stand one point apart. This is the bamboo joint.
+
+  If White pushes in at a, Black plays b. If White plays b, Black plays a. One of the two points is always left for Black, so the joint cannot be cut - as long as Black answers.
+
+[bamboo-answer]
+ask: White has pushed into the bamboo joint with the marked stone. Black to play: keep your stones connected.
+right: Connected. All five black stones are one group now, and White's push has gained nothing.
+wrong: Not that one. White will play on the other point of the joint next and cut your pairs apart. Take that point yourself.
+hint: The joint has two points. White took one; you need the other.
+
+[empty-triangle]
+title: The empty triangle
+text: Three stones on the left, three on the right. The three in a row have eight liberties. The three on the left have only seven: two of them share the point a.
+
+  Three stones bent around an empty point are called the empty triangle. It is the best-known bad shape. The third stone adds little: fewer liberties than a straight line, and no more reach than two stones had.
+
+[count-triangle]
+ask: How many liberties do these three black stones have?
+1: Six
+2: Seven
+3: Eight
+right: Right, seven. It is an empty triangle: the point inside the bend is a liberty of two stones, but it counts only once.
+wrong: Count every empty point next to the stones once. The point inside the bend touches two of the stones, so it is easy to count it twice. There are seven.
+
+[make-mouth]
+ask: Black wants to protect the cutting point a with a tiger's mouth. Tap a point that makes one.
+right: Yes. Now three black stones stand around a, and a white stone there could be captured at once.
+wrong: Not there. A tiger's mouth is three stones around the cutting point. Two are on the board; add the third next to a, not on it.
+hint: The third stone goes on the far side of a, opposite one of the two black stones.
+
+[summary]
+title: Shapes to remember
+text: Good shape means that your stones protect each other without standing in each other's way.
+
+  The tiger's mouth, on the left, protects a cut from a distance; an enemy stone on the point with the ring would be captured at once. The bamboo joint, on the right, cannot be cut. The empty triangle wastes a stone: when you are about to make one, look for a better move first.
