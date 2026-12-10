@@ -53,4 +53,31 @@ internal object PlayFixtures {
 
     /** Remembers [judgement] for position number [index] of this game. */
     fun TeachingGame.judgedAt(index: Int, judgement: Judgement): TeachingGame = judged(recordAt(index), judgement)
+
+    /** No stone of these stands next to another: nothing is captured, and A1 stays free. */
+    private val QUIET = listOf("C3", "G7", "C7", "G3", "E5", "E7", "D4", "F6", "B2", "H8", "B8", "H2", "D6", "F4", "D2", "F8")
+
+    /**
+     * A finished game in which the learner (Black) made every other move, beginning with the
+     * first, and lost [lost] points with each of them - by the numbers the game collected. The
+     * engine has searched every position, and its first choice was always A1. If [checked], the
+     * review has tried A1 everywhere, and found what the game's numbers say.
+     */
+    fun gameLosing(vararg lost: Double, checked: Boolean = true): TeachingGame {
+        val moves = QUIET.take(2 * lost.size)
+        var game = game().played(*moves.toTypedArray()).resign(Stone.BLACK)
+        var lead = 20.0
+        for (index in 0..moves.size) {
+            game = game.judgedAt(index, judgement(lead, choice("A1", lead)))
+            if (index % 2 == 0 && index < moves.size) {
+                if (checked) game = game.checked(index, Check(at("A1"), lead))
+                lead -= lost[index / 2]
+            }
+        }
+        return game
+    }
+
+    /** The game with only a rough judgement of position [index]. */
+    fun TeachingGame.roughAt(index: Int): TeachingGame =
+        copy(judgements = judgements + (index to judgements.getValue(index).copy(complete = false)))
 }

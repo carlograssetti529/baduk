@@ -29,7 +29,9 @@ day. A daily goal (5 to 30 exercises) and the count of days in a row keep the ha
 ahead. As a *teacher* it plays honest moves and gives a few points back while it is ahead, so the
 game stays close; at *full strength* it plays its best move every time. After the game the app
 counts it and shows the learner's three biggest mistakes, each with the move that was better.
-Those positions go into the daily training and come back until the learner finds the move.
+Before it calls a move a mistake, the engine plays its own move in that position and compares
+what comes of the two. Those positions go into the daily training and come back until the
+learner finds the move.
 
 **Analyse your own games:**
 

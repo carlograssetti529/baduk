@@ -122,12 +122,19 @@ button leads where.
 4. Every tap goes to the game, which answers with its next state (`play`, `pass`, `undo`,
    `resign`). Two passes end the game. It is counted from the engine's forecast of the final
    position, rounded to the nearest score a real game can have (`GameResult.counted`).
-5. The review (`GameReview`, core): a move of the learner is rated by the engine's number for the
-   position before it and for the position after it. The three moves that lost most - three
-   points or more - become `Mistake`s: the position, the move that was played, and the engine's
-   better moves. A position the engine had no time for is searched properly first
-   (`nextToJudge`). Then `GameThinker` writes the mistakes into the `MistakeBook` (a DataStore
-   file of its own, "mistakes"; the newest 60 are kept).
+5. The review (`GameReview`, core) rates a move of the learner in two steps. First roughly, from
+   what the game collected: the engine's number for the position before the move minus its number
+   for the position after it. That finds the moves that may be mistakes - but the two numbers are
+   not measured alike (one looks one move ahead, the other two), and in a one-sided position the
+   difference can be ten points for the engine's own best move. So a move is called a mistake only
+   after its **check**: `GameThinker` plays the engine's first choice instead, searches the board
+   after it exactly as the board after the learner's move was searched, and the difference of
+   these two numbers is what the move lost (`Check`, kept in `TeachingGame.checks` and saved with
+   the game). `GameReview.next` names the searches that are still missing, one at a time: the
+   count, the positions the engine had no time for, then the checks - six at most. The three
+   checked moves that lost most - three points or more - become `Mistake`s: the position, the
+   move that was played, and the engine's better moves. Then `GameThinker` writes the mistakes
+   into the `MistakeBook` (a DataStore file of its own, "mistakes"; the newest 60 are kept).
 6. `PlayUi` turns the game and the engine's work into a `PlayUiState`. The result page shows every
    mistake as a small board picture (`MistakePictures`); "See why" puts its position into
    `GameStore` and opens the analysis screen, and the daily training asks it as an exercise.
@@ -202,7 +209,7 @@ button leads where.
 | how the training is stored on the phone | `app/.../data/training/` (`TrainingKeys.kt`; never rename a stored name) |
 | the boards and handicaps a teaching game offers, the komi of a handicap game | `core/.../play/GameSetup.kt`, `HandicapStones.kt` |
 | how the teacher chooses its move (points given back per move, what counts as a natural move), when the engine gives up | `core/.../play/EngineTurn.kt` |
-| what the review calls a mistake (points lost, how many mistakes, which moves are right answers) | `core/.../play/GameReview.kt` |
+| what the review calls a mistake (points lost, how many mistakes, how many moves it checks, which moves are right answers) | `core/.../play/GameReview.kt` |
 | how a finished game is counted | `core/.../play/GameResult.kt`, `TeachingGame.kt` (`result`) |
 | how long the engine thinks in a game, the shortest wait before its answer | `app/.../feature/play/Thinking.kt` (`GameSearch`), `GameThinker.kt` |
 | the pages of the play screen: setup, game, result with the review | `app/.../feature/play/` (`SetupPage.kt`, `SetupChoices.kt`, `GamePage.kt`, `GameButtons.kt`, `ResultPage.kt`, `ReviewSection.kt`) |
@@ -323,7 +330,7 @@ and the engine's own words after a failure. A failure is first said in the user'
 
 | Module | Command | What is tested |
 |---|---|---|
-| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session), the teaching game (setups and handicap stones, the teacher's move, rating the learner's moves, the review and its mistakes, the saved text) |
+| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session), the teaching game (setups and handicap stones, the teacher's move, rating the learner's moves, the review with its checks and its mistakes, the saved text) |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
 | app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting; the daily training from the first exercise to the result, what it stores, and that it finds every exercise of the course; a teaching game from the setup to the review against a scripted engine, what is saved of it, and its mistakes as exercises of the training |

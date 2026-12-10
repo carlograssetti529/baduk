@@ -21,6 +21,8 @@ data class TeachingGame(
     /** `null` while the game is played. */
     val ending: GameEnding? = null,
     val judgements: Map<Int, Judgement> = emptyMap(),
+    /** What the review found when it tried the engine's own move in a position, under the position's number (see [Check]). */
+    val checks: Map<Int, Check> = emptyMap(),
 ) {
     val learner: Stone
         get() = setup.learner
@@ -96,6 +98,13 @@ data class TeachingGame(
         if (!passedThrough || (known != null && !judgement.isBetterThan(known))) return this
         return copy(judgements = judgements + (index to judgement))
     }
+
+    /**
+     * Remembers what the engine's own move would have led to in position [index] (see [Check]).
+     * Only the review of a finished game asks for it, and only for a move that was played.
+     */
+    fun checked(index: Int, check: Check): TeachingGame =
+        if (isOver && index in record.moves.indices) copy(checks = checks + (index to check)) else this
 
     /**
      * The engine does what it decided in the position of [at], and what it thought there is

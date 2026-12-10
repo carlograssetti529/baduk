@@ -3,6 +3,7 @@ package com.baduklens.app.feature.play
 import com.baduklens.core.analysis.AnalysisRequest
 import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.analysis.MoveSuggestion
+import com.baduklens.core.model.Point
 import com.baduklens.core.notation.GtpCoordinates
 import com.baduklens.engine.AnalysisEngine
 import com.baduklens.engine.EngineException
@@ -32,6 +33,13 @@ internal class FakeEngine : AnalysisEngine {
      */
     val book = mutableMapOf<Int, List<Found>>()
 
+    /**
+     * What a search finds on the board after exactly these moves, whatever [book] says for their
+     * number. For a board the game did not pass through: the review tries the engine's move
+     * instead of the learner's.
+     */
+    val bookAfter = mutableMapOf<List<Point?>, List<Found>>()
+
     /** Every search that was asked for, in order. */
     val asked = mutableListOf<AnalysisRequest>()
 
@@ -48,7 +56,8 @@ internal class FakeEngine : AnalysisEngine {
         asked += request
         failure?.let { throw it }
         if (silent) return@flow
-        val found = book[request.history?.moves?.size ?: 0] ?: listOf(Found(null, 0.0))
+        val moves = request.history?.moves.orEmpty()
+        val found = bookAfter[moves] ?: book[moves.size] ?: listOf(Found(null, 0.0))
         delay(STEP_MS)
         emit(report(request, found, visits = request.maxVisits / 2, isFinal = false))
         delay(STEP_MS)

@@ -5,10 +5,12 @@ import com.baduklens.app.data.play.TeachingGameStore
 import com.baduklens.core.analysis.AnalysisRequest
 import com.baduklens.core.analysis.AnalysisResult
 import com.baduklens.core.game.GameRecord
+import com.baduklens.core.play.Check
 import com.baduklens.core.play.EngineDecision
 import com.baduklens.core.play.EngineTurn
 import com.baduklens.core.play.GameReview
 import com.baduklens.core.play.Judgement
+import com.baduklens.core.play.ReviewSearch
 import com.baduklens.core.play.TeachingGame
 import com.baduklens.engine.AnalysisEngine
 import com.baduklens.engine.EngineException
@@ -26,7 +28,7 @@ import kotlinx.coroutines.launch
  *  - the learner's turn: it searches the position quietly, so that the review knows afterwards
  *    what the position was worth and which move was best;
  *  - the game is over: it counts the game, searches what the review still needs
- *    (see `GameReview.nextToJudge`), and writes the learner's biggest mistakes into the book.
+ *    (see `GameReview.next`), and writes the learner's biggest mistakes into the book.
  *
  * What it finds goes into the game in [store]; the flow only tells the screen what is going on.
  */
@@ -89,10 +91,13 @@ internal class GameThinker(
         emit(Thinking.Reviewing(territory))
         while (true) {
             val game = current(work) ?: return
-            val next = GameReview.nextToJudge(game) ?: break
-            judge(work, game.recordAt(next))
+            val next = GameReview.next(game) ?: break
+            when (next) {
+                is ReviewSearch.Played -> judge(work, game.recordAt(next.index))
+                is ReviewSearch.Instead -> check(work, game, next)
+            }
             // A search that ended without an answer would be asked for again and again.
-            if (current(work)?.judgements?.get(next)?.complete != true) break
+            if (current(work)?.let(GameReview::next) == next) break
         }
         settle(work)
         val made = current(work)?.let(GameReview::isDone) == true
@@ -121,6 +126,19 @@ internal class GameThinker(
             }
         }
         return newest
+    }
+
+    /**
+     * Plays the engine's own move instead of the learner's and searches the board after it, just
+     * as the board after the learner's move was searched: the review compares the two numbers.
+     */
+    private suspend fun check(work: Work, game: TeachingGame, wanted: ReviewSearch.Instead) {
+        val instead = game.recordAt(wanted.index).play(wanted.move) ?: return
+        var newest: AnalysisResult? = null
+        engine.analyze(requestFor(work, instead)).collect { newest = it }
+        val found = newest ?: return
+        val check = Check(wanted.move, Judgement.of(found).blackLead)
+        store.update { now -> if (now.id == work.id) now.checked(wanted.index, check) else now }
     }
 
     /** The game the work is about; `null` if the game has moved on since. */

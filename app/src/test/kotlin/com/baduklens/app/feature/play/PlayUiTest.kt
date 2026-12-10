@@ -6,6 +6,7 @@ import com.baduklens.app.feature.play.PlayDriver.Companion.at
 import com.baduklens.core.model.GameSettings
 import com.baduklens.core.model.RuleSet
 import com.baduklens.core.model.Stone
+import com.baduklens.core.play.Check
 import com.baduklens.core.play.Choice
 import com.baduklens.core.play.GameSetup
 import com.baduklens.core.play.Judgement
@@ -72,12 +73,14 @@ class PlayUiTest {
 
     @Test
     fun `a pass that was a mistake has no cross on the board`() {
-        // The learner passed where D4 was worth six points, and then gave up.
+        // The learner passed where D4 was worth six points, and then gave up. The review has tried D4.
         val lost = game().play(at("C3"))!!.play(at("G7"))!!.pass().play(at("D4"))!!.resign(Stone.BLACK)
             .judgedAt(0, judgement(1.0))
             .judgedAt(1, judgement(1.0))
             .judgedAt(2, judgement(1.0, "D4" to 1.0))
             .judgedAt(3, judgement(-5.0, "D4" to -5.0))
+            .checked(2, Check(at("D4"), 1.0))
+        assertFalse("not before the check", shown(lost.copy(checks = emptyMap())).result!!.review.done)
         val mistake = shown(lost).result!!.review.mistakes.single()
 
         assertEquals(3, mistake.moveNumber)

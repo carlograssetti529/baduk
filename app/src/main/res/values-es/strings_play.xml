@@ -62,8 +62,8 @@
     <string name="play_review_none">El motor no ha encontrado ningún error grande en tus jugadas. ¡Bien jugado! La próxima vez ponte menos piedras de ventaja, o juega contra el motor a toda su fuerza.</string>
     <!-- %1$d = the number of the move in the game, %2$s = points, for example "7.0" -->
     <string name="play_mistake_title">Jugada %1$d: unos %2$s puntos perdidos</string>
-    <string name="play_mistake_legend">× es tu jugada; el anillo, la jugada del motor.</string>
-    <string name="play_mistake_legend_pass">Aquí pasaste. El anillo es la jugada del motor.</string>
+    <string name="play_mistake_legend">× es tu jugada; el anillo naranja, la jugada del motor.</string>
+    <string name="play_mistake_legend_pass">Aquí pasaste. El anillo naranja es la jugada del motor.</string>
     <string name="play_mistake_study">Ver por qué</string>
     <string name="play_review_training">Estas posiciones ya están en tu entrenamiento diario. Te preguntará la jugada mejor hasta que te la sepas.</string>
     <string name="play_train">Entrenamiento diario</string>

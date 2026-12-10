@@ -61,8 +61,8 @@
     <string name="play_review_none">The engine found no big mistake in your moves. Well played! Next time take fewer stones ahead, or play the engine at full strength.</string>
     <!-- %1$d = the number of the move in the game, %2$s = points, for example "7.0" -->
     <string name="play_mistake_title">Move %1$d: about %2$s points lost</string>
-    <string name="play_mistake_legend">× is your move, the ring is the engine\'s move.</string>
-    <string name="play_mistake_legend_pass">You passed here. The ring is the engine\'s move.</string>
+    <string name="play_mistake_legend">× is your move. The orange ring is the engine\'s move.</string>
+    <string name="play_mistake_legend_pass">You passed here. The orange ring is the engine\'s move.</string>
     <string name="play_mistake_study">See why</string>
     <string name="play_review_training">These positions are in your daily training now. It asks you for the better move until you know it.</string>
     <string name="play_train">Daily training</string>

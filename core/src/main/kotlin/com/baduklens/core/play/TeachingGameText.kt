@@ -20,10 +20,13 @@ import com.baduklens.core.notation.stoneLetter
  *     ending counted            ("resigned B" after a resignation; no such line while the game is played)
  *     moves cc gg pass          (points as in [PlayText])
  *     at 0 33 1 1.5 0.52 cc/20/1.6/0.31 gg/3/0.9/0.12
+ *     check 0 cc 1.25
  *
  * An "at" line is the engine's judgement of one position: its number, the playouts, 1 if the
  * search ran to its end, Black's lead and chance of winning, then the moves it looked at as
- * move/playouts/lead/prior. Lines this code does not know are skipped.
+ * move/playouts/lead/prior. A "check" line is what the review found when it tried the engine's
+ * move in a position: the position's number, the move, and Black's lead after it (see [Check]).
+ * Lines this code does not know are skipped.
  */
 object TeachingGameText {
 
@@ -48,6 +51,7 @@ object TeachingGameText {
         }
         appendLine("moves " + game.record.moves.joinToString(" ", transform = PlayText::move))
         game.judgements.toSortedMap().forEach { (index, judgement) -> appendLine("at $index " + judgementText(judgement)) }
+        game.checks.toSortedMap().forEach { (index, check) -> appendLine("check $index ${PlayText.move(check.move)} ${check.blackLead}") }
     }
 
     private fun judgementText(judgement: Judgement): String {
@@ -73,7 +77,9 @@ object TeachingGameText {
             val moves = values["moves"].orEmpty().split(' ').filter { it.isNotEmpty() }.map { moveOf(it, setup.size) }
             val ending = endingOf(values["ending"], moves)
             val judgements = lines.filter { it.startsWith("at ") }.mapNotNull { judgementOf(it, setup.size, moves.size) }.toMap()
-            TeachingGame(values["id"]?.toLongOrNull() ?: return null, setup, GameRecord.replay(setup.start(), moves), ending, judgements)
+            // Only a finished game is reviewed.
+            val checks = if (ending == null) emptyMap() else lines.filter { it.startsWith("check ") }.mapNotNull { checkOf(it, setup.size, moves.size) }.toMap()
+            TeachingGame(values["id"]?.toLongOrNull() ?: return null, setup, GameRecord.replay(setup.start(), moves), ending, judgements, checks)
         } catch (e: IllegalArgumentException) {
             // A setup out of its range, a move the rules do not allow, an ending the moves do not fit.
             null
@@ -105,6 +111,15 @@ object TeachingGameText {
             choices = choices,
         )
         return index to judgement
+    }
+
+    /** One "check" line; `null` for a line that cannot be read - the review asks the engine again. */
+    private fun checkOf(line: String, size: Int, moves: Int): Pair<Int, Check>? {
+        val parts = line.split(' ').drop(1)
+        val index = parts.getOrNull(0)?.toIntOrNull()?.takeIf { it in 0 until moves } ?: return null
+        val move = parts.getOrNull(1)?.let { PlayText.point(it, size) } ?: return null
+        val lead = parts.getOrNull(2)?.toDoubleOrNull()?.takeIf { it.isFinite() } ?: return null
+        return index to Check(move, lead)
     }
 
     private fun choiceOf(text: String, size: Int): Choice? {

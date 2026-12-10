@@ -1,12 +1,14 @@
 package com.baduklens.core.play
 
 import com.baduklens.core.model.Stone
+import com.baduklens.core.play.PlayFixtures.at
 import com.baduklens.core.play.PlayFixtures.choice
 import com.baduklens.core.play.PlayFixtures.judgedAt
 import com.baduklens.core.play.PlayFixtures.judgement
 import com.baduklens.core.play.PlayFixtures.played
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TeachingGameTextTest {
@@ -60,6 +62,27 @@ class TeachingGameTextTest {
         assertEquals(GameEnding.Counted, reread(counted)!!.ending)
         assertEquals(counted, reread(counted))
         assertEquals(GameEnding.Resigned(Stone.WHITE), reread(resigned)!!.ending)
+    }
+
+    @Test
+    fun `the checks of the review are kept with a finished game`() {
+        val reviewed = game.resign(Stone.BLACK).checked(0, Check(at("E5"), 1.25)).checked(2, Check(at("D4"), -3.0))
+
+        assertTrue(TeachingGameText.write(reviewed).replace("\r\n", "\n").endsWith("check 0 ee 1.25\ncheck 2 df -3.0\n"))
+        assertEquals(reviewed, reread(reviewed))
+    }
+
+    @Test
+    fun `a check that cannot be read is left out, and the game stays`() {
+        val reviewed = game.resign(Stone.BLACK).checked(0, Check(at("E5"), 1.25))
+        val text = TeachingGameText.write(reviewed)
+        fun checksOf(changed: String) = TeachingGameText.read(changed)!!.checks
+
+        assertEquals(mapOf(0 to Check(at("E5"), 1.25)), checksOf(text))
+        assertEquals("a point outside the board", emptyMap<Int, Check>(), checksOf(text.replace("check 0 ee", "check 0 zz")))
+        assertEquals("a move the game does not have", emptyMap<Int, Check>(), checksOf(text.replace("check 0 ", "check 3 ")))
+        assertEquals("no number", emptyMap<Int, Check>(), checksOf(text.replace("ee 1.25", "ee")))
+        assertEquals("a game that is still played is not reviewed", emptyMap<Int, Check>(), checksOf(text.replace("ending resigned B", "")))
     }
 
     @Test

@@ -60,8 +60,8 @@
     <string name="play_review_none">엔진이 큰 실수를 찾지 못했습니다. 잘 두셨습니다! 다음에는 미리 놓는 돌을 줄이거나, 최고 실력의 엔진과 두어 보세요.</string>
     <!-- %1$d = the number of the move in the game, %2$s = points, for example "7.0" -->
     <string name="play_mistake_title">%1$d번째 수: 약 %2$s집 손해</string>
-    <string name="play_mistake_legend">×는 실제로 둔 수, 동그라미는 엔진의 수입니다.</string>
-    <string name="play_mistake_legend_pass">여기서 패스했습니다. 동그라미는 엔진의 수입니다.</string>
+    <string name="play_mistake_legend">×는 실제로 둔 수, 주황색 동그라미는 엔진의 수입니다.</string>
+    <string name="play_mistake_legend_pass">여기서 패스했습니다. 주황색 동그라미는 엔진의 수입니다.</string>
     <string name="play_mistake_study">이유 보기</string>
     <string name="play_review_training">이 장면들은 이제 매일 연습에 나옵니다. 더 좋은 수를 익힐 때까지 다시 묻습니다.</string>
     <string name="play_train">매일 연습</string>

@@ -62,5 +62,5 @@
     <string name="training_own_ask">From your own game, move %1$d. You played at × and lost about %2$s points. Find the better move.</string>
     <string name="training_own_ask_pass">From your own game, move %1$d. You passed here and lost about %2$s points. Find the move you missed.</string>
     <string name="training_own_right">This is a move the engine recommends here.</string>
-    <string name="training_own_wrong">The ring shows the move the engine recommends. This position comes back until you know it.</string>
+    <string name="training_own_wrong">The orange ring shows the move the engine recommends. This position comes back until you know it.</string>
 </resources>

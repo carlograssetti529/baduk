@@ -1,5 +1,6 @@
 package com.baduklens.core.play
 
+import com.baduklens.core.model.Point
 import com.baduklens.core.model.Position
 import com.baduklens.core.model.Stone
 import com.baduklens.core.rules.GoRules
@@ -12,15 +13,31 @@ data class RatedMove(
     val lost: Double,
     /** The positions before and after the move were both searched to the end. */
     val sure: Boolean,
+    /** The engine's own move was tried as well (see [Check]): [lost] compares like with like. */
+    val checked: Boolean = false,
 )
+
+/** A search the review asks for. */
+sealed interface ReviewSearch {
+    /** Position [index] of the game. */
+    data class Played(val index: Int) : ReviewSearch
+
+    /** The board after [move], the engine's first choice in position [index], instead of the learner's move. */
+    data class Instead(val index: Int, val move: Point) : ReviewSearch
+}
 
 /**
  * The review of a finished teaching game: the learner's biggest mistakes.
  *
- * A move is rated by what the engine thought of the position before it and after it; the
- * difference is what the move lost. The game collects these judgements while it is played. A
- * position the engine had no time for (the learner moved quickly) is rated roughly at first, and
- * [nextToJudge] names the few positions that have to be searched properly before the review stands.
+ * A move is rated in two steps. The first is rough and costs nothing: the game collected the
+ * engine's number for every position while it was played, and the number before a move minus the
+ * number after it says which moves may be mistakes. But these two numbers are not measured alike -
+ * one looks one move ahead, the other two - and where much is at stake, the side that moved last
+ * looks better than it is. So the second step checks a move before it is called a mistake: the
+ * engine's own move is played instead, the board after it is searched just as the board after the
+ * learner's move was, and the difference of these two numbers is what the move lost (see [Check]).
+ *
+ * [next] names the searches that are still missing, one at a time.
  */
 object GameReview {
 
@@ -29,6 +46,9 @@ object GameReview {
 
     /** A move that lost fewer points than this is no mistake worth an exercise. */
     const val SMALLEST = 3.0
+
+    /** The review checks this many moves at most: every check is a search the learner waits for. */
+    const val MOST_CHECKS = 6
 
     /** A move this close to the engine's first choice is a right answer too. */
     private const val AS_GOOD = 1.0
@@ -40,44 +60,57 @@ object GameReview {
         return moves.indices.filter { game.moverOf(it) == game.learner }.mapNotNull { index ->
             val here = game.judgements[index]
             val after = game.judgements[index + 1] ?: return@mapNotNull null
+            val sure = here?.complete == true && after.complete
+            // A check counts as long as the move it tried is still the engine's first choice.
+            val check = game.checks[index]?.takeIf { sure && it.move == here?.choices?.firstOrNull()?.move }
             // A position the engine has not thought about: its search one move earlier says what it expected of its own move.
-            val before = here?.blackLead
+            val before = check?.blackLead
+                ?: here?.blackLead
                 ?: game.judgements[index - 1]?.leadAfter(moves[index - 1])
                 ?: return@mapNotNull null
-            RatedMove(index, lost = sign * (before - after.blackLead), sure = here?.complete == true && after.complete)
+            RatedMove(index, lost = hundredths(sign * (before - after.blackLead)), sure = sure, checked = check != null)
         }
     }
 
+    /** 7.8 - 0.36 is 7.4399999999999995 to a computer. The number is shown, and saved on the phone: it is kept tidy. */
+    private fun hundredths(points: Double): Double = Math.round(points * 100) / 100.0
+
     /**
-     * The position the engine should search next, so that the review can be made; `null` when
-     * nothing is missing - or the game is not over. First the position the game is counted from,
-     * then the start if the learner moved there before the engine had looked at it, then what the
-     * biggest mistakes need.
+     * What the engine should search next, so that the review can be made; `null` when nothing is
+     * missing - or the game is not over. First the position the game is counted from, then the
+     * start if the learner moved there before the engine had looked at it, then what the biggest
+     * mistakes need: their two positions searched to the end, and the check.
      */
-    fun nextToJudge(game: TeachingGame): Int? {
+    fun next(game: TeachingGame): ReviewSearch? {
         if (!game.isOver) return null
-        game.countedAt?.let { if (game.judgements[it]?.complete != true) return it }
+        game.countedAt?.let { if (game.judgements[it]?.complete != true) return ReviewSearch.Played(it) }
         // A first move of the game has no search of the engine before it that it could be rated by.
-        if (game.record.moves.isNotEmpty() && game.moverOf(0) == game.learner && game.judgements[0] == null) return 0
+        if (game.record.moves.isNotEmpty() && game.moverOf(0) == game.learner && game.judgements[0] == null) return ReviewSearch.Played(0)
         val positions = game.positions()
         var found = 0
         for (move in candidates(game)) {
             if (found == MOST) break
-            if (!move.sure) return listOf(move.index, move.index + 1).first { game.judgements[it]?.complete != true }
-            if (mistakeAt(game, move, positions) != null) found++
+            when {
+                move.checked -> if (mistakeAt(game, move, positions) != null) found++
+                // After so many checks the review stands as it is.
+                game.checks.size >= MOST_CHECKS -> return null
+                !move.sure -> return ReviewSearch.Played(listOf(move.index, move.index + 1).first { game.judgements[it]?.complete != true })
+                else -> mistakeAt(game, move, positions)?.let { return ReviewSearch.Instead(move.index, it.better.first()) }
+            }
         }
         return null
     }
 
     /** The review is made: nothing is left to search. */
-    fun isDone(game: TeachingGame): Boolean = game.isOver && nextToJudge(game) == null
+    fun isDone(game: TeachingGame): Boolean = game.isOver && next(game) == null
 
-    /** The learner's biggest mistakes, the biggest first. Only moves that are rated for sure count. */
+    /** The learner's biggest mistakes, the biggest first. Only moves that were checked count. */
     fun mistakes(game: TeachingGame): List<Mistake> {
         val positions = game.positions()
-        return candidates(game).filter { it.sure }.mapNotNull { mistakeAt(game, it, positions) }.take(MOST)
+        return candidates(game).filter { it.checked }.mapNotNull { mistakeAt(game, it, positions) }.take(MOST)
     }
 
+    /** The moves that may be mistakes, the biggest loss first - checked or, for the time being, rough. */
     private fun candidates(game: TeachingGame): List<RatedMove> =
         rated(game).filter { it.lost >= SMALLEST }.sortedByDescending { it.lost }
 
@@ -96,8 +129,7 @@ object GameReview {
         val enough = maxOf(2, first.visits / 4)
         fun asGoodAsFirst(choice: Choice) = choice.visits >= enough && choice.leadFor(game.learner) >= first.leadFor(game.learner) - AS_GOOD
         // The search of this position looked at the learner's move and found it as good as its
-        // first choice. If the next search thinks less of the position, it thinks less of both
-        // moves: that is no proof of a mistake, and a review must not teach a wrong lesson.
+        // first choice: there is nothing to check, and a review must not teach a wrong lesson.
         if (choices.any { it.move == played && asGoodAsFirst(it) }) return null
         val asGood = choices.drop(1)
             .filter(::asGoodAsFirst)

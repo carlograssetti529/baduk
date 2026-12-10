@@ -12,11 +12,17 @@ import org.junit.Test
 /** What the review says about one mistake: the position, and the moves that were better. */
 class MistakesTest {
 
-    /** Black's second move (C7) lost six points; [choices] are the engine's moves in the position before it. */
-    private fun gameWith(vararg choices: Choice): TeachingGame =
-        PlayFixtures.game().played("C3", "G7", "C7").resign(Stone.BLACK)
+    /**
+     * Black's second move (C7) lost six points; [choices] are the engine's moves in the position
+     * before it. The review has tried the first of them, and found the six points.
+     */
+    private fun gameWith(vararg choices: Choice): TeachingGame {
+        val game = PlayFixtures.game().played("C3", "G7", "C7").resign(Stone.BLACK)
             .judgedAt(2, judgement(5.0, *choices))
             .judgedAt(3, judgement(-1.0))
+        val first = choices.firstOrNull()?.move ?: return game
+        return game.checked(2, Check(first, 5.0))
+    }
 
     @Test
     fun `a mistake is the position before the move with the engine's first choice`() {
@@ -81,6 +87,7 @@ class MistakesTest {
         val game = PlayFixtures.game().played("A1").resign(Stone.BLACK)
             .judgedAt(0, judgement(0.0, choice("E5", 0.0)))
             .judgedAt(1, judgement(-7.0))
+            .checked(0, Check(at("E5"), 0.0))
 
         assertEquals(null, GameReview.mistakes(game).single().lastMove)
     }
@@ -90,6 +97,7 @@ class MistakesTest {
         val game = PlayFixtures.game().played("C3", "G7", "pass").resign(Stone.BLACK)
             .judgedAt(2, judgement(5.0, choice("E5", 5.0)))
             .judgedAt(3, judgement(-5.0))
+            .checked(2, Check(at("E5"), 5.0))
         val mistake = GameReview.mistakes(game).single()
 
         assertEquals(null, mistake.played)
@@ -105,9 +113,10 @@ class MistakesTest {
             val first = if (index == 0) "C3" else "A1"
             game = game.judgedAt(index, judgement(lead, choice(first, lead), complete = index != 6))
         }
+        game = game.checked(2, Check(at("A1"), 11.0)).checked(4, Check(at("A1"), 5.0))
 
         // Moves 3, 5 and 7 are left; move 7 is rated roughly and needed for the three.
-        assertEquals(6, GameReview.nextToJudge(game))
+        assertEquals(ReviewSearch.Played(6), GameReview.next(game))
         assertEquals(listOf(3, 5), GameReview.mistakes(game).map { it.moveNumber })
     }
 }

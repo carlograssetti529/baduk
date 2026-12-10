@@ -66,5 +66,5 @@
     <string name="training_own_ask">De tu propia partida, jugada %1$d. Jugaste en × y perdiste unos %2$s puntos. Encuentra la jugada mejor.</string>
     <string name="training_own_ask_pass">De tu propia partida, jugada %1$d. Aquí pasaste y perdiste unos %2$s puntos. Encuentra la jugada que dejaste pasar.</string>
     <string name="training_own_right">Esta es una jugada que el motor recomienda aquí.</string>
-    <string name="training_own_wrong">El anillo muestra la jugada que recomienda el motor. Esta posición volverá hasta que te la sepas.</string>
+    <string name="training_own_wrong">El anillo naranja muestra la jugada que recomienda el motor. Esta posición volverá hasta que te la sepas.</string>
 </resources>

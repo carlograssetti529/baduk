@@ -20,6 +20,18 @@ data class Choice(
 }
 
 /**
+ * What the game would be worth if the learner had played the engine's move in one position. The
+ * review plays that move and searches the board after it, exactly as the board after the learner's
+ * own move was searched: only then can the two moves be compared (see [GameReview]).
+ */
+data class Check(
+    /** The engine's first choice in that position: the move that was tried instead of the learner's. */
+    val move: Point,
+    /** Black's expected lead in points after it and the best answer to it. */
+    val blackLead: Double,
+)
+
+/**
  * What the engine thinks of one position of a teaching game: who is ahead, and the moves it would
  * play. It is the small part of an [AnalysisResult] that the game keeps - and saves - for its review.
  */

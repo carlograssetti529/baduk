@@ -50,6 +50,26 @@ class TeachingGameEngineTest {
     }
 
     @Test
+    fun `the review's check of a move is kept with the finished game`() {
+        val over = game.played("C3", "G7").resign(Stone.BLACK)
+        val check = Check(at("E5"), 2.5)
+
+        assertEquals(mapOf(0 to check), over.checked(0, check).checks)
+        assertEquals("a newer check takes the place of the old one", mapOf(0 to check.copy(blackLead = 1.0)), over.checked(0, check).checked(0, check.copy(blackLead = 1.0)).checks)
+    }
+
+    @Test
+    fun `nothing is checked while the game is played, or where no move was made`() {
+        val playing = game.played("C3", "G7")
+        val check = Check(at("E5"), 2.5)
+
+        assertEquals(playing, playing.checked(0, check))
+        val over = playing.resign(Stone.BLACK)
+        assertEquals("the game has two moves", over, over.checked(2, check))
+        assertEquals(over, over.checked(-1, check))
+    }
+
+    @Test
     fun `the engine's move is played and its thoughts are kept`() {
         val thinking = game.played("C3")
         val moved = thinking.engineDid(thinking.record, EngineDecision.Move(at("G7")), thought)
