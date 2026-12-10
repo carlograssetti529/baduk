@@ -20,6 +20,7 @@
     <string name="analysis_search_failed">The analysis stopped.</string>
     <string name="analysis_best_moves_black">Best moves for Black</string>
     <string name="analysis_best_moves_white">Best moves for White</string>
+    <!-- Stands in a narrow column of the list of moves (92dp): a translation must not be longer than the English text. -->
     <string name="analysis_visits">%1$d playouts</string>
     <!-- %1$s = a list of moves, for example "D16 C3 D3" -->
     <string name="analysis_variation">Expected: %1$s</string>

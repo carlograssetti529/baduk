@@ -14,7 +14,7 @@
     <string name="model_strong_summary">Encuentra las mejores jugadas, pero necesita más tiempo.</string>
     <string name="model_fast_title">Red rápida</string>
     <string name="model_fast_summary">Responde rápido, juega un poco peor.</string>
-    <string name="settings_playouts">Simulaciones por posición</string>
+    <string name="settings_playouts">Visitas por posición</string>
     <string name="settings_playouts_help">Cuántas variantes prueba el motor. Más es más fuerte y más lento.</string>
     <string name="settings_threads">Hilos del procesador</string>
     <string name="settings_threads_help">Más hilos van más rápido, pero gastan más batería.</string>

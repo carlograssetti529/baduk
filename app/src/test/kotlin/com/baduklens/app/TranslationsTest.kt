@@ -62,6 +62,16 @@ class TranslationsTest {
     }
 
     @Test
+    fun `the text in the narrow column of the list of moves is no longer than the English one`() {
+        // "1600 playouts" stands in a column of fixed width (CandidateList.kt); a longer text breaks the row.
+        val room = english.getValue("analysis_visits").forms.getValue("").length
+        translations.forEach { (folder, texts) ->
+            val text = texts.getValue("analysis_visits").forms.getValue("")
+            assertTrue("$folder/analysis_visits \"$text\" is longer than $room letters", text.length <= room)
+        }
+    }
+
+    @Test
     fun `every folder names its own language`() {
         folderOf.forEach { (folder, tag) ->
             val texts = if (folder == "values") english else translations.getValue(folder)

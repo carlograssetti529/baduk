@@ -14,13 +14,13 @@
     <string name="analysis_score_white">Blanco lleva %1$s puntos de ventaja</string>
     <string name="analysis_score_even">La partida está igualada</string>
     <!-- %1$d = playouts done, %2$d = playouts planned -->
-    <string name="analysis_progress">Pensando… %1$d de %2$d simulaciones</string>
-    <string name="analysis_done">Listo · %1$d simulaciones</string>
+    <string name="analysis_progress">Pensando… %1$d de %2$d visitas</string>
+    <string name="analysis_done">Listo · %1$d visitas</string>
     <string name="analysis_think_deeper">Pensar más a fondo</string>
     <string name="analysis_search_failed">El análisis se detuvo.</string>
     <string name="analysis_best_moves_black">Mejores jugadas para Negro</string>
     <string name="analysis_best_moves_white">Mejores jugadas para Blanco</string>
-    <string name="analysis_visits">%1$d simulaciones</string>
+    <string name="analysis_visits">%1$d visitas</string>
     <!-- %1$s = a list of moves, for example "D16 C3 D3" -->
     <string name="analysis_variation">Secuencia esperada: %1$s</string>
     <string name="analysis_play_move">Hacer esta jugada</string>
