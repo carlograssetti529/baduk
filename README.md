@@ -6,8 +6,9 @@ why it is the best.
 
 **Everything runs on the phone.** The Go engine (KataGo) and its neural networks are inside the
 app. Nothing is sent anywhere: the app does not even ask for the internet permission.
-The engine prepares itself for the board in use, so a small board is searched much faster than a
-large one (a 9-line board more than twice as fast as a 19-line board).
+The engine prepares itself for the board in use (9, 13 or 19 lines), so a small board is searched
+faster than a large one. Measured with the strong network, a short game on a 9-line board needed
+21 seconds of engine time instead of 55.
 
 ## What the app does
 

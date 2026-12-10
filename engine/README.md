@@ -47,7 +47,8 @@ config file). Two facts follow, and `BoardFit.kt` is built on them:
 
 So the engine is started for 9, 13 or 19 lines - the smallest of these that holds the board - and
 `KataGoEngine.sessionFor` starts it again when a search comes for a board that needs another size.
-That takes a second or two; the state stays `Ready` and the search simply waits. The rules:
+That takes about one second with the 10-block network and about two with the 18-block one (on an
+emulator); the state stays `Ready` and the search simply waits. The rules:
 
 - a larger board always changes the engine; a search that was running is asked again on the new one;
 - a smaller board changes it only while no other search is running;
