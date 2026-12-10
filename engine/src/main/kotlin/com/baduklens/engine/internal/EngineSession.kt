@@ -22,7 +22,10 @@ import kotlinx.coroutines.flow.flow
  * [onStopped] is called on a background thread when the engine has ended, for whatever reason.
  */
 internal class EngineSession(
+    private val native: NativeEngine,
     private val log: LogBuffer,
+    /** The largest board this run can search: KataGo was started for it (see [BoardFit]). */
+    val boardSize: Int,
     private val onStopped: (session: EngineSession, detail: String) -> Unit,
 ) {
     private val queries = QueryRegistry()
@@ -30,11 +33,23 @@ internal class EngineSession(
     private var readers: List<Thread> = emptyList()
 
     /**
+     * Shut when this run ends or is told to end. Nothing of this run goes to the native side after
+     * that: by then another run may be the one that listens there.
+     */
+    private val door = Any()
+    private var shut = false
+
+    /** `true` once this run was ended only to start KataGo again for another board. Its searches are asked again then. */
+    @Volatile
+    var replaced = false
+        private set
+
+    /**
      * Starts the engine with a config file and a network file. Blocking - call it on an IO thread.
      * @throws EngineException if the native engine refuses to start.
      */
     fun start(configFile: File, modelFile: File) {
-        val started = KataGoNative.start(utf8(configFile.absolutePath), utf8(modelFile.absolutePath))
+        val started = native.start(utf8(configFile.absolutePath), utf8(modelFile.absolutePath))
         if (!started) throw EngineException(EngineFailure.START, nativeError())
         readers = listOf(
             thread(name = "katago-answers", isDaemon = true) { readAnswers() },
@@ -49,6 +64,11 @@ internal class EngineSession(
 
     /** See `AnalysisEngine.analyze`. */
     fun analyze(request: AnalysisRequest): Flow<AnalysisResult> = flow {
+        // KataGo ends - and the app with it - when it gets a larger board than it was started for.
+        val lines = request.position.board.size
+        if (lines > boardSize) {
+            throw EngineException(EngineFailure.REQUEST, "A board of $lines lines for an engine started for $boardSize.")
+        }
         val query = queries.open(request)
         try {
             send(KataGoProtocol.analyzeRequest(query.id, request))
@@ -56,27 +76,35 @@ internal class EngineSession(
         } finally {
             // Reached early when the collector goes away or sending failed: stop the search in the engine.
             if (queries.abandon(query.id)) {
-                KataGoNative.send(utf8(KataGoProtocol.terminateRequest("stop-${query.id}", query.id)))
+                synchronized(door) { if (!shut) native.send(utf8(KataGoProtocol.terminateRequest("stop-${query.id}", query.id))) }
             }
         }
     }
 
-    /** Stops the engine and waits until it has ended completely. Blocking - call it on an IO thread. */
-    fun stopAndWait() {
-        KataGoNative.requestStop()
+    /**
+     * Stops the engine and waits until it has ended completely. Blocking - call it on an IO thread.
+     * [forAnotherBoard]: it is started again at once, see [replaced].
+     */
+    fun stopAndWait(forAnotherBoard: Boolean = false) {
+        replaced = forAnotherBoard
+        synchronized(door) { shut = true }
+        native.requestStop()
         readers.forEach { it.join() }
     }
 
     private fun send(line: String) {
-        if (!KataGoNative.send(utf8(line))) throw EngineException(EngineFailure.NOT_RUNNING)
+        synchronized(door) {
+            if (shut || !native.send(utf8(line))) throw EngineException(EngineFailure.NOT_RUNNING)
+        }
     }
 
     private fun readAnswers() {
         while (true) {
-            val bytes = KataGoNative.readResponse() ?: break
+            val bytes = native.readResponse() ?: break
             handle(String(bytes, Charsets.UTF_8))
         }
         // No more answers: the engine has ended, either because it was asked to or because it failed.
+        synchronized(door) { shut = true }
         val error = EngineException(EngineFailure.STOPPED, nativeError())
         queries.failAll(error)
         version.completeExceptionally(error)
@@ -85,7 +113,7 @@ internal class EngineSession(
 
     private fun readLog() {
         while (true) {
-            val bytes = KataGoNative.readLog() ?: break
+            val bytes = native.readLog() ?: break
             log.add(String(bytes, Charsets.UTF_8))
         }
     }
@@ -104,7 +132,7 @@ internal class EngineSession(
         }
     }
 
-    private fun nativeError(): String = String(KataGoNative.lastError(), Charsets.UTF_8)
+    private fun nativeError(): String = String(native.lastError(), Charsets.UTF_8)
 
     private fun utf8(text: String): ByteArray = text.toByteArray(Charsets.UTF_8)
 

@@ -19,9 +19,11 @@ engine.analyze(AnalysisRequest(position)).collect { result -> ... }   // better 
 |---|---|
 | `src/main/kotlin/.../AnalysisEngine.kt` | The interface the app uses. |
 | `src/main/kotlin/.../EngineState.kt`, `EngineFailure.kt` | What the engine is doing, and the kinds of failure. The engine only names the kind and adds KataGo's technical words; the sentence in the user's language is the app's (`app/.../ui/text/EngineFailureText.kt`). |
-| `src/main/kotlin/.../internal/KataGoEngine.kt` | Starting, stopping, state. |
+| `src/main/kotlin/.../internal/KataGoEngine.kt` | Starting, stopping, state; starting again when a search needs another board size. |
+| `.../internal/BoardFit.kt` | The board sizes KataGo is started for, and the rule for changing (see "Board sizes" below). |
 | `.../internal/EngineSession.kt`, `QueryRegistry.kt` | One run of the engine; which answer belongs to which question. |
-| `.../internal/EngineConfigFile.kt` | The settings KataGo is started with (threads, memory). |
+| `.../internal/EngineConfigFile.kt` | The settings KataGo is started with (threads, memory, board size). |
+| `.../internal/NativeEngine.kt`, `KataGoNative.kt` | The doorway to the C++ side. The tests put a scripted engine behind the same doorway (`src/test/.../FakeNative.kt`). |
 | `.../internal/ModelCatalog.kt`, `ModelInstaller.kt` | The list of networks; copying one out of the APK on first use. |
 | `src/main/cpp/` | The bridge between Kotlin and KataGo: KataGo's analysis engine runs in a thread and "talks" through two queues of text lines instead of a console. |
 | `src/main/assets/katago/models.json`, `models/` | The neural networks. |
@@ -31,6 +33,28 @@ engine.analyze(AnalysisRequest(position)).collect { result -> ... }   // better 
 
 The text protocol itself (what is asked, what is answered) is in the `core` module:
 `core/src/main/kotlin/com/baduklens/core/analysis/`.
+
+## Board sizes
+
+KataGo lays its network out for one board size when it starts (`maxBoardSizeForNNBuffer` in its
+config file). Two facts follow, and `BoardFit.kt` is built on them:
+
+- A **smaller** board works, but every search costs what the large board costs. Measured on an
+  emulator with the 18-block network: a short 9-line game needed 55 s of searching on an engine
+  started for 19 lines and 21 s on one started for 9; a 13-line game 55 s and 38 s.
+- A **larger** board does not work: KataGo throws an error in a search thread and the whole app
+  ends. `EngineSession.analyze` therefore refuses such a search before it reaches KataGo.
+
+So the engine is started for 9, 13 or 19 lines - the smallest of these that holds the board - and
+`KataGoEngine.sessionFor` starts it again when a search comes for a board that needs another size.
+That takes a second or two; the state stays `Ready` and the search simply waits. The rules:
+
+- a larger board always changes the engine; a search that was running is asked again on the new one;
+- a smaller board changes it only while no other search is running;
+- the next start of the app is made for the board of the last start (it is read back from
+  `analysis.cfg`), the very first one for 19 lines.
+
+To add a size, add it to `BoardFit.SIZES` and try it on a phone.
 
 ## Changing the neural network
 

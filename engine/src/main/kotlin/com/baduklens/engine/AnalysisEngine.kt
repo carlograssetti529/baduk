@@ -32,6 +32,11 @@ interface AnalysisEngine {
      * Analyses one position. The flow emits better and better results while the search runs; the last
      * one has `isFinal = true`, then the flow completes. Cancelling the collection stops the search.
      *
+     * A board of any size up to 19 lines can be asked at any time. The first search after a change
+     * of board size takes a second or two longer: the engine prepares itself for the new size
+     * ([state] stays Ready through that). A search that is running then starts over; its results
+     * begin again with few playouts.
+     *
      * The flow fails with [EngineException] if the engine is not ready or stops unexpectedly.
      */
     fun analyze(request: AnalysisRequest): Flow<AnalysisResult>

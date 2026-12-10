@@ -167,6 +167,10 @@ button leads where.
    A new key cancels the running search and starts the next one.
 2. `PositionAnalyzer` turns the key into an `AnalysisRequest`; `KataGoRequestWriter` (core) writes
    it as one line of JSON; `EngineSession` (engine) sends it to KataGo through JNI.
+   KataGo is started for one board size (9, 13 or 19 lines). If the position has another one,
+   `KataGoEngine` first starts it again - a second or two, and the state stays "ready" - because
+   a small board is searched more than twice as fast by an engine started for it, and a larger
+   board than it was started for would end KataGo (`engine/.../internal/BoardFit.kt`).
 3. KataGo answers twice a second with better and better results. `AnalysisResultReader` (core)
    turns each answer into an `AnalysisResult`.
 4. `Candidates` makes the list of moves; `BoardMarks` decides what is drawn on the board.
@@ -234,6 +238,7 @@ button leads where.
 | what the engine is asked | `core/.../analysis/AnalysisRequest.kt`, `KataGoRequestWriter.kt` |
 | what is read from the engine's answer | `core/.../analysis/AnalysisResult.kt`, `AnalysisResultReader.kt` |
 | the engine's start settings (threads, memory) | `engine/.../internal/EngineConfigFile.kt` |
+| the board sizes the engine is started for, and when it is started again | `engine/.../internal/BoardFit.kt`; the restart itself: `KataGoEngine.sessionFor` |
 | the neural networks | `engine/README.md`, "Changing the neural network" |
 | KataGo itself | `engine/third_party/KataGo` and `engine/cmake/katago_sources.cmake` |
 | the scan screen | `app/.../feature/scan/` (`CaptureView.kt` = camera, `ReviewView.kt` = checking the result) |
@@ -331,7 +336,7 @@ and the engine's own words after a failure. A failure is first said in the user'
 | Module | Command | What is tested |
 |---|---|---|
 | core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem, the rules of the daily training (when an exercise comes back, the daily goal and the days in a row, picking a session), the teaching game (setups and handicap stones, the teacher's move, rating the learner's moves, the review with its checks and its mistakes, the saved text) |
-| engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
+| engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping; the rule for the board size, and - with a scripted KataGo (`FakeNative`) in place of the real one - starting again for another board, searches that run during it, callers that go away, an engine that ends, and that no board ever reaches an engine too small for it |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
 | app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson and every exam question playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next; an exam from its first page to the stored result, the level test, picking up an interrupted sitting; the daily training from the first exercise to the result, what it stores, and that it finds every exercise of the course; a teaching game from the setup to the review against a scripted engine, what is saved of it, and its mistakes as exercises of the training |
 
