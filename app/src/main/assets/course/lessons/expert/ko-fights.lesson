@@ -1,0 +1,124 @@
+# Ko fights: a ko threat, when to answer one, and when to end the ko instead.
+#
+# One position on 13 lines, made so that every value is easy to see:
+# - bottom left, the ko: White's D1 has one liberty (C1). Black's E1 F1 have one liberty (G1) while
+#   the white stone stands on D1; a black stone on G1 would have none. With D1 Black connects them to
+#   the strong stones above (D2 - D7); with G1 White captures them. The ko is about these two stones.
+# - middle right, White's big threat: Black's five stones F6 - K6 have the liberties E6 and L6.
+#   E6 is closed to White (no liberty there) until L6 is played. White L6, Black connects at E6.
+# - top left, Black's big threat: White's five stones B10 - F10 have the liberties A10 and G10.
+#   G10 is closed to Black until A10 is played. Black A10, White connects at G10.
+# - top right, White's small threat: the black stone M10 has two liberties. White M9, and L10 would capture.
+lesson ko-fights
+
+page stakes
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  . O O O O O . O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X . X X X X X . . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O a W B B . O . . . . .
+
+page take
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  . O O O O O . O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X . X X X X X . . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O 1 W B B . O . . . . .
+
+# White may not take back at once. 1 threatens five stones, Black saves them with 2, White takes the ko with 3.
+page threat
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  . O O O O O . O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X 2 X X X X X 1 . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O X 3 B B . O . . . . .
+to-play white
+
+# Black's two stones are in atari again, and C1 is not allowed yet. The threat White must answer is A10.
+tap find-threat
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  . O O O O O . O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X X X X X X X O . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O . W B B . O . . . . .
+right A10
+
+page back-and-forth
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  1 O O O O O 2 O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X X X X X X X O . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O 3 W B B . O . . . . .
+
+quiz when-answer
+options 3
+answer 2
+
+# Black takes the ko back. White's last threat is small: atari on one stone (M9). Black ends the ko at D1.
+# If Black saves the one stone instead (L10), White takes the ko again and Black has no threat left.
+play decide
+board 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . X X X X X O O . . . O O
+  X O O O O O O O . . . X O
+  . X X X X X O O . . . . .
+  . . . . . . . . . . . . .
+  . . . X X O O O O O . . .
+  . . . X X X X X X X O . .
+  . . . X X O O O O O . . .
+  . . . X . . . . . . . . .
+  . . . X . . . . . . . . .
+  . O O X O O O O . . . . .
+  . O . W B B . O . . . . .
+line C1 M9 D1
+wrong C1 M9 L10 D1 =answered
+
+page count-threats
+
+page summary

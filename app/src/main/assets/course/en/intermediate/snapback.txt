@@ -1,0 +1,60 @@
+title: The snapback
+about: Give up one stone to capture many. Your first sacrifice trick.
+
+[two-liberties]
+title: Two liberties, two ways
+text: The two marked white stones have two liberties, a and b. Black wants to capture them, and it is Black's move.
+
+  There are two ways to give atari. Only one of them works.
+
+[outside]
+title: The plain atari
+text: Black gives atari from the outside with 1. White simply connects at 2, and the stones have joined their friends on the left. They are safe.
+
+  Black must stop that connection.
+
+[throw-in]
+title: The throw-in
+text: So Black plays 1 on the connecting point itself. This stone has only one liberty, and White can capture it with 2. Giving up a stone on purpose like this is called a throw-in.
+
+  But look at what White's capture has done.
+
+[snap]
+title: Snap!
+text: White's three stones now stand in a row with one single liberty: the point where the black stone was just captured. Black plays there again with 1 and takes all three.
+
+  One stone given, three taken. This trick is the snapback.
+
+[try-it]
+ask: Black to play. Capture the two marked stones.
+right: Snapback! You gave up one stone and took three.
+wrong: Not that one. First throw in a stone where White wants to connect. When White has captured it, play on the very same point again.
+wrong.f1: White connects, and the stones are safe. Do not give atari from the outside: play on the connecting point yourself.
+hint: Throw in a stone where White would like to connect.
+
+[as-white]
+ask: The same trick from the other side. You are White: capture the two marked black stones.
+right: Three black stones captured. Seen from this side it is the same shape: the throw-in goes on the point where the stones could connect.
+wrong: Not that one. Throw in a stone on the point where Black wants to connect. When Black has captured it, play on the same point again.
+wrong.a6: Black connects to the stones below and is safe. Play on the connecting point yourself.
+hint: Where can the marked stones join their friends?
+
+[centre]
+ask: Now in the middle of the board. Black to play: capture the two marked stones.
+right: Again one stone for three. The white stones on both sides could not help: your throw-in sat on the only point that joins them.
+wrong: Not that one. The marked stones have two liberties. Throw in on the one that touches other white stones, and capture back on the same point.
+wrong.e3: White connects, and five white stones stand together and are safe.
+hint: One of the two liberties touches two more white stones.
+
+[not-a-ko]
+ask: White has just captured a black stone at a. Black may capture back there at once. Why does the ko rule not forbid it?
+1: Black takes three stones, so the old position does not come back
+2: The ko rule does not apply on the edge of the board
+right: Right. In a ko one stone is taken and one stone is taken back, again and again. Here Black takes three stones, and nothing repeats.
+wrong: The ko rule is the same everywhere on the board. It only forbids a capture that brings back the position of one move earlier. Here three stones leave the board, so the position is new.
+
+[summary]
+title: See it coming
+text: Look for a snapback when stones have two liberties and could save themselves by connecting. Throw in on the connecting point, as the ring shows. If the capture leaves them with one liberty, they are yours.
+
+  And look at your own stones the same way: where two liberties are all they have, connect before the throw-in comes.

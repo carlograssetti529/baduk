@@ -200,7 +200,9 @@ shown in English, so the app keeps working while a translation is under way - bu
 for every text in every language of the settings.
 
 Keep the Go words of a language the same in all lessons. The Spanish texts use libertad, atari,
-ojo, escalera, red, ko, sente, gote; the Korean texts use 활로, 단수, 집, 축, 장문, 패, 선수, 후수.
+ojo, ojo falso, escalera, red, ko, amenaza de ko, seki, retrocaptura (snapback), sacrificio
+(throw-in), sente, gote; the Korean texts use 활로, 단수, 집, 옥집, 축, 장문, 패, 팻감, 빅, 환격,
+먹여치기, 선수, 후수.
 A lesson may quote a button of the app ("Scan board"); use the button's words in that language
 (`res/values-*/strings_*.xml`).
 
@@ -249,7 +251,7 @@ lessons: letters on empty points (`PointLettersLayer.kt`) and showing a corner o
 
 ## What is in the course now
 
-20 lessons with 126 steps; 58 of the steps are exercises. Every level is open from the start.
+24 lessons with 162 steps; 73 of the steps are exercises. Every level is open from the start.
 
 | Level | Chapter | Lessons |
 |---|---|---|
@@ -259,15 +261,17 @@ lessons: letters on empty points (`PointLettersLayer.kt`) and showing a corner o
 | | Life and death | Two eyes |
 | | Catching stones | The ladder · The net |
 | | Your first game | Territory and the end of the game · Your first moves |
-| **Intermediate** - shapes and habits that win fights | Living shapes | The vital point |
-| | Fighting | Capturing races |
+| **Intermediate** - shapes and habits that win fights | Living shapes | The vital point · False eyes |
+| | Fighting | The snapback · Capturing races · Seki |
 | | The opening | Opening principles |
 | **Expert** - for club players | The endgame | Sente and gote |
-| | The whole board | Thickness |
+| | The whole board | Thickness · Ko fights |
 | **Pro** - study the way professionals do today | How to study | Study with the engine |
 | | The modern opening | The early 3-3 invasion |
 
-Ideas for the next lessons, in the order a learner needs them: more life-and-death shapes (the
-corner, false eyes, seki), snapback and throw-in, shortage of liberties, the monkey jump and other
-endgame moves with their values, invasion and reduction, the common joseki of the 4-4 and 3-4
-points, and reviewing one's own game with the engine step by step.
+Ideas for the next lessons, in the order a learner needs them: good shape (the tiger's mouth, the
+bamboo joint, the empty triangle), shortage of liberties and "connect and die", throw-ins in a
+capturing race, races between a group with an eye and one without, more life-and-death shapes (the
+corner, the second line), the monkey jump and other endgame moves with their values, invasion and
+reduction, the common joseki of the 4-4 and 3-4 points, and reviewing one's own game with the
+engine step by step.

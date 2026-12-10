@@ -1,0 +1,63 @@
+title: Seki
+about: Sometimes neither side can capture the other. Both groups live, without two eyes.
+
+[stuck]
+title: Who captures whom?
+text: You know the capturing race. Here is a strange one. White's six stones and Black's four stones have cut each other off. Neither group has an eye, and neither has a liberty on the outside.
+
+  All they have are the two points a and b, and they share them. Who wins this race by moving first?
+
+[black-tries]
+title: Black attacks
+text: Black fills a liberty with 1. But that point was a liberty of Black's own group as well. Now both groups have a single liberty, the same one, and it is White's move.
+
+  White plays 2 and captures the five black stones.
+
+[white-tries]
+title: White attacks
+text: If White begins, the same thing happens the other way round. White 1 takes a liberty from White's own group too, and Black 2 captures seven stones.
+
+  Whoever plays first here, loses.
+
+[mutual-life]
+title: Alive together
+text: So neither player touches these two points. Both groups stay on the board to the end of the game, although neither has two eyes. This is called seki: the groups are alive together.
+
+  At the end of the game the stones of a seki are not prisoners. The empty points between them belong to nobody.
+
+[your-move]
+ask: It is your move as Black. Where do you play?
+1: At a
+2: At b
+3: Somewhere else on the board
+right: Yes. Leave the seki alone and use your move elsewhere. The groups are safe as long as you do not fill your own liberty.
+wrong: A stone there fills one of your own two liberties. White plays the other point and captures your group.
+
+[save]
+ask: Here White still has one liberty on the outside, and it is your move. Black to play: save your four stones.
+right: Now each group has only the two shared liberties: a seki. You cannot capture White, but White cannot capture you either.
+wrong: Now White plays between the groups. You are left with one liberty, White has two, and your stones are lost. Fill White's outside liberty first.
+wrong.inside: That was a liberty of your own group too. You have one liberty left, and White captures.
+hint: White has three liberties and you have two. Which white liberty can you fill without filling one of your own?
+
+[eyes-too]
+title: Seki with eyes
+text: There is a second kind of seki. Here each group has one eye, and between them is one shared liberty, a.
+
+  If Black plays a, the black group has only its eye left, and White captures by playing inside it. If White plays a, Black does the same to White. Again the player who moves first loses, so nobody plays a.
+
+[eyes-quiz]
+ask: White plays a anyway. What happens next?
+1: White captures the black group
+2: Black captures the white group
+3: Nothing. It is still a seki
+right: Right. White's group has only its eye left as a liberty. Black plays inside the eye and captures all ten stones.
+wrong: Count White's liberties after the move: only the eye is left. Black may play inside it now, because that captures the whole group.
+
+[summary]
+title: Do not fill your own liberty
+text: Seki means: whoever attacks first, loses. Two groups without eyes that share two liberties are in seki. So are two groups with one eye each and one shared liberty.
+
+  When you are behind in a capturing race, look for a seki before you give up. It is far better than losing the stones: they live, and your opponent gets no territory there.
+
+  And when you are in a seki: do not touch it.

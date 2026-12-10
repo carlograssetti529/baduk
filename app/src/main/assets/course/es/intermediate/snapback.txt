@@ -1,0 +1,60 @@
+title: La retrocaptura
+about: Entrega una piedra para capturar varias. Tu primer truco de sacrificio.
+
+[two-liberties]
+title: Dos libertades, dos maneras
+text: Las dos piedras blancas marcadas tienen dos libertades, a y b. Negro quiere capturarlas, y le toca jugar.
+
+  Hay dos maneras de dar atari. Solo una funciona.
+
+[outside]
+title: El atari de siempre
+text: Negro da atari por fuera con 1. Blanco simplemente conecta en 2, y las piedras se han unido a sus compañeras de la izquierda. Están a salvo.
+
+  Negro tiene que impedir esa conexión.
+
+[throw-in]
+title: El sacrificio
+text: Así que Negro juega 1 en el propio punto de conexión. Esta piedra tiene una sola libertad, y Blanco puede capturarla con 2. Entregar una piedra así, a propósito, es un sacrificio.
+
+  Pero mira lo que ha hecho la captura de Blanco.
+
+[snap]
+title: ¡Zas!
+text: Las tres piedras blancas forman ahora una fila con una sola libertad: el punto donde acaba de ser capturada la piedra negra. Negro vuelve a jugar ahí con 1 y se lleva las tres.
+
+  Una piedra entregada, tres capturadas. Este truco se llama retrocaptura. Muchos jugadores usan su nombre inglés: snapback.
+
+[try-it]
+ask: Juega Negro. Captura las dos piedras marcadas.
+right: ¡Retrocaptura! Entregaste una piedra y capturaste tres.
+wrong: Esa no. Primero sacrifica una piedra donde Blanco quiere conectar. Cuando Blanco la haya capturado, vuelve a jugar en ese mismo punto.
+wrong.f1: Blanco conecta, y las piedras están a salvo. No des atari por fuera: juega tú en el punto de conexión.
+hint: Sacrifica una piedra donde a Blanco le gustaría conectar.
+
+[as-white]
+ask: El mismo truco desde el otro lado. Eres Blanco: captura las dos piedras negras marcadas.
+right: Tres piedras negras capturadas. Visto desde este lado es la misma forma: el sacrificio va en el punto donde las piedras podrían conectar.
+wrong: Esa no. Sacrifica una piedra en el punto donde Negro quiere conectar. Cuando Negro la haya capturado, vuelve a jugar en el mismo punto.
+wrong.a6: Negro conecta con las piedras de abajo y está a salvo. Juega tú en el punto de conexión.
+hint: ¿Dónde pueden unirse las piedras marcadas a sus compañeras?
+
+[centre]
+ask: Ahora en el centro del tablero. Juega Negro: captura las dos piedras marcadas.
+right: Otra vez una piedra por tres. Las piedras blancas de los lados no pudieron ayudar: tu sacrificio ocupó el único punto que las une.
+wrong: Esa no. Las piedras marcadas tienen dos libertades. Sacrifica en la que toca otras piedras blancas, y vuelve a capturar en el mismo punto.
+wrong.e3: Blanco conecta, y cinco piedras blancas quedan unidas y a salvo.
+hint: Una de las dos libertades toca otras dos piedras blancas.
+
+[not-a-ko]
+ask: Blanco acaba de capturar una piedra negra en a. Negro puede volver a capturar ahí enseguida. ¿Por qué no lo prohíbe la regla del ko?
+1: Negro captura tres piedras, así que la posición anterior no vuelve
+2: La regla del ko no vale en el borde del tablero
+right: Correcto. En un ko se captura una piedra y se vuelve a capturar una piedra, una y otra vez. Aquí Negro captura tres, y nada se repite.
+wrong: La regla del ko es la misma en todo el tablero. Solo prohíbe la captura que repite la posición de una jugada antes. Aquí salen tres piedras del tablero, así que la posición es nueva.
+
+[summary]
+title: Verla venir
+text: Busca una retrocaptura cuando unas piedras tengan dos libertades y puedan salvarse conectando. Sacrifica en el punto de conexión, como muestra el anillo. Si la captura las deja con una sola libertad, son tuyas.
+
+  Y mira tus propias piedras de la misma manera: si solo tienen dos libertades, conecta antes de que llegue el sacrificio.

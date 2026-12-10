@@ -1,0 +1,65 @@
+title: False eyes
+about: Some eyes only look like eyes. Learn to tell them apart, and to take them away.
+
+[looks-alive]
+title: Two eyes?
+text: White's group seems to have two eyes, at a and b. Black cannot play on either point now: a black stone there would have no liberty and capture nothing.
+
+  But look at the marked stone. It is not connected to the rest of the group: a black stone stands on the point that would join them.
+
+[forced]
+title: The eye that fills itself
+text: Black plays 1, and the marked stone has only one liberty left. White can save it only by connecting at 2, on the very point that looked like an eye.
+
+  After that the whole group has a single liberty, and Black 3 captures everything.
+
+  And if White does not connect? Then Black plays at 2 and takes the marked stone, with atari on the whole group. That is no better.
+
+  A point like b, which its owner can be forced to fill, is a false eye. It does not count. This group had only one eye all along: it was dead from the start.
+
+[which]
+ask: One of White's two eyes is false. Tap it.
+right: Yes. The stone on its right is cut off from the group, so one day White has to connect here.
+wrong: Look at the stones around each eye. Around a real eye they are all connected to each other. Around the false one, one stone stands alone.
+hint: Which white stone is not connected to the others?
+
+[capture]
+ask: Black to play. Show that the eye is false: capture the whole group.
+right: Eight stones. White had to fill the false eye, and then one eye was all that was left.
+wrong: Not that one. First give atari from the outside to the stone that stands alone. When White has connected, the group has one liberty left: play there.
+hint: You may not play inside either eye yet. Start on the outside.
+
+[diagonals]
+title: The corners of an eye
+text: You can spot a false eye without reading it out. Look at the points diagonally next to the eye. For the eye at a, the rings show them.
+
+  On the edge of the board an eye has two such points, and you need both of them. Here Black holds one, so the eye is false.
+
+  In the middle of the board an eye has four, and you need three of them: your opponent makes the eye false with two. In the very corner of the board there is only one, and it decides.
+
+[middle]
+ask: White has an eye at a, in the middle of the board. Black holds the two ringed points diagonally next to it. Is it a real eye?
+1: No, it is false
+2: Yes, it is real
+right: Right. Black's two stones split the white stones into two halves, and only the point a joins them. When Black gives atari to one half, White has to fill a.
+wrong: In the middle of the board two of the four diagonal points are enough to make an eye false, and Black has them. The white stones are two halves that only a joins, so one day White has to fill it.
+
+[break]
+ask: Here one corner of White's second eye is still open. Black to play: make that eye false.
+right: That is the point. The white stone on the edge is cut off now, and the eye next to it is false. White has one eye and is dead.
+wrong: White takes the open corner, and all the stones around both eyes are connected. Two real eyes: White lives.
+hint: Which empty point would join the stone on the edge to the rest of the group?
+
+[protect]
+ask: The same position, but now you are White and it is your move. Make your second eye real.
+right: Connected. Every stone around your two eyes belongs to one group now, and none of them can be put in atari. You live.
+wrong: Black takes the open corner. Your stone on the edge is cut off, and the eye next to it is false.
+hint: The point Black wanted is the point you want.
+
+[summary]
+title: Before you count on an eye
+text: A real eye is surrounded by stones that are all connected to each other. If one of them can be put in atari, you will have to fill the eye yourself: it is false.
+
+  The quick test is the points diagonally next to the eye, like the one with the ring. On the edge you need both of them, in the middle of the board three of the four, in the corner the single one.
+
+  When you make eyes, protect these points. When you attack, take them. Often one stone there kills a group that looks alive.

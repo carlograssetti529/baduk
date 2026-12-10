@@ -64,7 +64,9 @@ class LessonViewModel(
                 missing.value = true
                 return@launch
             }
-            if (session.value == null) session.value = LessonSession.start(lesson, saved.get<Int>(STEP) ?: 0)
+            // The step that was open is kept; a lesson that has become shorter since then starts at its last step.
+            val step = (saved.get<Int>(STEP) ?: 0).coerceIn(0, lesson.steps.lastIndex)
+            if (session.value == null) session.value = LessonSession.start(lesson, step)
             words.value = Words(texts, LessonEnds.of(course, lessonId, texts.title, language))
         }
     }

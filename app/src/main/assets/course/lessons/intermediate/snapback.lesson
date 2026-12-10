@@ -1,0 +1,128 @@
+# The snapback: throw in one stone, let it be captured, and capture back more.
+#
+# The first position: White's E2 F2 have the liberties E1 and F1. After the atari from outside (F1)
+# White connects at E1 to the stones on the left. The throw-in at E1 stops that: White can only
+# capture it with F1 - and then three white stones have the single liberty E1.
+lesson snapback
+
+page two-liberties
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X W W X . .
+  . . O O a b X . .
+
+page outside
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X W W X . .
+  . . O O 2 1 X . .
+
+page throw-in
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X W W X . .
+  . . O O 1 2 X . .
+
+# After White's capture: three white stones with one liberty. Black 1 takes them.
+page snap
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X O O X . .
+  . . O O 1 O X . .
+
+play try-it
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X W W X . .
+  . . O O . . X . .
+line E1 F1 E1
+wrong F1 E1
+
+# The same shape on the left side with the colours changed: the learner plays White.
+# Black's B5 B6 have the liberties A5 and A6, and A5 is where they could connect to A4.
+play as-white
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O . . . . . .
+  . B O . . . . . .
+  . B O . . . . . .
+  X O O . . . . . .
+  X X . . . . . . .
+  . X . . . . . . .
+  . . . . . . . . .
+to-play white
+line A5 A6 A5
+wrong A6 A5
+
+# In the middle: White's D4 E4 have the liberties D3 and E3. D3 touches the white stones C3 and D2.
+play centre
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X W W X . . .
+  . . O . . X . . .
+  . . . O X . . . .
+  . . . . . . . . .
+line D3 E3 D3
+wrong E3 D3
+
+# White has just captured at a (E1). Black takes three stones there: not a ko.
+quiz not-a-ko
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X O O X . .
+  . . O O a O X . .
+options 2
+answer 1
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X X . .
+  . O O X W W X . .
+  . . O O * . X . .

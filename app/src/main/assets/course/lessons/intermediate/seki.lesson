@@ -1,0 +1,128 @@
+# Seki: two groups that cannot capture each other. Whoever fills a shared liberty first is captured.
+#
+# The first position: White's six stones (C, D) and Black's four (E3 F3 F2 F1) have no eye and no
+# liberty on the outside. They share E2 and E1. The stone E3 belongs to Black's group and D4 / E4 to
+# the walls, so neither side can connect out by playing a shared point.
+lesson seki
+
+page stuck
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O a X O O O
+  X X O O b X O O O
+
+# Black fills one of the two: both groups are in atari, and it is White's move.
+page black-tries
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O 2 X O O O
+  X X O O 1 X O O O
+
+# White tries the other point: Black captures seven stones.
+page white-tries
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O 1 X O O O
+  X X O O 2 X O O O
+to-play white
+
+page mutual-life
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O . X O O O
+  X X O O . X O O O
+
+quiz your-move
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O a X O O O
+  X X O O b X O O O
+options 3
+answer 3
+
+# White has one liberty more, at B2. Black fills it: seki. After any other move White plays E1 or E2,
+# and Black (one liberty) cannot catch up with White (two). A black stone at E1 or E2 is captured at once.
+play save
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X 1 O O . X O O O
+  X X O O . X O O O
+wrong E2 E1 =inside
+wrong E1 E2 =inside
+
+# The second kind: one eye each (C2 and G2) and one shared liberty, E2.
+page eyes-too
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X O O O X X X X O
+  X O . O a X . X O
+  X O O O O X X X O
+
+# White E2 leaves White with the eye C2 as its only liberty: Black C2 captures ten stones.
+quiz eyes-quiz
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X O O O X X X X O
+  X O . O a X . X O
+  X O O O O X X X O
+to-play white
+options 3
+answer 2
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X X O O X X O O O
+  X X O O . X O O O
+  X X O O . X O O O

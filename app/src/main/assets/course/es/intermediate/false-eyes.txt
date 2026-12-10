@@ -1,0 +1,65 @@
+title: Ojos falsos
+about: Algunos ojos solo parecen ojos. Aprende a distinguirlos y a quitarlos.
+
+[looks-alive]
+title: ¿Dos ojos?
+text: El grupo de Blanco parece tener dos ojos, en a y en b. Negro no puede jugar ahora en ninguno de los dos puntos: una piedra negra ahí no tendría libertades y no capturaría nada.
+
+  Pero fíjate en la piedra marcada. No está conectada con el resto del grupo: en el punto que las uniría hay una piedra negra.
+
+[forced]
+title: El ojo que se rellena solo
+text: Negro juega 1, y a la piedra marcada solo le queda una libertad. Blanco solo puede salvarla conectando en 2, justo en el punto que parecía un ojo.
+
+  Después de eso todo el grupo tiene una sola libertad, y Negro 3 lo captura entero.
+
+  ¿Y si Blanco no conecta? Entonces Negro juega en 2 y se lleva la piedra marcada, con atari a todo el grupo. No es mejor.
+
+  Un punto como b, que su dueño puede verse obligado a rellenar, es un ojo falso. No cuenta. Este grupo tenía un solo ojo desde el principio: estaba muerto.
+
+[which]
+ask: Uno de los dos ojos de Blanco es falso. Tócalo.
+right: Sí. La piedra de su derecha está cortada del grupo, así que algún día Blanco tendrá que conectar aquí.
+wrong: Mira las piedras que rodean cada ojo. Alrededor de un ojo de verdad están todas conectadas entre sí. Alrededor del falso, una piedra está sola.
+hint: ¿Qué piedra blanca no está conectada con las demás?
+
+[capture]
+ask: Juega Negro. Demuestra que el ojo es falso: captura todo el grupo.
+right: Ocho piedras. Blanco tuvo que rellenar el ojo falso, y entonces solo le quedó un ojo.
+wrong: Esa no. Primero da atari por fuera a la piedra que está sola. Cuando Blanco haya conectado, al grupo le quedará una libertad: juega ahí.
+hint: Todavía no puedes jugar dentro de ninguno de los ojos. Empieza por fuera.
+
+[diagonals]
+title: Las esquinas de un ojo
+text: Puedes reconocer un ojo falso sin leer ninguna jugada. Mira los puntos que están en diagonal junto al ojo. Los anillos muestran los del ojo en a.
+
+  En el borde del tablero un ojo tiene dos de estos puntos, y necesitas los dos. Aquí Negro tiene uno, así que el ojo es falso.
+
+  En el centro del tablero un ojo tiene cuatro, y necesitas tres: a tu rival le bastan dos para hacerlo falso. En la esquina misma del tablero solo hay uno, y ese decide.
+
+[middle]
+ask: Blanco tiene un ojo en a, en el centro del tablero. Negro ocupa los dos puntos con anillo, en diagonal junto al ojo. ¿Es un ojo de verdad?
+1: No, es falso
+2: Sí, es de verdad
+right: Correcto. Las dos piedras negras parten las piedras blancas en dos mitades, y solo el punto a las une. Cuando Negro dé atari a una mitad, Blanco tendrá que rellenar a.
+wrong: En el centro del tablero bastan dos de los cuatro puntos en diagonal para que un ojo sea falso, y Negro los tiene. Las piedras blancas son dos mitades que solo se unen en a, así que algún día Blanco tendrá que rellenarlo.
+
+[break]
+ask: Aquí una esquina del segundo ojo de Blanco sigue libre. Juega Negro: haz que ese ojo sea falso.
+right: Ese es el punto. La piedra blanca del borde queda cortada, y el ojo de al lado es falso. Blanco tiene un solo ojo y está muerto.
+wrong: Blanco ocupa la esquina libre, y todas las piedras que rodean los dos ojos quedan conectadas. Dos ojos de verdad: Blanco vive.
+hint: ¿Qué punto vacío uniría la piedra del borde con el resto del grupo?
+
+[protect]
+ask: La misma posición, pero ahora eres Blanco y te toca jugar. Haz que tu segundo ojo sea de verdad.
+right: Conectado. Todas las piedras que rodean tus dos ojos son ya un solo grupo, y a ninguna se le puede dar atari. Vives.
+wrong: Negro ocupa la esquina libre. Tu piedra del borde queda cortada, y el ojo de al lado es falso.
+hint: El punto que quería Negro es el punto que quieres tú.
+
+[summary]
+title: Antes de fiarte de un ojo
+text: Un ojo de verdad está rodeado de piedras que están todas conectadas entre sí. Si a una de ellas se le puede dar atari, tendrás que rellenar el ojo tú mismo: es falso.
+
+  La prueba rápida son los puntos en diagonal junto al ojo, como el del anillo. En el borde necesitas los dos, en el centro del tablero tres de los cuatro, en la esquina el único que hay.
+
+  Cuando hagas ojos, protege esos puntos. Cuando ataques, ocúpalos. Muchas veces una sola piedra ahí mata a un grupo que parece vivo.

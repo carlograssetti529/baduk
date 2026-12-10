@@ -1,0 +1,67 @@
+title: Luchas de ko
+about: Un ko se decide en otra parte del tablero. Aprende qué es una amenaza de ko y cuándo no hay que responderla.
+
+[stakes]
+title: Un ko por el que vale la pena luchar
+text: Mira abajo a la izquierda. Blanco acaba de jugar la piedra blanca marcada, y las dos piedras negras marcadas están en atari. No pueden huir: una piedra negra a su derecha no tendría libertades.
+
+  Pero la piedra blanca también tiene una sola libertad. Negro puede capturarla en a. Lo que viene después ya lo conoces del nivel Principiante: un ko.
+
+[take]
+title: Negro toma el ko
+text: Negro captura con 1. Las dos piedras marcadas tienen ahora dos libertades. Una jugada negra más aquí, en el punto donde estaba la piedra blanca, y quedan conectadas con las piedras fuertes de arriba. Eso acabaría el ko.
+
+  La piedra negra de 1 también tiene una sola libertad. A Blanco le gustaría capturarla enseguida, pero la regla del ko lo prohíbe durante una jugada.
+
+[threat]
+title: La amenaza de ko
+text: Así que Blanco juega primero en otro sitio, pero no en cualquiera. Blanco 1 es atari a cinco piedras negras. Si Negro no hace caso, Blanco las captura, y eso vale más que el ko.
+
+  Negro salva las cinco piedras con 2. Ahora ya se ha jugado una jugada entre medias, y Blanco puede capturar el ko con 3.
+
+  Una jugada como Blanco 1, hecha para ganarse el derecho a volver a tomar el ko, se llama amenaza de ko.
+
+[find-threat]
+ask: Ahora las dos piedras de Negro vuelven a estar en atari, y Negro no puede tomar el ko enseguida. Negro necesita una amenaza de ko. Toca el punto donde Negro amenaza algo grande.
+right: Sí. Es atari a cinco piedras blancas. Blanco difícilmente puede no hacer caso.
+wrong: Eso no obliga a Blanco a responder. Blanco capturaría tus dos piedras sin más, y el ko se acabó. Busca piedras blancas con solo dos libertades.
+hint: Arriba a la izquierda, cinco piedras blancas tienen solo dos libertades.
+
+[back-and-forth]
+title: Una y otra vez
+text: Negro juega la amenaza 1, Blanco responde con 2, y Negro vuelve a tomar el ko con 3.
+
+  Ahora es Blanco quien necesita otra amenaza. Una lucha de ko sigue así hasta que a un jugador no le queda ninguna amenaza lo bastante grande. Ese jugador pierde el ko.
+
+[when-answer]
+ask: Tu rival juega una amenaza de ko. ¿Cuándo debes responderla?
+1: Siempre. Una amenaza es una amenaza
+2: Solo cuando amenaza más de lo que vale el ko
+3: Nunca. Siempre hay que acabar antes el ko
+right: Correcto. Compara las dos cosas: lo que pierdes si no haces caso a la amenaza, y lo que ganas si acabas el ko ahora. Quédate con la mayor.
+wrong: Depende de los tamaños. Si la amenaza es mayor que el ko, respóndela. Si el ko es mayor, acaba el ko y deja que tu rival cumpla la amenaza.
+
+[decide]
+ask: Blanco ha respondido a tu amenaza. Vuelve a tomar el ko, y después decide qué hacer con la siguiente jugada de Blanco.
+right: Bien juzgado. La amenaza de Blanco era atari a una sola piedra, y en tu ko estaban en juego dos piedras y una conexión. Acabaste el ko y dejaste ir esa piedra.
+wrong: Esa no. Primero vuelve a tomar el ko. Después mira qué amenaza Blanco, y pregúntate qué es mayor: la amenaza o el ko.
+wrong.answered: Salvaste una piedra, pero Blanco volvió a tomar el ko. Tus dos piedras están otra vez en atari, y no te queda ninguna amenaza. La amenaza era menor que el ko: tenías que acabar el ko.
+hint: Después de la amenaza de Blanco, compara: una piedra a la derecha, o dos piedras y una conexión segura abajo.
+
+[count-threats]
+title: Cuenta antes de empezar
+text: Una lucha de ko la gana el jugador que tiene más amenazas lo bastante grandes. Así que cuéntalas antes de empezar un ko: las tuyas y las de tu rival.
+
+  Una amenaza justo al lado del ko es la mejor clase: tu rival difícilmente puede no hacerle caso.
+
+  No malgastes tus amenazas. Un atari que juegas sin necesidad al principio de la partida es una amenaza de ko que no tendrás más tarde.
+
+[summary]
+title: La lucha de ko en cuatro líneas
+text: No puedes volver a tomar un ko enseguida: juega antes una amenaza de ko.
+
+  Una buena amenaza es mayor que el ko, para que tu rival tenga que responderla.
+
+  Responde a una amenaza solo si es mayor que el ko. Si no, acaba el ko.
+
+  El jugador con más amenazas grandes gana el ko. Cuéntalas primero.

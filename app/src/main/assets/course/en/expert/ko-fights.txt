@@ -1,0 +1,67 @@
+title: Ko fights
+about: A ko is decided elsewhere on the board. Learn what a ko threat is, and when not to answer one.
+
+[stakes]
+title: A ko worth fighting for
+text: Look at the bottom left. White has just played the marked white stone, and Black's two marked stones are in atari. They cannot run: a black stone to their right would have no liberty.
+
+  But the white stone has only one liberty too. Black can capture it at a. You know what follows from the Beginner level: a ko.
+
+[take]
+title: Black takes the ko
+text: Black captures with 1. The two marked stones now have two liberties. One more black move here, on the point where the white stone stood, and they are connected to the strong stones above. That would end the ko.
+
+  Black's stone at 1 has only one liberty itself. White would like to capture it straight back, but the ko rule forbids that for one move.
+
+[threat]
+title: The ko threat
+text: So White plays somewhere else first, but not just anywhere. White 1 is atari on five black stones. If Black ignores it, White captures them, and that is worth more than the ko.
+
+  Black saves the five stones with 2. Now a move has been played in between, and White may capture the ko with 3.
+
+  A move like White 1, played to win the right to take the ko back, is called a ko threat.
+
+[find-threat]
+ask: Now Black's two stones are in atari again, and Black may not take the ko back at once. Black needs a ko threat. Tap the point where Black threatens something big.
+right: Yes. That is atari on five white stones. White can hardly ignore it.
+wrong: That does not force White to answer. White would simply capture your two stones, and the ko is over. Look for white stones with only two liberties.
+hint: At the top left, five white stones have only two liberties.
+
+[back-and-forth]
+title: Back and forth
+text: Black plays the threat 1, White answers with 2, and Black takes the ko back with 3.
+
+  Now it is White who needs a threat again. A ko fight goes on like this until one player has no threat left that is big enough. That player loses the ko.
+
+[when-answer]
+ask: Your opponent plays a ko threat. When should you answer it?
+1: Always. A threat is a threat
+2: Only when it threatens more than the ko is worth
+3: Never. Always end the ko first
+right: Right. Compare the two: what you lose if you ignore the threat, and what you win if you end the ko now. Take the bigger one.
+wrong: It depends on the sizes. If the threat is bigger than the ko, answer it. If the ko is bigger, end the ko and let your opponent carry out the threat.
+
+[decide]
+ask: White has answered your threat. Take the ko back, and then decide what to do about White's next move.
+right: Well judged. White's threat was atari on a single stone, and your ko was about two stones and a connection. You ended the ko and let the one stone go.
+wrong: Not that one. First take the ko back. Then look at what White threatens, and ask which is bigger: the threat or the ko.
+wrong.answered: You saved one stone, but White took the ko back. Your two stones are in atari again, and you have no threat left. The threat was smaller than the ko: you should have ended the ko.
+hint: After White's threat, compare: one stone on the right, or two stones and a safe connection at the bottom.
+
+[count-threats]
+title: Count before you start
+text: A ko fight is won by the player who has more threats that are big enough. So count them before you start a ko: yours and your opponent's.
+
+  A threat right next to the ko is the best kind: your opponent can hardly ignore it.
+
+  Do not waste your threats. An atari that you play without need early in the game is a ko threat you will not have later.
+
+[summary]
+title: The ko fight in four lines
+text: You may not take a ko back at once: play a ko threat first.
+
+  A good threat is bigger than the ko, so that your opponent has to answer it.
+
+  Answer a threat only if it is bigger than the ko. Otherwise end the ko.
+
+  The player with more big threats wins the ko. Count them first.

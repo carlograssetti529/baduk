@@ -30,8 +30,11 @@ lesson first-moves
 level intermediate
 chapter living-shapes
 lesson eye-shapes
+lesson false-eyes
 chapter fighting
+lesson snapback
 lesson capturing-races
+lesson seki
 chapter opening
 lesson opening-principles
 
@@ -40,6 +43,7 @@ chapter endgame
 lesson sente-and-gote
 chapter whole-board
 lesson thickness
+lesson ko-fights
 
 level pro
 chapter study

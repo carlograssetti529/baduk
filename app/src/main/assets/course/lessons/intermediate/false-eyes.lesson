@@ -1,0 +1,130 @@
+# False eyes: a point that looks like an eye, although the stones around it are not all connected.
+#
+# The first position: White has a real eye at C1 and a false one at E1. The stone F1 is cut off from
+# the rest, because F2 is black. Black G1 is atari on it; White connects at E1, the whole group has
+# one liberty left, and Black C1 captures eight stones. (If White does not connect, Black takes F1
+# with E1: an atari on the group that White can answer only with ko threats. Dead either way.)
+lesson false-eyes
+
+page looks-alive
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X . . .
+  X O O O O X X . .
+  X O a O b W . . .
+
+page forced
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X . . .
+  X O O O O X X . .
+  X O 3 O 2 W 1 . .
+
+tap which
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X . . .
+  X O O O O X X . .
+  X O . O . O . . .
+right E1
+
+# C1 and E1 are not allowed for Black at the start (no liberty, nothing captured): G1 is the only way in.
+play capture
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X . . .
+  X O O O O X X . .
+  X O 3 O 2 O 1 . .
+
+# The two points diagonally next to the eye at E1: D2 is White's, F2 is Black's.
+page diagonals
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X . . .
+  X O O O O X X . .
+  X O . O a O . . .
+ring D2 F2
+
+# An eye in the middle. Black holds two of its four diagonal points (D6, F4): the white stones are
+# two halves (E6 F6 F5 and D5 D4 E4) that only the eye point joins.
+quiz middle
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X O O . . .
+  . . . O a O . . .
+  . . . O O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+ring D6 F4
+options 2
+answer 1
+
+# The diagonal point F2 is still open. Black there: F1 is cut off, E1 is false, White has one eye.
+# After Black G1 instead, White connects at F2 and has two real eyes.
+play break
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X X . .
+  X O O O O 1 X . .
+  X O . O . O . . .
+wrong G1 F2
+
+# The same position with White to play: F2 connects everything around both eyes.
+play protect
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X X . .
+  X O O O O 1 X . .
+  X O . O . O . . .
+to-play white
+wrong G1 F2
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X X X . .
+  X O O O O * X . .
+  X O . O . O . . .

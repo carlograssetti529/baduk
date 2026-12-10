@@ -1,0 +1,63 @@
+title: Seki
+about: A veces ningún bando puede capturar al otro. Los dos grupos viven, sin tener dos ojos.
+
+[stuck]
+title: ¿Quién captura a quién?
+text: Ya conoces la carrera de captura. Aquí tienes una muy rara. Las seis piedras de Blanco y las cuatro de Negro se han cortado unas a otras. Ningún grupo tiene un ojo, y ninguno tiene libertades por fuera.
+
+  Solo les quedan los puntos a y b, y los comparten. ¿Quién gana esta carrera si juega primero?
+
+[black-tries]
+title: Negro ataca
+text: Negro rellena una libertad con 1. Pero ese punto también era una libertad de su propio grupo. Ahora a los dos grupos les queda una sola libertad, la misma, y le toca a Blanco.
+
+  Blanco juega 2 y captura las cinco piedras negras.
+
+[white-tries]
+title: Blanco ataca
+text: Si empieza Blanco, pasa lo mismo al revés. Blanco 1 también le quita una libertad a su propio grupo, y Negro 2 captura siete piedras.
+
+  Aquí, quien juega primero pierde.
+
+[mutual-life]
+title: Vivos los dos
+text: Por eso ningún jugador toca esos dos puntos. Los dos grupos se quedan en el tablero hasta el final de la partida, aunque ninguno tiene dos ojos. Esto se llama seki: los grupos viven juntos.
+
+  Al final de la partida, las piedras de un seki no son prisioneras. Los puntos vacíos que hay entre ellas no son de nadie.
+
+[your-move]
+ask: Te toca jugar con Negro. ¿Dónde juegas?
+1: En a
+2: En b
+3: En otra parte del tablero
+right: Sí. Deja el seki como está y usa tu jugada en otro sitio. Los grupos están a salvo mientras no rellenes tu propia libertad.
+wrong: Una piedra ahí rellena una de tus dos libertades. Blanco juega en el otro punto y captura tu grupo.
+
+[save]
+ask: Aquí a Blanco todavía le queda una libertad por fuera, y te toca a ti. Juega Negro: salva tus cuatro piedras.
+right: Ahora cada grupo solo tiene las dos libertades compartidas: es un seki. No puedes capturar a Blanco, pero Blanco tampoco puede capturarte a ti.
+wrong: Ahora Blanco juega entre los dos grupos. A ti te queda una libertad y a Blanco dos, y tus piedras están perdidas. Rellena primero la libertad exterior de Blanco.
+wrong.inside: Esa también era una libertad de tu propio grupo. Te queda una sola libertad, y Blanco captura.
+hint: Blanco tiene tres libertades y tú tienes dos. ¿Qué libertad de Blanco puedes rellenar sin rellenar una tuya?
+
+[eyes-too]
+title: Seki con ojos
+text: Hay una segunda clase de seki. Aquí cada grupo tiene un ojo, y entre los dos hay una libertad compartida, a.
+
+  Si Negro juega en a, a su grupo solo le queda el ojo, y Blanco lo captura jugando dentro. Si Blanco juega en a, Negro le hace lo mismo. Otra vez pierde quien juega primero, así que nadie juega en a.
+
+[eyes-quiz]
+ask: Blanco juega en a de todos modos. ¿Qué pasa después?
+1: Blanco captura el grupo negro
+2: Negro captura el grupo blanco
+3: Nada. Sigue siendo un seki
+right: Correcto. Al grupo blanco solo le queda el ojo como libertad. Negro juega dentro del ojo y captura las diez piedras.
+wrong: Cuenta las libertades de Blanco después de la jugada: solo le queda el ojo. Ahora Negro sí puede jugar dentro, porque así captura todo el grupo.
+
+[summary]
+title: No rellenes tu propia libertad
+text: Seki quiere decir: quien ataca primero, pierde. Dos grupos sin ojos que comparten dos libertades están en seki. También dos grupos con un ojo cada uno y una libertad compartida.
+
+  Cuando vayas por detrás en una carrera de captura, busca un seki antes de rendirte. Es mucho mejor que perder las piedras: viven, y tu rival no consigue territorio ahí.
+
+  Y cuando estés en un seki: no lo toques.
