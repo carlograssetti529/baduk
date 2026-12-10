@@ -1,0 +1,96 @@
+# Liberties: the empty points next to a stone or a group.
+lesson liberties
+
+page four
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . * . . . .
+  . . . * X * . . .
+  . . . . * . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz edge
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X . . . .
+options 3
+answer 2
+
+quiz corner
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X . . . . . . . .
+options 3
+answer 1
+
+# Two stones in a row share six liberties.
+page group
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . * * . . .
+  . . . * X X * . .
+  . . . . * * . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz three
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+# White has taken two of the four liberties.
+page taken
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O . . . .
+  . . . O X * . . .
+  . . . . * . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# C7 has four liberties, G3 three, E5 one.
+tap fewest
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X . . . . . .
+  . . . . O . . . .
+  . . . O X O . . .
+  . . . . . . O . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E5

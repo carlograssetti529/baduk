@@ -1,0 +1,38 @@
+title: Grosor
+about: Un muro fuerte vale muchos puntos, pero solo si lo usas bien.
+
+[wall]
+title: Qué es el grosor
+text: Las cinco piedras de Negro a la izquierda forman un muro. No tiene ningún punto débil y mira hacia el lado de arriba, que está abierto, y hacia el centro. Esa fuerza se llama grosor.
+
+  A cambio, Blanco consiguió territorio sólido junto al borde. Así que el muro de Negro tiene que ganarse sus puntos de otra manera, y los dos jugadores deben jugar de forma distinta porque el muro está ahí.
+
+[near-or-far]
+ask: Le toca a Blanco. Blanco quiere impedir que el lado de arriba sea de Negro. ¿Qué punto es mejor, a o b?
+1: a
+2: b
+right: Sí, b. Se aproxima a la esquina lejos del muro, donde Blanco tiene sitio para asentarse. Una piedra en a, justo delante del muro, no tendría sitio para una base y sería atacada enseguida. Mantente lejos del grosor.
+wrong: En a la piedra blanca queda justo delante del muro. No tiene sitio para una base, y Negro la ataca enseguida. Mantente lejos del grosor: b es el mejor punto.
+
+[which-side]
+ask: En lugar de eso, Blanco ha jugado la piedra marcada, muy adentro, delante del muro. Ahora le toca a Negro. ¿Desde qué lado debe atacar Negro: a o b?
+1: a
+2: b
+right: Sí, a. Le quita a Blanco el sitio de la derecha, así que la piedra solo puede huir hacia el muro. Al mismo tiempo construye la esquina superior derecha de Negro.
+wrong: Una piedra en b queda delante del propio muro de Negro, donde Negro ya es fuerte, y deja que Blanco se asiente cómodamente hacia la derecha. Ataca desde a y empuja la piedra hacia el muro.
+
+[drive]
+title: Empuja las piedras hacia tu muro
+text: Negro 1 le quita a Blanco el sitio de la derecha. La piedra blanca tiene que huir hacia la izquierda, directa hacia el muro, y un grupo que huye junto a un muro no consigue ni territorio ni ojos.
+
+  Mientras Blanco lucha por sobrevivir, las piedras de Negro en la derecha se hacen más fuertes con cada jugada. Así se gana sus puntos un muro: el grosor es para atacar, no para cercar territorio.
+
+[rules]
+title: Cuatro reglas para el grosor
+text: Mantente lejos del grosor de tu rival.
+
+  No uses tu propio grosor para hacer territorio. Una piedra delante de tu propio muro es una piedra malgastada.
+
+  Empuja las piedras de tu rival hacia tu muro, y construye con las jugadas que las persiguen.
+
+  Y compruébalo antes: un muro con un punto de corte no es grosor. Es un objetivo.

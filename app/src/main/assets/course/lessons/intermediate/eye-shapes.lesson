@@ -1,0 +1,103 @@
+# Eye shapes of three, four and five points, and their vital points.
+lesson eye-shapes
+
+# Three in a row: a is the vital point.
+page recap
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X X O . . . .
+  . a . X O . . . .
+
+# Bent three in the corner (A2, A1, B1): the corner point makes two eyes.
+play live-bent
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O . . . . . . .
+  X X O . . . . . .
+  . X X O . . . . .
+  1 . X O . . . . .
+wrong A2 A1
+wrong B1 A1
+
+# The same shape with the colours swapped: the corner point kills.
+play kill-bent
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X . . . . . . .
+  O O X . . . . . .
+  . O O X . . . . .
+  1 . O X . . . . .
+wrong A2 A1
+wrong B1 A1
+
+# Four in a row: a and b are miai, the group is alive as it stands.
+page straight-four
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O O . . . .
+  X X X X X O . . .
+  . a b . X O . . .
+to-play white
+
+# Four in a square: dead as it stands.
+quiz square-four
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O . . . . . .
+  X X X O . . . . .
+  . . X O . . . . .
+  . . X O . . . . .
+options 2
+answer 2
+
+# Bulky five (A1, B1, C1, A2, B2): only B1 kills. Every other first move lets White live with B1.
+play kill-five
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X . . . . . .
+  O O O X . . . . .
+  . . O O X . . . .
+  . 1 . O X . . . .
+wrong A1 B1
+wrong A2 B1
+wrong B2 B1
+wrong C1 B1
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X . . . . . .
+  O O O X . . . . .
+  . . O O X . . . .
+  . * . O X . . . .

@@ -1,0 +1,49 @@
+title: El tablero y las piedras
+about: Dónde van las piedras, quién empieza y de qué trata el juego.
+
+[lines]
+title: Un tablero de líneas
+text: El go es uno de los juegos más antiguos del mundo. En Corea se llama baduk y en China, weiqi.
+
+  Se juega sobre un tablero de líneas. Este tablero pequeño tiene 9 líneas por lado, ideal para aprender. El tablero grande tiene 19.
+
+[stones]
+title: Las piedras van en los cruces
+text: Dos jugadores se turnan. Negro juega primero, después Blanco, después Negro otra vez.
+
+  La piedra se coloca donde se cruzan dos líneas, no dentro de un cuadro. Los números muestran el orden: Negro 1, Blanco 2, Negro 3, Blanco 4.
+
+  Una piedra no se mueve después de jugarla. Solo sale del tablero cuando es capturada.
+
+[first]
+ask: ¿Quién juega la primera piedra de la partida?
+1: Negro
+2: Blanco
+3: El que quiera
+right: Sí. Negro empieza siempre, y después los jugadores se turnan.
+wrong: No del todo. Negro juega siempre primero.
+
+[centre]
+ask: Toca el punto que está justo en el centro del tablero.
+right: Ese es: el punto central, donde se cruzan las dos líneas del medio.
+wrong: Casi. Cuenta las líneas: el centro está en la quinta línea desde cada lado.
+hint: Tiene un pequeño punto marcado.
+
+[place]
+ask: Ahora juega tú una piedra. Pon una piedra negra en el punto marcado que está cerca de la esquina superior derecha.
+right: ¡Bien jugado! Esos puntos marcados se llaman puntos estrella. Te ayudan a orientarte en el tablero.
+wrong: Ese es otro punto. Toca el punto marcado que está cerca de la esquina superior derecha.
+
+[aim]
+title: De qué trata el juego
+text: El objetivo es rodear más puntos vacíos que tu rival. Los puntos vacíos que solo tus piedras encierran son tu territorio.
+
+  Esta partida ha terminado. Negro ha cerrado el lado izquierdo y Blanco, el derecho.
+
+[more]
+ask: Mira otra vez el tablero. ¿Quién ha rodeado más puntos vacíos?
+1: Negro
+2: Blanco
+3: Los dos igual
+right: Correcto. Negro tiene 4 columnas vacías de 9 puntos cada una y Blanco solo 3. Negro gana esta partida.
+wrong: Cuenta las columnas vacías: hay 4 en el lado de Negro y 3 en el de Blanco.

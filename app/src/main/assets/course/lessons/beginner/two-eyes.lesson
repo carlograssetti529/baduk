@@ -1,0 +1,85 @@
+# Eyes: one eye can be filled, two eyes cannot.
+lesson two-eyes
+
+# All outside liberties are gone: White may play at a, because it captures.
+page one-eye
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O . . . . . . .
+  X X O . . . . . .
+  a X O . . . . . .
+to-play white
+
+page two
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X X O . . . .
+  a X b X O . . . .
+to-play white
+
+# Left: one eye (A1). Right: two eyes (G1 and J1).
+tap alive
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O . . . O O O O
+  X X O . O X X X X
+  . X O . O X . X .
+right F2 G2 H2 J2 F1 H1
+
+# Three empty points in a row: the middle one makes two eyes.
+play make
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X X O . . . .
+  . 1 . X O . . . .
+wrong A1 B1
+wrong C1 B1
+
+# The same shape with the colours swapped: the middle point kills.
+play kill
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X . . . . .
+  O O O O X . . . .
+  . 1 . O X . . . .
+wrong A1 B1
+wrong C1 B1
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X X O . . . .
+  . X . X O . . . .

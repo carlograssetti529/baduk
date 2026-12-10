@@ -22,6 +22,10 @@ internal object BoardColors {
     /** The triangle on a stone the text beside the board talks about (see `ui/board/StoneMarksLayer.kt`). */
     val StoneMark = Vermilion
 
+    /** A letter on an empty point (see `ui/board/PointLettersLayer.kt`), and the patch of wood under it. */
+    val Letter = Color(0xFF2B1D0C)
+    val LetterPatch = Color(0xFFE5B870)
+
     /** The ring around a point the user should look at (see `ui/board/AttentionLayer.kt`), and its dark rim. */
     val Attention = Color(0xFFFF7A1A)
     val AttentionEdge = Color(0xCC2A1200)

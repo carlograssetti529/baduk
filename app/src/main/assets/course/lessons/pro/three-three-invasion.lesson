@@ -1,0 +1,78 @@
+# The early invasion at the 3-3 point under a stone on the 4-4 point.
+lesson three-three-invasion
+
+# Black's stone on the 4-4 point (Q16) and the open 3-3 point (R17).
+page gap
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . a . .
+  . . . . . X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page invade
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . 1 . .
+  . . . . . X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+
+# White invades, Black blocks on one side, White extends on the other.
+page block
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . 2 1 . .
+  . . . . . X 3 . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+
+# Black has a stone on the top side (K16, marked): the block at a (Q17) makes a wall that faces it.
+quiz which-block
+board 19 top-right 11
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . a O . .
+  . B . . . . . X b . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+options 2
+answer 1
+
+page trade
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . 2 1 . .
+  . . . . . X 3 . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+
+quiz when
+options 2
+answer 1
+
+page explore

@@ -1,0 +1,51 @@
+title: The vital point
+about: Three, four or five empty points inside a group: which shapes live, which die, and where to play.
+
+[recap]
+title: One point decides
+text: You know this shape from the Beginner level: three empty points in a row. If Black plays the middle point a, the group has two eyes. If White plays there first, it can never make two.
+
+  Almost every eye shape has such a point. It is called the vital point.
+
+  In this lesson you learn the most common shapes by heart. Strong players do not read them out every time. They simply know them.
+
+[live-bent]
+ask: Three points again, but bent around the corner. Black to play: make two eyes.
+right: Two eyes. In a bent three, too, the vital point is the middle one. Here that is the corner point itself.
+wrong: Now White takes the corner point, and only one eye is left. The middle point of the three is the vital one.
+hint: Which of the three points touches both of the others?
+
+[kill-bent]
+ask: The same shape, but now it is White's. Black to play: kill the group.
+right: Dead. Whatever White tries now, there is room for one eye only.
+wrong: White takes the middle point, captures your stone and has two eyes.
+hint: The vital point is the same for both players.
+
+[straight-four]
+title: Four in a row is alive
+text: Four points in a row have two middle points, a and b. If White plays a, Black answers b. If White plays b, Black answers a. Either way Black gets two eyes.
+
+  So this group is alive as it stands. Black does not need to add a move, and should not waste one.
+
+[square-four]
+ask: Four points again, but in a square. Black to play. Can Black still make two eyes?
+1: Yes
+2: No
+right: Right. Whichever point Black takes, three points in a bent shape remain, and White takes their middle. The square four is dead as it stands.
+wrong: Try it: whichever point Black takes, three points in a bent shape remain, and White plays the middle of those.
+
+[kill-five]
+ask: Five points: a square with one extra point. This shape is called the bulky five. Black to play: find the one move that kills.
+right: That is the vital point: it touches three of the other four points. White cannot split the space into two eyes any more.
+wrong: White answers on the vital point and lives. Look for the point that touches the most other empty points.
+hint: One of the five points has three empty neighbours.
+
+[summary]
+title: Know them by heart
+text: Three points, straight or bent: the middle point decides. Whoever plays there first, wins.
+
+  Four in a row: alive. Four in a square: dead.
+
+  Bulky five: the point in the centre kills, as the ring shows.
+
+  When you see one of these shapes in your own game, you will know the answer at once and can spend your thinking time elsewhere.

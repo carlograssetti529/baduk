@@ -1,0 +1,82 @@
+# The end of the game: territory, prisoners, dead stones, komi.
+lesson territory
+
+# A finished game: Black has 30 points on the left, White 31 on the right.
+page end
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+
+quiz count-black
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+options 3
+answer 2
+
+quiz count-white
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+options 3
+answer 2
+
+# The marked white stone cannot live inside Black's territory: it is dead.
+page dead
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . W . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+
+page score
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+
+quiz winner
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+options 3
+answer 2

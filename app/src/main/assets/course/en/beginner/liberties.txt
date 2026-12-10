@@ -1,0 +1,49 @@
+title: Liberties
+about: Every stone needs empty points next to it. Learn to count them.
+
+[four]
+title: Room to breathe
+text: Look at the empty points right next to the stone, along the lines. They are called its liberties. This stone has four, shown by the rings.
+
+  Points on the diagonal do not count. Only the points the lines lead to are liberties.
+
+[edge]
+ask: This stone is on the edge of the board. How many liberties does it have?
+1: Two
+2: Three
+3: Four
+right: Correct. On the edge one side is missing, so three liberties are left.
+wrong: Count the lines that lead from the stone to an empty point: left, right and up.
+
+[corner]
+ask: And a stone in the corner?
+1: Two
+2: Three
+3: Four
+right: Yes, only two. Stones in the corner and on the edge have less room to breathe.
+wrong: From the corner only two lines lead away.
+
+[group]
+title: Stones that touch share their liberties
+text: Stones of one colour that touch along a line form a group. A group shares its liberties: these two stones have six together.
+
+  The stones of a group live together, and they are captured together.
+
+[three]
+ask: How many liberties does this group of three stones have?
+1: Six
+2: Eight
+3: Ten
+right: Eight: three above, three below, and one at each end.
+wrong: Go around the group and count every empty point that touches it: three above, three below, and one at each end.
+
+[taken]
+title: Your opponent takes liberties away
+text: When your opponent puts a stone on one of your liberties, that liberty is gone.
+
+  White has taken two of them here. The black stone has only two liberties left, shown by the rings.
+
+[fewest]
+ask: Here are three black stones. Tap the one with the fewest liberties.
+right: Yes. White has taken three of its four liberties. Only one is left, so that stone is in danger.
+wrong: Count the empty points next to each black stone. Look for the one White has almost surrounded.

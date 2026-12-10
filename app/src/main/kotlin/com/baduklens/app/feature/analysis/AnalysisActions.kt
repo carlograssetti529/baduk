@@ -4,6 +4,8 @@ import com.baduklens.core.model.Point
 
 /** Everything the user can do on the analysis screen. The screen's parts call these; nothing else. */
 class AnalysisActions(
+    /** Leaves the screen, back to the home screen. */
+    val onBack: () -> Unit = {},
     val onScan: () -> Unit = {},
     val onSettings: () -> Unit = {},
     val onShare: () -> Unit = {},

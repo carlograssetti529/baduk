@@ -1,0 +1,45 @@
+title: Atari: attack and escape
+about: What to do when a stone has only one liberty left.
+
+[danger]
+title: Your stones can be in atari too
+text: Now it is Black's stone that has a single liberty, at the ring. If White plays there, the stone is captured.
+
+  When one of your stones is in atari, you have to decide at once: save it, or let it go.
+
+[extend]
+title: Escape by adding a stone
+text: Black 1 adds a stone next to the one in danger. The two stones are a group now, and the group has three liberties.
+
+  This is called extending. It is the most common way to escape.
+
+[save]
+ask: White has just put your stone in atari. Save it!
+right: Safe for now: your two stones have three liberties.
+wrong: Your stone still has only one liberty, and White can capture it. Add a stone on that last liberty.
+hint: Play on the stone's last liberty.
+
+[attacker]
+ask: Your stone is in atari again. But look closely at the white stones around it. What is the best move?
+right: Excellent! You captured one of the attackers, and your own stone has room again. Capturing is often the best way to escape.
+wrong: That does not help your stone. One of the white stones around it is in atari itself.
+wrong.e4: That saves your stone, but there is something better: one of the white stones is in atari itself. Capture it!
+hint: Count the liberties of the white stone on the right.
+
+[give]
+ask: Now you attack. Put the white stone in atari.
+right: Atari! The white stone has one liberty left. White must answer or lose it.
+wrong: The white stone still has two liberties. Play on one of them.
+
+[edge]
+title: Running does not always work
+text: White's stone on the edge is in atari and tries to run with 1. Black simply gives atari again with 2. White runs on with 3, 5 and 7, Black follows with 4 and 6, and Black 8 captures five stones instead of one.
+
+  On the edge there is nowhere to go. When a stone cannot escape, leave it and play somewhere else.
+
+[run]
+ask: White's stone on the edge is in atari. What should White do?
+1: Run along the edge
+2: Leave the stone and play elsewhere
+right: Right. Running along the edge only makes the loss bigger. Give up the one stone and use your move elsewhere.
+wrong: Look at the last board again: each step along the edge is answered by a new atari, and in the end White loses everything.

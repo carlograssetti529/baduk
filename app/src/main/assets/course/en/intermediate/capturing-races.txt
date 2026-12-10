@@ -1,0 +1,52 @@
+title: Capturing races
+about: Two groups cut each other off. Count the liberties before you fight.
+
+[race]
+title: Who is faster?
+text: Black's six stones and White's six stones have cut each other off. Neither group has eyes, and neither can run away. One of them will be captured.
+
+  This is a capturing race. Each group has three liberties here. The player who fills the other group's liberties first, wins.
+
+[who-first]
+ask: Both groups have three liberties, and it is Black's move. Who wins the race?
+1: Black
+2: White
+3: Nobody
+right: Black. With the same number of liberties, the player who moves first wins the race.
+wrong: Count it out: Black fills one (White has 2), White fills one (Black has 2), Black again (1), White again (1), and Black captures first.
+
+[win-it]
+ask: Win the race. Fill White's liberties one after the other. White will fill yours.
+right: Six stones captured, one move ahead of White. That is how close a race can be.
+wrong: That move does not take a liberty from White's group. In a race every move counts, and you cannot spare one.
+hint: White's liberties are the three empty points on the left.
+
+[behind]
+ask: Now White has already filled one of Black's liberties: Black has two, White has three. It is Black's move. Can Black win this race?
+1: Yes
+2: No
+right: Right. Black needs three moves, White only two. Black should not fight here at all: every move in a lost race is wasted, and the stones may still be useful later.
+wrong: Count it out: Black fills one (White has 2), White fills one (Black has 1), Black again (White has 1), and White captures first.
+
+[shared]
+title: Liberties that both groups share
+text: Here the point a is a liberty of both groups at once. Each group has three liberties of its own on the outside, and they share a.
+
+  A shared liberty is dangerous: whoever plays there takes a liberty from their own group too.
+
+[outside-first]
+ask: Black to play and win. Be careful which liberty you fill first.
+right: Perfect. You filled the outside liberties first and kept the shared point for the very last move, the capture.
+wrong: Not that one. Fill White's outside liberties one by one, and keep the shared point for last.
+wrong.a: That was a liberty of your own group too. Now it is three against three, and White moves first. You lose the race.
+hint: Start on the left, as far from your own stones as possible.
+
+[summary]
+title: Count, then fight
+text: Before you fight a capturing race, count the liberties of both groups.
+
+  Same number: whoever moves first wins. One fewer than your opponent: do not start.
+
+  Fill the outside liberties first and the shared ones last.
+
+  Eyes change the count too: a group with an eye usually beats a group without one.

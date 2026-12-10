@@ -1,0 +1,69 @@
+# The one move the rules forbid: a stone without liberties that captures nothing.
+lesson forbidden-moves
+
+page no-liberty
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O . . . .
+  . . . O a O . . .
+  . . . . O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz corner
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O . . . . . . . .
+  a O . . . . . . .
+options 2
+answer 2
+
+# The three white stones have one liberty, in the corner: Black may play there because it captures.
+page exception
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X . . . . . . .
+  O O X . . . . . .
+  1 O X . . . . . .
+
+play inside
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X X . . .
+  . . X O O O X . .
+  . . X O 1 O X . .
+goal capture
+
+quiz white
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . O . . . .
+  . . . O a O . . .
+  . . . . O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+options 2
+answer 1

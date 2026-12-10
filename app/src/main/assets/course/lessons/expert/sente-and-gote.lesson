@@ -1,0 +1,76 @@
+# The endgame: gote, sente, reverse sente, and the order to play them in.
+lesson sente-and-gote
+
+# The hane and connection on the first line. Black plays first and ends in gote.
+page black-first
+board 9
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . X X O O . . .
+  . . . 3 1 2 . . .
+
+# The same place with White playing first.
+page white-first
+board 9
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . X X O O . . .
+  . . 2 1 3 . . . .
+to-play white
+
+quiz value
+board 9
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . X X O O . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+# Without the white stone at F2, White has to defend the cut with 4: Black keeps sente.
+page sente
+board 9
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . X X O 4 . . .
+  . . . 3 1 2 . . .
+
+quiz which-first
+options 3
+answer 1
+
+# White plays first where Black had a sente move: reverse sente.
+page reverse
+board 9
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . X X O . . . .
+  . . 2 1 3 . . . .
+to-play white
+
+page order

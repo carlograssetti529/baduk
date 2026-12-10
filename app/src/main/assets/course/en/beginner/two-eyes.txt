@@ -1,0 +1,37 @@
+title: Two eyes
+about: The secret of groups that can never be captured.
+
+[one-eye]
+title: An eye
+text: An empty point surrounded by your own stones is called an eye. Black's group in the corner has one eye, at a.
+
+  Normally White may not play inside an eye. But here White has filled every outside liberty of the group, so a white stone at a captures all three stones. One eye is not enough.
+
+[two]
+title: Two eyes live forever
+text: This black group has two eyes, a and b. White can play in neither of them: a stone at a would have no liberty and capture nothing, because the group still has b. The same is true the other way round.
+
+  A group with two separate eyes can never be captured. It is alive.
+
+[alive]
+ask: Two black groups are surrounded by White. Tap a stone of the group that is alive.
+right: Yes. That group has two separate eyes. The group on the left has only one, so White can capture it.
+wrong: Count the eyes. That group has a single eye, so White can play there and capture it.
+
+[make]
+ask: Your group has three empty points in a row. Play the one move that makes two eyes.
+right: Two eyes! The stone in the middle splits the space into two separate eyes. Your group is alive.
+wrong: Now White takes the middle point, and you can no longer make two eyes. The middle of three is the key point.
+hint: Split the empty space into two parts.
+
+[kill]
+ask: Now White has the three points. Stop White from making two eyes.
+right: Exactly. With your stone on the middle point White cannot make two eyes any more. The group is dead.
+wrong: White answers on the middle point, captures your stone, and has two eyes. Take the middle yourself.
+hint: It is the same point as before: the middle.
+
+[summary]
+title: Life and death
+text: A group with two eyes is alive. A group that cannot make two eyes is dead, even while it is still on the board.
+
+  When your group is surrounded, look for room to make two eyes. When you surround a group, look for the point that takes its second eye away. Very often both players want the same point.

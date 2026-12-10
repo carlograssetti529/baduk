@@ -1,0 +1,48 @@
+# The course, in the order the learner meets it. One entry per line: a level, a chapter, a lesson.
+#
+# A lesson's boards and answers are in  lessons/<level>/<lesson>.lesson
+# its words, once per language, in      <language>/<level>/<lesson>.txt
+# and the names of levels and chapters  <language>/names.txt
+#
+# How to write a lesson: docs/COURSE.md. The tests (CourseContentTest) check every file listed here.
+
+level beginner
+chapter first-steps
+lesson the-board
+lesson liberties
+lesson capture
+lesson atari
+chapter working-together
+lesson connect-and-cut
+lesson double-atari
+chapter special-rules
+lesson forbidden-moves
+lesson ko
+chapter life-and-death
+lesson two-eyes
+chapter catching-stones
+lesson ladder
+lesson net
+chapter your-first-game
+lesson territory
+lesson first-moves
+
+level intermediate
+chapter living-shapes
+lesson eye-shapes
+chapter fighting
+lesson capturing-races
+chapter opening
+lesson opening-principles
+
+level expert
+chapter endgame
+lesson sente-and-gote
+chapter whole-board
+lesson thickness
+
+level pro
+chapter study
+lesson study-with-the-engine
+chapter modern-opening
+lesson three-three-invasion

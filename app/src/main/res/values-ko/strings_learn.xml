@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the course's screens: the list of lessons (feature/learn) and a lesson (feature/lesson).
+        The words of the lessons themselves are not here but in assets/course (see docs/COURSE.md).
+    -->
+    <string name="learn_title">강의</string>
+    <string name="learn_your_level">내 단계</string>
+    <!-- %1$d = lessons finished, %2$d = lessons of the level -->
+    <string name="learn_progress">강의 %2$d개 중 %1$d개 완료</string>
+    <!-- Read aloud for the check mark of a finished lesson. -->
+    <string name="learn_done">완료</string>
+    <!-- A small label on the lesson to take next. -->
+    <string name="learn_next">다음</string>
+    <string name="learn_unavailable">강의를 열 수 없습니다.</string>
+
+    <!-- %1$d = the step on the screen, %2$d = steps of the lesson. ("단계" is the word for a level of the course, so it is not used here.) -->
+    <string name="lesson_step">%1$d / %2$d</string>
+    <string name="lesson_previous">이전</string>
+    <string name="lesson_next">다음</string>
+    <string name="lesson_finish">마치기</string>
+    <string name="lesson_hint">힌트</string>
+    <string name="lesson_try_again">다시 하기</string>
+    <string name="lesson_show_answer">정답 보기</string>
+    <string name="lesson_right">정답입니다!</string>
+    <string name="lesson_wrong">다시 생각해 보세요</string>
+    <string name="lesson_you_play_black">흑을 잡았습니다. 바둑판을 눌러 돌을 놓으세요.</string>
+    <string name="lesson_you_play_white">백을 잡았습니다. 바둑판을 눌러 돌을 놓으세요.</string>
+    <string name="lesson_tap_board">바둑판을 눌러 답하세요.</string>
+    <string name="lesson_answer_play">정답 자리를 동그라미로 표시했습니다. 그곳에 두어 보세요.</string>
+    <string name="lesson_answer_tap">정답 자리를 동그라미로 표시했습니다.</string>
+    <string name="lesson_not_allowed">그곳에는 둘 수 없습니다. 다른 자리를 눌러 보세요.</string>
+    <string name="lesson_missing">이 강의를 열 수 없습니다.</string>
+
+    <string name="lesson_complete">강의 완료</string>
+    <!-- %1$s = the lesson's title -->
+    <string name="lesson_complete_text">‘%1$s’ 강의를 마쳤습니다.</string>
+    <!-- %1$s = the name of the level that comes next, for example "Intermediate" -->
+    <string name="lesson_level_complete">이 단계의 마지막 강의였습니다. 다음 단계는 %1$s입니다.</string>
+    <string name="lesson_course_complete">모든 과정을 마쳤습니다. 이제 자신의 대국으로 공부해 보세요. 바둑판을 촬영해 엔진과 함께 살펴볼 수 있습니다.</string>
+    <string name="lesson_next_lesson">다음 강의</string>
+    <string name="lesson_start_next">다음 강의 시작</string>
+    <string name="lesson_all_lessons">전체 강의</string>
+</resources>

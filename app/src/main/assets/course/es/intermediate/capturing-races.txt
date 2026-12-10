@@ -1,0 +1,52 @@
+title: Carreras de captura
+about: Dos grupos se han cortado el uno al otro. Cuenta las libertades antes de luchar.
+
+[race]
+title: ¿Quién es más rápido?
+text: Las seis piedras de Negro y las seis de Blanco se han cortado unas a otras. Ningún grupo tiene ojos, y ninguno puede huir. Uno de los dos será capturado.
+
+  Esto es una carrera de captura. Aquí cada grupo tiene tres libertades. Gana el jugador que rellena primero las libertades del otro grupo.
+
+[who-first]
+ask: Los dos grupos tienen tres libertades, y le toca a Negro. ¿Quién gana la carrera?
+1: Negro
+2: Blanco
+3: Nadie
+right: Negro. Con el mismo número de libertades, gana la carrera el jugador que juega primero.
+wrong: Haz la cuenta: Negro quita una (a Blanco le quedan 2), Blanco quita una (a Negro le quedan 2), Negro otra (1), Blanco otra (1), y Negro captura primero.
+
+[win-it]
+ask: Gana la carrera. Rellena las libertades de Blanco una tras otra. Blanco rellenará las tuyas.
+right: Seis piedras capturadas, una jugada antes que Blanco. Así de ajustada puede ser una carrera.
+wrong: Esa jugada no quita ninguna libertad al grupo de Blanco. En una carrera cada jugada cuenta, y no te sobra ninguna.
+hint: Las libertades de Blanco son los tres puntos vacíos de la izquierda.
+
+[behind]
+ask: Ahora Blanco ya ha rellenado una de las libertades de Negro: Negro tiene dos y Blanco tiene tres. Le toca a Negro. ¿Puede Negro ganar esta carrera?
+1: Sí
+2: No
+right: Correcto. Negro necesita tres jugadas y Blanco solo dos. Negro no debería luchar aquí: cada jugada en una carrera perdida es una jugada malgastada, y las piedras aún pueden ser útiles más tarde.
+wrong: Haz la cuenta: Negro quita una (a Blanco le quedan 2), Blanco quita una (a Negro le queda 1), Negro otra (a Blanco le queda 1), y Blanco captura primero.
+
+[shared]
+title: Libertades que comparten los dos grupos
+text: Aquí el punto a es una libertad de los dos grupos a la vez. Cada grupo tiene tres libertades propias por fuera, y los dos comparten a.
+
+  Una libertad compartida es peligrosa: quien juega ahí también le quita una libertad a su propio grupo.
+
+[outside-first]
+ask: Juega Negro y gana. Ten cuidado con qué libertad rellenas primero.
+right: Perfecto. Rellenaste primero las libertades de fuera y dejaste el punto compartido para la última jugada, la captura.
+wrong: Esa no. Rellena una a una las libertades exteriores de Blanco, y deja el punto compartido para el final.
+wrong.a: Esa también era una libertad de tu propio grupo. Ahora son tres contra tres, y Blanco juega primero. Pierdes la carrera.
+hint: Empieza por la izquierda, lo más lejos posible de tus propias piedras.
+
+[summary]
+title: Primero cuenta, después lucha
+text: Antes de luchar una carrera de captura, cuenta las libertades de los dos grupos.
+
+  El mismo número: gana quien juega primero. Una menos que tu rival: no empieces.
+
+  Rellena primero las libertades de fuera y al final las compartidas.
+
+  Los ojos también cambian la cuenta: un grupo con un ojo suele ganar a un grupo sin ninguno.

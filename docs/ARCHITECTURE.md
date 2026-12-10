@@ -7,7 +7,8 @@
           /  |  \
      engine  |  vision     engine: KataGo + networks      vision: board from a photo
           \  |  /          (C++ and Kotlin)               (C++ with OpenCV, and Kotlin)
-            core           plain Kotlin, no Android: board, rules, SGF, engine protocol, move facts
+            core           plain Kotlin, no Android: board, rules, SGF, engine protocol, move facts,
+                           and the learning course (reading lessons, judging answers)
 ```
 
 - `core` knows nothing about Android. Its tests run in a second.
@@ -17,7 +18,35 @@
 - `app` has one folder per screen under `feature/`, shared drawing code under `ui/`, and saved
   data under `data/`.
 
+## The screens
+
+```
+home ─┬─> lesson                 the next lesson, step by step
+      ├─> learn ──> lesson       the lessons of a level
+      ├─> scan ──> analysis      a board from a photo, then the engine's advice
+      ├─> analysis ──> scan      the board set up by hand; the camera is one tap away
+      └─> settings ──> about
+```
+
+`app/.../navigation/` holds this map: `Routes.kt` names the screens, `AppNavigation.kt` says which
+button leads where.
+
 ## What happens when ...
+
+**... a lesson is taken** (`app/feature/lesson`, `app/data/course`, `core/course`)
+
+1. The lessons are text files in `app/src/main/assets/course/`: boards and answers once, the
+   words once per language. `CourseRepository` reads them through `CourseLibrary` (core).
+   [COURSE.md](COURSE.md) describes the files.
+2. `LessonViewModel` loads the lesson and keeps a `LessonSession`: the step on the screen and how
+   far the learner is with it. Every tap goes to the session, which answers with the next state.
+   In a problem `PlayProgress` (core) plays the learner's stone by the rules of Go, looks it up
+   in the lesson's answers and plays the lesson's reply.
+3. `LessonUi` turns the session and the lesson's words into a `LessonUiState`; `LessonBoards`
+   decides what is drawn on the board. The board is the same `GoBoardView` as everywhere else.
+4. After the last step `ProgressRepository` stores the lesson as done (a DataStore file of its
+   own, "course"). `CoursePath` works out from that which lesson comes next; the home screen
+   and the list of lessons show it.
 
 **... a photo is scanned** (`app/feature/scan`, `vision`)
 
@@ -69,11 +98,20 @@
 | I want to change ... | Look here |
 |---|---|
 | a text | `app/src/main/res/values/strings_*.xml` (English), and the same name in `values-es/` (Spanish) and `values-ko/` (Korean). The tests say what is missing |
+| a lesson: its boards, answers or words; add a lesson | `app/src/main/assets/course/` - text files, no code. [COURSE.md](COURSE.md) says how |
+| what a lesson's step looks like, the buttons under it | `app/.../feature/lesson/` (`StepLayouts.kt`, `StepBody.kt`, `QuizOptions.kt`, `FeedbackPanel.kt`) |
+| when a step counts as solved, what "Try again" and "Show the answer" do | `app/.../feature/lesson/LessonSession.kt` |
+| what is drawn on a lesson's board | `app/.../feature/lesson/LessonBoard.kt` |
+| which lesson comes next, how progress is stored | `app/.../data/course/CoursePath.kt`, `DataStoreProgressRepository.kt` |
+| the home screen, the question "where do you want to start?" | `app/.../feature/home/` |
+| the list of lessons | `app/.../feature/learn/` |
+| how a lesson file is read, a new kind of step | `core/.../course/` (`LessonParser.kt`, `StepDraft.kt`, `DiagramParser.kt`); the checks: `LessonChecks.kt` |
 | a language: add one, or how the choice in the settings works | "Languages" below |
 | how numbers are written ("52.3%" or "52,3 %") | `app/.../ui/text/Formats.kt`, `ShownLocale.kt` |
 | the sentence shown when the engine fails | `app/.../ui/text/EngineFailureText.kt` and `engine_failure_*` in `strings_analysis.xml`; the kinds of failure: `engine/.../EngineFailure.kt` |
 | a colour, the theme | `app/.../ui/theme/` (`Color.kt`, `BoardColors.kt`) |
 | how the board, stones or marks are drawn | `app/.../ui/board/`, one file per layer (`StonesLayer.kt`, `SuggestionsLayer.kt`, ...) |
+| showing only a part of the board, large | `app/.../ui/board/BoardViewport.kt`, `BoardWindow.kt` |
 | what is drawn on the analysis board | `app/.../feature/analysis/BoardMarks.kt` |
 | the list of suggested moves | `CandidateList.kt`, `CandidateMove.kt` |
 | the explanation of a move: sentences | `explain/ReasonText.kt`, `strings_explain.xml` |
@@ -118,6 +156,9 @@ Every screen under `feature/` has the same parts:
 
 Because drawing code only gets plain data, most logic can be tested without a phone.
 
+Where building the state takes more than a few lines, it has a file of its own without any
+Android in it (`LessonUi.kt`, `HomeUi.kt`, `LearnUi.kt`, `BoardMarks.kt`), and that file has the tests.
+
 ## Languages
 
 The app is written in English (US), Spanish and Korean. Android picks the texts by the phone's
@@ -132,6 +173,7 @@ language; every other language gets English. *Settings > Language* chooses one f
 | the list for the phone (Android 13 and newer: "App languages") | `app/src/main/res/xml/locales_config.xml` |
 | numbers | `ui/text/Formats.kt`: written the way of the language on the screen, with the phone's country if it has one for that language |
 | texts that are not string resources | what each licence is for: `assets/licenses/index.json` (`usedFor_es`, `usedFor_ko`). Names of networks added later: `feature/settings/ModelNames.kt` |
+| the lessons | `assets/course/en/`, `es/`, `ko/`: one folder per language ([COURSE.md](COURSE.md)). The screens ask for the language of the texts on the screen (`ui/text/CourseLanguage.kt`) |
 
 Left in English on purpose: the licence texts (legal texts), the engine log on the About screen,
 and the engine's own words after a failure. A failure is first said in the user's language
@@ -148,8 +190,10 @@ and the engine's own words after a failure. A failure is first said in the user'
    texts in some 80 languages, and a phone set to "French, then Spanish" would be shown the app's
    English texts instead of the Spanish ones.
 4. Add a `usedFor_fr` line to every entry of `assets/licenses/index.json`.
-5. Run the tests (`build-apk.bat test`). `TranslationsTest` names every text, placeholder, folder
-   or line that is missing - also later, when a text is added in English only.
+5. Translate the lessons: copy `assets/course/en/` to `assets/course/fr/` ([COURSE.md](COURSE.md)).
+6. Run the tests (`build-apk.bat test`). `TranslationsTest` names every text, placeholder, folder
+   or line that is missing - also later, when a text is added in English only - and
+   `CourseContentTest` does the same for the lessons.
 
 ## House rules
 
@@ -160,6 +204,8 @@ and the engine's own words after a failure. A failure is first said in the user'
   comment, next to the code that uses it.
 - **Texts are not in code.** They are string resources, in English, Spanish and Korean; a test keeps
   the three complete (see "Languages").
+- **Lessons are not in code.** They are text files that a Go teacher can write and a translator
+  can translate; a test plays every one of them through by the rules ([COURSE.md](COURSE.md)).
 - **Nothing from the internet at run time.** No INTERNET permission, no downloads.
 - **Nothing from the internet at build time** either: see `offline/README.md`.
 - **Nothing installed.** The build tools are in `toolchain/`; scripts must not rely on anything
@@ -169,10 +215,10 @@ and the engine's own words after a failure. A failure is first said in the user'
 
 | Module | Command | What is tested |
 |---|---|---|
-| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts |
+| core | `gradlew :core:test` | rules, SGF, engine protocol (against recorded real answers), move facts, reading lesson files, judging the answers to a problem |
 | engine | `gradlew :engine:testReleaseUnitTest` | config file, network catalogue, query bookkeeping |
 | vision | `gradlew :vision:testReleaseUnitTest` | reading the recogniser's answers, growing a grid and moving it onto the lines (also on real photos), the proof of a doubted grid, cutting a plain margin away, contrast repair, choosing a reading, the line check |
-| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings |
+| app | `gradlew :app:testDebugUnitTest` | suggestions, explanations, board geometry and windows, grid projection, the three languages being complete, how numbers are written, the stored settings; the whole course (every lesson playable by the rules and complete in every language), what a tap does in a lesson, which lesson comes next |
 
 `gradlew test` runs them all (on an empty Windows computer: `build-apk.bat test`). The C++ parts
 and the screens themselves are tested by hand on a phone or an emulator.

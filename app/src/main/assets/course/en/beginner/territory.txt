@@ -1,0 +1,46 @@
+title: Territory and the end of the game
+about: How a game ends, and how to count who has won.
+
+[end]
+title: When is the game over?
+text: You do not have to move. When you see no move that gains anything, you pass. When both players pass one after the other, the game is over.
+
+  This game is finished. The walls touch everywhere, and neither side can break in. A stone inside your own territory would only fill a point of your own, and a stone inside your opponent's solid territory would simply be captured.
+
+[count-black]
+ask: Count Black's territory: the empty points on the left of the black wall.
+1: 28
+2: 30
+3: 32
+right: 30 points. The top three rows have four empty points each, the six rows below have three each.
+wrong: Count row by row: the top three rows have four empty points each, the six rows below have three each.
+
+[count-white]
+ask: And White's territory on the right?
+1: 29
+2: 31
+3: 33
+right: 31 points. The top five rows have three empty points each, the four rows below have four each.
+wrong: Count row by row: the top five rows have three empty points each, the four rows below have four each.
+
+[dead]
+title: Dead stones
+text: Suppose White had played one more stone, the marked one, inside Black's territory. It cannot make two eyes there and cannot escape, so it is dead.
+
+  Dead stones are not played out. When the game is over they are simply taken off the board and count as prisoners.
+
+[score]
+title: Adding it up
+text: Each player's score is their territory plus the stones they captured.
+
+  White also gets a few extra points, called komi, because Black has the advantage of playing first. Komi is usually 6.5 points. The half point makes sure there is never a draw.
+
+  This way of counting is used in Korea and Japan. Chinese rules count a little differently, but the winner is nearly always the same.
+
+[winner]
+ask: In this game Black has 30 points of territory and captured 2 stones. White has 31 points, captured nothing, and gets 6.5 points of komi. Who wins?
+1: Black
+2: White
+3: Nobody, it is a draw
+right: White wins: 31 + 6.5 = 37.5 against 30 + 2 = 32. Without komi Black would have won by one point.
+wrong: Add it up: Black has 30 + 2 = 32. White has 31 + 6.5 = 37.5.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the home screen (feature/home). The words of the lessons themselves are in assets/course. -->
+    <string name="home_learn_title">바둑을 차근차근 배우기</string>
+    <string name="home_choose_level">어디서부터 시작할까요? 모든 강의가 열려 있고, 단계는 언제든지 바꿀 수 있습니다.</string>
+    <string name="home_next_lesson">다음 강의</string>
+    <string name="home_start">시작하기</string>
+    <string name="home_continue">이어서 하기</string>
+    <string name="home_all_lessons">전체 강의</string>
+    <string name="home_course_done">모든 강의를 마쳤습니다. 수고하셨습니다! 이제 자신의 대국으로 공부해 보세요. 바둑판을 촬영해 엔진과 함께 살펴볼 수 있습니다.</string>
+
+    <string name="home_analyse_title">실제 대국 분석하기</string>
+    <string name="home_analyse_text">바둑판을 사진으로 찍으세요. 앱 안의 엔진이 돌을 읽고 가장 좋은 수를 찾아 그 이유까지 설명해 줍니다. 모든 계산은 인터넷 없이 휴대전화 안에서 이루어집니다.</string>
+    <string name="home_open_board">직접 돌 놓기</string>
+</resources>

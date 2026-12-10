@@ -1,0 +1,50 @@
+title: La escalera
+about: Persigue una piedra en zigzag hasta que no tenga adónde huir.
+
+[shape]
+title: Dos libertades, dos opciones
+text: La piedra de Blanco tiene dos libertades, a y b. Negro quiere capturarla y puede dar atari por cualquiera de los dos lados.
+
+  Solo un lado es el bueno. El secreto es empujar la piedra hacia tus propias piedras, nunca hacia el espacio abierto.
+
+[zigzag]
+title: Atari, atari, atari
+text: Negro 1 es atari. Blanco huye con 2, pero Negro 3 vuelve a ser atari. Blanco 4, Negro 5: atari otra vez.
+
+  Blanco sigue huyendo en zigzag, como los peldaños de una escalera, y nunca consigue más de una libertad. Cada jugada negra es un atari por el lado por el que Blanco, si no, se escaparía.
+
+[end]
+title: El final de la escalera
+text: En el borde del tablero Blanco ya no tiene adónde huir. Negro 1 captura diez piedras.
+
+  Así que, si tu piedra está atrapada en una escalera que funciona, no huyas. Cada paso que añades es una piedra más que pierdes.
+
+[start]
+ask: Empieza tú la escalera. Da atari por el lado correcto y sigue persiguiendo.
+right: Perfecto. Tienes el ritmo: cada jugada es un atari, y Blanco nunca consigue una segunda libertad.
+wrong: Eso deja salir a Blanco. Cada jugada de una escalera tiene que ser un atari.
+wrong.d5: Atari, pero por el lado equivocado. Blanco se extiende hacia el tablero abierto y de pronto tiene tres libertades.
+wrong.wrong-side: Atari, pero por el lado equivocado. Blanco se extiende y tiene tres libertades. La escalera se acabó.
+hint: Da atari por el lado por el que Blanco escaparía hacia el espacio abierto.
+
+[breaker]
+title: La piedra que rompe la escalera
+text: Una escalera solo funciona si no hay nada en su camino. Aquí una piedra blanca (marcada) espera en el recorrido.
+
+  Cuando las piedras que huyen llegan hasta ella, se conectan y de pronto tienen muchas libertades. La escalera se rompe, y todas las piedras negras que perseguían quedan llenas de puntos débiles.
+
+  Antes de empezar una escalera, sigue su camino con la vista hasta el borde.
+
+[broken]
+ask: La piedra marcada de Blanco está en el camino de la escalera. ¿Debería Negro empezar la escalera?
+1: Sí
+2: No
+right: Correcto. Las piedras que huyen se conectarían con la piedra marcada y escaparían. Negro necesita otra idea.
+wrong: Sigue el zigzag hacia abajo a la derecha: va directo a la piedra marcada. Blanco conecta ahí y escapa.
+
+[far]
+ask: Ahora la piedra blanca marcada está en otro sitio. ¿Funciona la escalera esta vez?
+1: Sí
+2: No
+right: Sí. La piedra está lejos del camino de la escalera y no puede ayudar. La piedra de Blanco está atrapada.
+wrong: Sigue el zigzag hacia abajo hasta el borde derecho: la piedra marcada no está cerca. La escalera funciona.

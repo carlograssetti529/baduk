@@ -1,0 +1,54 @@
+title: Sente y gote
+about: En el final, quién juega después importa tanto como los puntos que da una jugada.
+
+[black-first]
+title: Una jugada que termina tu turno: gote
+text: La partida casi ha terminado. Solo queda abierta la primera línea entre los dos muros.
+
+  Negro entra con 1, Blanco bloquea con 2, y Negro tiene que conectar con 3, o la piedra 1 será capturada. Después le toca a Blanco jugar en otro sitio.
+
+  Negro hizo aquí la última jugada y perdió la iniciativa. Una secuencia así se llama gote.
+
+[white-first]
+title: El mismo sitio, al revés
+text: Si le toca a Blanco, Blanco juega las mismas tres jugadas desde el otro lado: 1, el bloqueo de Negro en 2 y la conexión en 3. Blanco termina en gote.
+
+[value]
+ask: Compara los dos resultados. ¿Cuántos puntos gana el jugador que consigue jugar aquí primero?
+1: Un punto
+2: Dos puntos
+3: Cuatro puntos
+right: Dos puntos. Cuando Negro juega primero, Negro conserva un punto más de territorio y Blanco tiene uno menos que cuando Blanco juega primero.
+wrong: Mira la primera línea. Donde Negro jugó primero, Negro tiene un punto vacío más y Blanco uno menos que en el otro resultado. En total son dos.
+
+[sente]
+title: Una jugada que exige respuesta: sente
+text: Aquí falta una piedra blanca. Negro juega las mismas jugadas 1 y 3, pero ahora el bloqueo de Blanco en 2 ha dejado un punto de corte detrás. Blanco tiene que defender con 4.
+
+  Esta vez la última jugada fue de Blanco, y Negro queda libre para jugar en otro sitio. Negro ganó los mismos puntos y conservó la iniciativa. Eso es sente.
+
+[which-first]
+ask: Quedan dos jugadas en el tablero, cada una de dos puntos. Una es sente para ti y la otra es gote. ¿Cuál juegas primero?
+1: La jugada sente
+2: La jugada gote
+3: Da igual
+right: La jugada sente. Tu rival tiene que responder, y después juegas también la gote. Te llevas las dos.
+wrong: Si empiezas por la jugada gote, tu rival se queda con la otra. Empieza por la sente: tu rival responde, y después juegas también la gote.
+
+[reverse]
+title: Quitarle al rival una jugada sente
+text: Esta es la posición en la que la primera línea era sente para Negro. Si Blanco llega primero, juega 1 y 3.
+
+  Blanco termina en gote. Pero además le ha quitado a Negro una jugada que podía jugar gratis. Esto se llama sente inverso, y vale aproximadamente el doble que una simple jugada gote del mismo tamaño.
+
+[order]
+title: El orden del final
+text: Primero, las jugadas que son sente para los dos jugadores. Quien llega primero gana puntos sin perder el turno.
+
+  Segundo, tus propias jugadas sente.
+
+  Tercero, las jugadas de sente inverso y las gote más grandes.
+
+  Por último, las gote pequeñas, de mayor a menor.
+
+  Antes de cada jugada del final, hazte dos preguntas: ¿cuántos puntos vale? y ¿quién juega después?

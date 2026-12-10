@@ -1,0 +1,50 @@
+title: La invasión temprana en 3-3
+about: La jugada que cambió la apertura cuando los motores superaron a las personas.
+
+[gap]
+title: La puerta abierta
+text: Una piedra en el punto 4-4 es rápida, y trabaja bien hacia los lados y el centro. Pero no es dueña de la esquina: el punto 3-3, en a, está abierto.
+
+  Durante generaciones se enseñó a los jugadores a dejar ese punto en paz durante la apertura. Se pensaba que invadir ahí tan pronto daba a Negro un muro demasiado fuerte.
+
+[invade]
+title: Blanco entra
+text: Entonces llegaron los motores. AlphaGo y los programas posteriores jugaron Blanco 1 una y otra vez, a menudo en las primeras jugadas de la partida, y siguieron ganando.
+
+  Hoy esta invasión es normal en todos los niveles. Para entender la apertura moderna tienes que entender esta esquina.
+
+[block]
+title: Bloquea, y extiende
+text: Negro no puede impedir que Blanco entre. Solo puede elegir un lado: el bloqueo en 2. Blanco se extiende por el otro lado con 3.
+
+  Blanco vivirá en la esquina. Negro consigue fuerza por fuera, mirando hacia el lado que eligió.
+
+[which-block]
+ask: Blanco ha invadido. Negro ya tiene una piedra en el lado de arriba (marcada). ¿Qué bloqueo es mejor, a o b?
+1: a
+2: b
+right: Sí, a. Ahora Blanco se extiende por el lado derecho, y el muro de Negro mira hacia la piedra marcada: muro y piedra trabajan juntos.
+wrong: Después de b, Blanco se extiende por arriba, directo hacia la piedra marcada, y estropea el lado que Negro quería. Bloquea en a, para que el muro mire hacia tu piedra.
+
+[trade]
+title: Qué consigue cada bando
+text: Blanco consigue la esquina: un grupo que vive enseguida, unos pocos puntos y, muy a menudo, también la siguiente jugada en otro sitio.
+
+  Negro consigue un muro. Cuánto vale depende de todo lo demás que hay en el tablero. Si mira hacia piedras negras, vale mucho. Si mira hacia piedras blancas fuertes, vale muy poco.
+
+  Los motores demostraron que los jugadores valoraban demasiado esos muros.
+
+[when]
+ask: ¿Cuándo es más atractiva para Blanco la invasión en 3-3?
+1: Cuando el muro que consigue Negro mirará hacia piedras blancas fuertes
+2: Cuando el muro que consigue Negro trabajará junto con otras piedras negras
+right: Correcto. Entonces el muro no tiene nada que atacar ni nada que construir, y Blanco se ha llevado la esquina gratis.
+wrong: Un muro que trabaja junto con otras piedras negras es justo lo que Negro quiere. Blanco invade con gusto cuando el muro mirará hacia fuerza blanca y servirá de poco.
+
+[explore]
+title: Explóralo con el motor
+text: A partir de aquí esta esquina tiene muchas continuaciones, y cuál es la mejor depende de todo el tablero. Nadie se las aprende todas de memoria, y no hace falta.
+
+  Coloca la posición en el tablero de análisis y deja que el motor piense. Mira sus sugerencias, después añade o mueve una piedra en un lado y observa cómo cambia su elección.
+
+  Así estudian hoy los profesionales esta esquina.

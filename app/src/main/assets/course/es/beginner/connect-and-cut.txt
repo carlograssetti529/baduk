@@ -1,0 +1,36 @@
+title: Conectar y cortar
+about: Las piedras unidas son fuertes. Las piedras separadas son débiles.
+
+[shapes]
+title: ¿Conectadas, o solo casi?
+text: A la izquierda, tres piedras negras forman una línea. Se tocan a lo largo de las líneas, así que son un grupo sólido.
+
+  A la derecha, dos piedras se tocan solo por una esquina. Todavía no están conectadas, pero casi: si Blanco juega en a, Negro juega en b, y al revés.
+
+[cutting-point]
+title: El punto de corte
+text: Ahora Blanco ha ocupado uno de los dos puntos. El otro, a, se ha convertido en un punto de corte.
+
+  Si Blanco juega también en a, las dos piedras negras quedan separadas para siempre. Si Negro juega ahí primero, quedan conectadas sin peligro.
+
+[connect]
+ask: Conecta tus dos piedras antes de que Blanco las separe.
+right: Conectadas. Las tres piedras son ahora un grupo, y Blanco ya no puede separarlas.
+wrong: Tus piedras todavía se pueden cortar. Juega en el punto que toca a las dos.
+hint: Hay un punto vacío al lado de las dos piedras negras.
+
+[cut]
+ask: Ahora al revés. Corta las dos piedras blancas.
+right: ¡Cortadas! Blanco tiene ahora dos piedras separadas, y cada una tiene que cuidarse sola.
+wrong: Blanco todavía puede conectar. Juega en el punto que toca a las dos piedras blancas.
+
+[find]
+ask: Las piedras de Negro parecen un muro, pero hay un hueco. Toca el punto donde Blanco puede cortar.
+right: Sí. Una piedra blanca ahí separa las tres piedras de la izquierda de las tres de la derecha.
+wrong: Busca el lugar donde las piedras negras se tocan solo por una esquina.
+
+[strong]
+title: Por qué importa
+text: Después de un corte, cada bando tiene dos grupos pequeños en lugar de uno grande. Cada grupo necesita sus propias libertades, así que los grupos pequeños caen pronto en atari.
+
+  Una buena regla para tus primeras partidas: mantén conectadas tus piedras y corta las de tu rival cuando puedas.

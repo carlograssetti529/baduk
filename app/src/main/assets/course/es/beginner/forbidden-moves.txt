@@ -1,0 +1,34 @@
+title: Jugadas prohibidas
+about: No puedes jugar donde tu piedra no podría respirar. Hay una excepción.
+
+[no-liberty]
+title: Un punto sin libertades
+text: Las piedras de Blanco rodean el punto a. Una piedra negra ahí no tendría ninguna libertad.
+
+  Esa jugada no está permitida. No puedes poner una piedra que sería capturada en el momento de jugarla.
+
+[corner]
+ask: ¿Puede Negro jugar en a en esta esquina?
+1: Sí
+2: No
+right: Correcto. Una piedra negra en a no tendría libertades y no capturaría nada. La jugada no está permitida.
+wrong: Mira los dos vecinos de a: los dos son blancos. Una piedra negra ahí no podría respirar, y no captura nada.
+
+[exception]
+title: La excepción: capturar
+text: Aquí el punto de la esquina también parece prohibido. Pero a las tres piedras blancas solo les queda esa libertad.
+
+  Negro 1 las captura. Las piedras capturadas salen del tablero, y la piedra de Negro vuelve a tener libertades. Una jugada que captura siempre está permitida.
+
+[inside]
+ask: El grupo de Blanco tiene un punto vacío dentro. Captura el grupo entero.
+right: ¡Cinco piedras capturadas! Como la jugada captura, está permitida, aunque el punto parecía prohibido.
+wrong: El grupo sigue ahí. Ya no tiene libertades por fuera, y solo queda el punto de dentro.
+hint: Juega dentro del grupo blanco.
+
+[white]
+ask: Volvamos al primer tablero. ¿Puede Blanco jugar en a?
+1: Sí
+2: No
+right: Correcto. Una piedra blanca ahí se une a las piedras blancas que la rodean, y juntas tienen muchas libertades por fuera.
+wrong: Para Blanco el punto es bueno: la nueva piedra se une a sus compañeras, y el grupo tiene muchas libertades por fuera.

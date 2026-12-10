@@ -1,0 +1,95 @@
+# The board, the stones, whose turn it is, and what the game is about.
+lesson the-board
+
+page lines
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# Four stones in the order they were played.
+page stones
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . 2 . . . 1 . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . 3 . . . 4 . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 3
+answer 1
+
+tap centre
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right E5
+
+# The learner's first own stone: on the star point at the top right.
+play place
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right G7
+
+# A finished game: Black has the left side (36 points), White the right (27).
+page aim
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+
+quiz more
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+options 3
+answer 1

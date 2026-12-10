@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the home screen (feature/home). The words of the lessons themselves are in assets/course. -->
+    <string name="home_learn_title">Aprende Go paso a paso</string>
+    <string name="home_choose_level">¿Por dónde quieres empezar? Todas las lecciones están abiertas y puedes cambiar de nivel cuando quieras.</string>
+    <string name="home_next_lesson">Siguiente lección</string>
+    <string name="home_start">Empezar</string>
+    <string name="home_continue">Continuar</string>
+    <string name="home_all_lessons">Todas las lecciones</string>
+    <string name="home_course_done">Has terminado todas las lecciones. ¡Enhorabuena! Sigue con tus propias partidas: escanea un tablero y estúdialo con el motor.</string>
+
+    <string name="home_analyse_title">Analiza una partida real</string>
+    <string name="home_analyse_text">Toma una foto de un tablero. El motor que lleva la aplicación lee las piedras, encuentra la mejor jugada y explica por qué. Todo funciona en tu teléfono, sin internet.</string>
+    <string name="home_open_board">Colocar las piedras a mano</string>
+</resources>

@@ -1,0 +1,33 @@
+title: Doble atari
+about: Ataca dos piedras con una sola jugada. Solo una de ellas puede salvarse.
+
+[idea]
+title: Un punto, dos víctimas
+text: Aquí cada piedra blanca tiene dos libertades. Mira el punto a: es una libertad de las dos piedras a la vez.
+
+[both]
+title: Atari a las dos
+text: Negro 1 quita una libertad a las dos piedras con una sola jugada. Ahora a cada una le queda una sola libertad.
+
+  Esto es un doble atari. Blanco puede salvar una piedra, pero no las dos.
+
+[do-it]
+ask: Juega el doble atari. Blanco salvará una piedra. Después captura la otra.
+right: Bien hecho. Un doble atari gana una piedra casi siempre.
+wrong: Esa jugada no gana ninguna piedra. Busca el punto que es una libertad de las dos piedras blancas, y después captura la piedra que Blanco deje atrás.
+wrong.c5: Eso es atari a una sola piedra. Blanco juega en el punto clave, y las dos piedras quedan conectadas y a salvo.
+wrong.e3: Eso es atari a una sola piedra. Blanco juega en el punto clave, y las dos piedras quedan conectadas y a salvo.
+hint: Las dos piedras blancas tocan el mismo punto vacío.
+
+[again]
+ask: Aquí Blanco tiene un grupo de dos piedras y una piedra suelta. Encuentra el doble atari y después captura lo que Blanco no salve.
+right: Exacto. Blanco salvó el grupo más grande, y tú te llevaste la otra piedra.
+wrong: Busca el punto vacío que toca tanto al grupo de dos piedras como a la piedra suelta. Tras la respuesta de Blanco, captura lo que siga en atari.
+wrong.c4: Atari, pero solo a las dos piedras. Blanco juega en el punto clave, lo conecta todo y escapa.
+wrong.e3: Atari, pero solo a la piedra suelta. Blanco juega en el punto clave, lo conecta todo y escapa.
+
+[tip]
+title: Mantén los ojos abiertos
+text: Busca un doble atari siempre que dos grupos de tu rival tengan pocas libertades y toquen el mismo punto vacío, como el del anillo.
+
+  Y mira tus propias piedras de la misma manera: si tu rival tiene un punto así, defiéndelo primero.

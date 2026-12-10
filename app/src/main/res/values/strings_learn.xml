@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the course's screens: the list of lessons (feature/learn) and a lesson (feature/lesson).
+        The words of the lessons themselves are not here but in assets/course (see docs/COURSE.md).
+    -->
+    <string name="learn_title">Lessons</string>
+    <string name="learn_your_level">Your level</string>
+    <!-- %1$d = lessons finished, %2$d = lessons of the level -->
+    <string name="learn_progress">%1$d of %2$d lessons done</string>
+    <!-- Read aloud for the check mark of a finished lesson. -->
+    <string name="learn_done">Done</string>
+    <!-- A small label on the lesson to take next. -->
+    <string name="learn_next">Next</string>
+    <string name="learn_unavailable">The lessons could not be opened.</string>
+
+    <!-- %1$d = the step on the screen, %2$d = steps of the lesson -->
+    <string name="lesson_step">Step %1$d of %2$d</string>
+    <string name="lesson_previous">Back</string>
+    <string name="lesson_next">Next</string>
+    <string name="lesson_finish">Finish</string>
+    <string name="lesson_hint">Hint</string>
+    <string name="lesson_try_again">Try again</string>
+    <string name="lesson_show_answer">Show the answer</string>
+    <string name="lesson_right">Right!</string>
+    <string name="lesson_wrong">Not quite</string>
+    <string name="lesson_you_play_black">You play Black. Tap the board to place your stone.</string>
+    <string name="lesson_you_play_white">You play White. Tap the board to place your stone.</string>
+    <string name="lesson_tap_board">Tap the board to answer.</string>
+    <string name="lesson_answer_play">The right move has a ring around it. Play it.</string>
+    <string name="lesson_answer_tap">The answer has a ring around it.</string>
+    <string name="lesson_not_allowed">The rules do not allow a stone there. Try another point.</string>
+    <string name="lesson_missing">This lesson could not be opened.</string>
+
+    <string name="lesson_complete">Lesson complete</string>
+    <!-- %1$s = the lesson's title -->
+    <string name="lesson_complete_text">You have finished “%1$s”.</string>
+    <!-- %1$s = the name of the level that comes next, for example "Intermediate" -->
+    <string name="lesson_level_complete">That was the last lesson of this level. Next comes: %1$s.</string>
+    <string name="lesson_course_complete">You have finished the whole course. Go on with your own games: scan a board and study it with the engine.</string>
+    <string name="lesson_next_lesson">Next lesson</string>
+    <string name="lesson_start_next">Start the next lesson</string>
+    <string name="lesson_all_lessons">All lessons</string>
+</resources>

@@ -1,0 +1,55 @@
+title: Estudia con el motor
+about: Así entrenan hoy los jugadores fuertes, con la herramienta que tienes en la mano.
+
+[why]
+title: Un maestro que siempre está ahí
+text: Hasta hace unos años, solo un maestro profesional podía decirte dónde se torció tu partida. Hoy los propios profesionales revisan sus partidas con un motor de go, porque es más fuerte que cualquier persona.
+
+  Baduk Lens lleva dentro un motor así. Funciona en tu teléfono y no necesita internet. Bien usado, es el camino más rápido para mejorar. Mal usado, solo te dice que perdiste.
+
+[routine]
+title: Una partida, una revisión
+text: Juega una partida seria, en un tablero o en línea.
+
+  Antes de preguntar al motor, piensa por tu cuenta: ¿dónde cambió la partida? ¿De qué jugada estabas menos seguro?
+
+  Después lleva esas posiciones a la aplicación. Haz una foto del tablero con «Escanear», o coloca las piedras a mano.
+
+  Compara tu jugada con las sugerencias del motor, y toca una sugerencia para ver el motivo y las jugadas que siguen.
+
+[numbers]
+title: Leer los números
+text: El motor muestra dos cosas para cada jugada: la probabilidad de ganar y la ventaja en puntos.
+
+  Fíjate en los puntos. Una jugada que pierde medio punto es, para cualquier persona, tan buena como la mejor. Una jugada que pierde tres puntos o más es un error de verdad, y merece la pena entenderlo.
+
+  Los números cambian un poco cada vez que el motor piensa. No saques conclusiones de los cambios pequeños.
+
+[small-difference]
+ask: Jugaste una jugada, y al motor le gusta otra 0,3 puntos más. ¿Qué deberías hacer?
+1: Aprenderte de memoria la jugada del motor
+2: Seguir adelante y buscar un error más grande
+right: Correcto. Una diferencia tan pequeña no significa nada en una partida entre personas. Aprovechas mejor tu tiempo con las jugadas que perdieron tres puntos o más.
+wrong: Una diferencia de 0,3 puntos es menor que la propia incertidumbre del motor. Dedica tu tiempo a las jugadas que perdieron tres puntos o más.
+
+[deeper]
+title: Cuándo dejarle pensar más
+text: Para la mayoría de las posiciones basta un vistazo rápido. Para una lucha complicada, o una posición de la que depende toda la partida, deja que el motor piense más con «Pensar más a fondo». También puedes subir «Visitas por posición» en los ajustes.
+
+  Más visitas dan una respuesta más estable. Rara vez cambian el veredicto sobre un error grande.
+
+[understand]
+title: Entiende, no copies
+text: La jugada del motor solo sirve si sabes por qué es mejor.
+
+  Juega su jugada en el tablero. Después juega la respuesta que esperabas, y mira cómo contesta el motor. Hazlo durante una o dos jugadas, y normalmente verás lo que se te escapó: un grupo débil, un punto de corte, una zona más grande en otro sitio.
+
+  Un error bien entendido vale más que veinte variantes del motor aprendidas de memoria.
+
+[habit]
+ask: ¿Qué hábito te hará mejorar más rápido?
+1: Revisar tus propias partidas y entender tus errores más grandes
+2: Memorizar las largas variantes que juega el motor
+3: Jugar muchas partidas sin mirar nunca atrás
+right: Sí. Tus propios errores te muestran exactamente qué necesitas aprender ahora. Entender tres de ellos después de cada partida es un plan de entrenamiento que funciona en todos los niveles.
+wrong: Las variantes que juega un motor son difíciles de recordar y rara vez se repiten. Lo que cambia tu próxima partida son tus propios errores más grandes, bien entendidos.

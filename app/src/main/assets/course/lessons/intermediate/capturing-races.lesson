@@ -1,0 +1,108 @@
+# Capturing races: count the liberties, fill the outside ones first.
+lesson capturing-races
+
+# White's six stones (C, D) have the liberties B3 B2 B1; Black's six (E, F) have G3 G2 G1.
+page race
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O X X . O O
+  X . O O X X . O O
+
+quiz who-first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O X X . O O
+  X . O O X X . O O
+options 3
+answer 1
+
+# Black fills the three liberties in any order; White answers G3, then G2.
+play win-it
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O X X . O O
+  X . O O X X . O O
+line B3 G3 B2 G2 B1
+line B3 G3 B1 G2 B2
+line B2 G3 B3 G2 B1
+line B2 G3 B1 G2 B3
+line B1 G3 B3 G2 B2
+line B1 G3 B2 G2 B3
+
+# One black liberty (G3) is gone already: two against three.
+quiz behind
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X O O O
+  X . O O X X . O O
+  X . O O X X . O O
+options 2
+answer 2
+
+# The point a (E2) is a liberty of both groups.
+page shared
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O a X . O O
+  X . O O X X . O O
+
+# The outside liberties in any order, the shared point last. Starting at the shared point loses.
+play outside-first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O a X . O O
+  X . O O X X . O O
+line B3 G3 B2 G2 B1 G1 a
+line B3 G3 B1 G2 B2 G1 a
+line B2 G3 B3 G2 B1 G1 a
+line B2 G3 B1 G2 B3 G1 a
+line B1 G3 B3 G2 B2 G1 a
+line B1 G3 B2 G2 B3 G1 a
+wrong a G3
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X O O O O O
+  X . O O X X . O O
+  X . O O X X . O O
+  X . O O X X . O O

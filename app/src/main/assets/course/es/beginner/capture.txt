@@ -1,0 +1,40 @@
+title: Capturar piedras
+about: Quita la última libertad y las piedras son tuyas.
+
+[atari]
+title: Una sola libertad: atari
+text: Negro ha quitado tres de las cuatro libertades de la piedra blanca. Solo queda una, en el anillo.
+
+  Una piedra o un grupo con una sola libertad está en atari: la siguiente jugada puede capturarlo.
+
+[taken]
+title: ¡Capturada!
+text: Negro 1 quita la última libertad. La piedra blanca queda capturada y sale del tablero.
+
+  Negro la guarda como prisionera. Al final de la partida cada prisionera vale un punto.
+
+[one]
+ask: Te toca. Captura la piedra blanca.
+right: ¡Capturada! Has ocupado su última libertad.
+wrong: La piedra blanca sigue ahí. Busca su último vecino vacío.
+hint: Tres de sus cuatro vecinos ya son negros.
+
+[edge]
+ask: En el borde una piedra tiene menos libertades. Captura esta.
+right: Sí. En el borde bastan tres piedras para capturar.
+wrong: Ahí no. A la piedra le queda una sola libertad, justo encima.
+
+[two]
+ask: Un grupo se captura de una vez. Captura las dos piedras blancas.
+right: Las dos piedras han salido. Un grupo vive y muere junto.
+wrong: Las dos piedras comparten sus libertades, y solo les queda una.
+
+[corner]
+ask: En la esquina es todavía más fácil. Captura la piedra blanca.
+right: En la esquina bastan dos piedras.
+wrong: La piedra de la esquina solo tiene dos vecinos, y uno ya es negro.
+
+[which]
+ask: Aquí hay tres piedras blancas. Toca la que está en atari.
+right: Sí, le queda una sola libertad. La próxima jugada negra puede capturarla.
+wrong: Cuenta las libertades de cada piedra blanca. La que está en atari tiene exactamente una.

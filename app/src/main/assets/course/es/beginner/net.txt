@@ -1,0 +1,35 @@
+title: La red
+about: A veces la mejor forma de capturar es no dar atari.
+
+[problem]
+title: Cuando la escalera no funciona
+text: Negro quiere capturar la piedra blanca del centro. Tiene dos libertades, así que Negro podría empezar una escalera.
+
+  Pero la piedra marcada de Blanco espera en el camino de la escalera, y cada atari solo ayuda a Blanco a huir hacia ella. Negro necesita otra cosa: el punto a.
+
+[net]
+title: Cierra la puerta desde lejos
+text: Negro 1 es la red. Ni siquiera toca la piedra blanca, y Blanco no está en atari.
+
+  Pero fíjate bien: las dos salidas están cubiertas.
+
+[trapped]
+title: Sin salida
+text: Si Blanco empuja con 2, Negro bloquea con 3. Si Blanco prueba entonces por el otro lado con 4, Negro 5 quita la última libertad. Tres piedras quedan capturadas.
+
+  Blanco no puede salir de la red. Así que, después de Negro 1, Blanco ni siquiera debería intentarlo.
+
+[catch]
+ask: Captura la piedra blanca con una red. Blanco intentará salir. Bloquea cada vez.
+right: ¡Atrapada! No hizo falta ninguna escalera: la red aguantó, y cada empujón solo le costó más piedras a Blanco.
+wrong: Por ahí Blanco se escapa. Empieza con la red y, cada vez que Blanco empuje, cierra la salida con un atari.
+wrong.d4: Un atari desde abajo. Blanco se extiende hacia un lado, y la escalera que sigue choca con la piedra marcada.
+wrong.e5: Un atari desde un lado. Blanco se extiende hacia abajo, y la escalera que sigue choca con la piedra marcada.
+wrong.inside: Eso es atari por el lado equivocado. Blanco sale al espacio abierto y tiene tres libertades.
+hint: No des atari. Juega a un paso de distancia, en diagonal.
+
+[when]
+title: ¿Escalera o red?
+text: Una escalera es rápida, pero necesita un camino libre hasta el borde. Una red funciona en el sitio, y una piedra lejana no puede romperla.
+
+  Cuando quieras capturar una piedra que tiene dos libertades, comprueba las dos. Si la red funciona, suele ser la mejor opción.

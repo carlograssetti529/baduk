@@ -1,0 +1,36 @@
+title: Tus primeras jugadas
+about: Por dónde empezar: primero las esquinas, después los lados y al final el centro.
+
+[nine-points]
+title: Nueve puntos, tres precios
+text: Cada muro negro de este tablero rodea nueve puntos. Cuenta las piedras que hicieron falta.
+
+  En la esquina (a) ayudan dos bordes del tablero: 6 piedras. En el lado (b) ayuda un borde: 9 piedras. En el centro (c) no ayuda nada: 12 piedras.
+
+[easiest]
+ask: ¿Dónde es más fácil hacer territorio?
+1: En las esquinas
+2: En los lados
+3: En el centro
+right: Correcto. En una esquina los bordes del tablero hacen la mitad del trabajo por ti.
+wrong: Vuelve a contar las piedras del tablero: 6 en la esquina, 9 en el lado, 12 en el centro.
+
+[order]
+title: Esquinas, después lados, después el centro
+text: Así suele empezar una partida en el tablero grande. Las cuatro primeras jugadas ocupan las cuatro esquinas.
+
+  Después los jugadores avanzan por los lados, con jugadas como a, b, c o d. El centro llega al final.
+
+  Fíjate en que las piedras están en la tercera y la cuarta línea. Más abajo se hace muy poco territorio, y más arriba queda espacio por debajo.
+
+[corner-move]
+ask: El tablero está vacío y te toca. Toca un buen punto para la primera piedra.
+right: Una buena primera jugada. Desde un punto de esquina como este, tu piedra mira hacia dos lados a la vez.
+wrong: Una partida no suele empezar ahí. Elige un punto en una de las esquinas, a tres o cuatro líneas de cada borde.
+hint: Los puntos marcados cerca de las esquinas son todos buenas primeras jugadas.
+
+[small-board]
+title: En el tablero pequeño
+text: El tablero de 9 por 9 es tan pequeño que esquinas, lados y centro están muy cerca, y la lucha empieza enseguida.
+
+  Cualquiera de los puntos con anillo es una buena primera jugada. Juega tus primeras partidas en este tablero: son cortas, y encontrarás una y otra vez todas las ideas de este nivel.

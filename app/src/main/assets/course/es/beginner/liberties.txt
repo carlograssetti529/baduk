@@ -1,0 +1,49 @@
+title: Libertades
+about: Toda piedra necesita puntos vacíos a su lado. Aprende a contarlos.
+
+[four]
+title: Espacio para respirar
+text: Mira los puntos vacíos que están justo al lado de la piedra, siguiendo las líneas. Se llaman libertades. Esta piedra tiene cuatro, señaladas con los anillos.
+
+  Los puntos en diagonal no cuentan. Solo son libertades los puntos a los que llevan las líneas.
+
+[edge]
+ask: Esta piedra está en el borde del tablero. ¿Cuántas libertades tiene?
+1: Dos
+2: Tres
+3: Cuatro
+right: Correcto. En el borde falta un lado, así que quedan tres libertades.
+wrong: Cuenta las líneas que van de la piedra a un punto vacío: izquierda, derecha y arriba.
+
+[corner]
+ask: ¿Y una piedra en la esquina?
+1: Dos
+2: Tres
+3: Cuatro
+right: Sí, solo dos. Las piedras de la esquina y del borde tienen menos espacio para respirar.
+wrong: De la esquina solo salen dos líneas.
+
+[group]
+title: Las piedras que se tocan comparten libertades
+text: Las piedras de un mismo color que se tocan a lo largo de una línea forman un grupo. Un grupo comparte sus libertades: estas dos piedras tienen seis entre las dos.
+
+  Las piedras de un grupo viven juntas y son capturadas juntas.
+
+[three]
+ask: ¿Cuántas libertades tiene este grupo de tres piedras?
+1: Seis
+2: Ocho
+3: Diez
+right: Ocho: tres arriba, tres abajo y una en cada extremo.
+wrong: Rodea el grupo y cuenta cada punto vacío que lo toca: tres arriba, tres abajo y uno en cada extremo.
+
+[taken]
+title: Tu rival te quita libertades
+text: Cuando tu rival pone una piedra en una de tus libertades, esa libertad desaparece.
+
+  Aquí Blanco ha quitado dos. A la piedra negra solo le quedan dos libertades, señaladas con los anillos.
+
+[fewest]
+ask: Aquí hay tres piedras negras. Toca la que tiene menos libertades.
+right: Sí. Blanco le ha quitado tres de sus cuatro libertades. Solo le queda una, así que esa piedra está en peligro.
+wrong: Cuenta los puntos vacíos al lado de cada piedra negra. Busca la que Blanco casi ha rodeado.

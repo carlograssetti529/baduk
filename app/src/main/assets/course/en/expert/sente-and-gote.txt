@@ -1,0 +1,54 @@
+title: Sente and gote
+about: In the endgame, who moves next matters as much as how many points a move makes.
+
+[black-first]
+title: A move that ends your turn: gote
+text: The game is almost over. Only the first line between the two walls is open.
+
+  Black pushes in with 1, White blocks with 2, and Black must connect with 3, or the stone at 1 is captured. Then it is White's turn to play elsewhere.
+
+  Black made the last move here and lost the initiative. Such a sequence is called gote.
+
+[white-first]
+title: The same place, the other way
+text: If it is White's turn, White plays the same three moves from the other side: 1, Black's block at 2, and the connection at 3. White ends in gote.
+
+[value]
+ask: Compare the two results. How many points better off is the player who gets to play here first?
+1: One point
+2: Two points
+3: Four points
+right: Two points. When Black plays first, Black keeps one more point of territory and White has one less than when White plays first.
+wrong: Look at the first line. Where Black played first, Black has one empty point more and White one less than in the other result. Together that makes two.
+
+[sente]
+title: A move that must be answered: sente
+text: Here one white stone is missing. Black plays the same moves 1 and 3, but now White's block at 2 has left a cutting point behind it. White has to defend with 4.
+
+  This time White made the last move, and Black is free to play elsewhere. Black gained the same points and kept the initiative. That is sente.
+
+[which-first]
+ask: Two moves are left on the board, each worth two points. One of them is sente for you, the other is gote. Which do you play first?
+1: The sente move
+2: The gote move
+3: It makes no difference
+right: The sente move. Your opponent has to answer it, and then you play the gote move as well. You get both.
+wrong: If you start with the gote move, your opponent takes the other one. Start with the sente move: it is answered, and then you play the gote move too.
+
+[reverse]
+title: Taking away a sente move
+text: This is the position where the first line was sente for Black. If White gets there first, White plays 1 and 3.
+
+  White ends in gote. But White has also taken away a move that Black could have played for free. This is called reverse sente, and it is worth about twice as much as a plain gote move of the same size.
+
+[order]
+title: The order of the endgame
+text: First, the moves that are sente for both players. Whoever gets there first gains without losing a turn.
+
+  Second, your own sente moves.
+
+  Third, reverse sente moves and the biggest gote moves.
+
+  Last, the small gote moves, the largest first.
+
+  Before every endgame move, ask yourself two questions: how many points is it, and who moves next?

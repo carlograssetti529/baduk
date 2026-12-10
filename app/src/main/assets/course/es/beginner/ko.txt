@@ -1,0 +1,38 @@
+title: Ko
+about: Una captura que podría repetirse sin fin, y la regla que lo impide.
+
+[shape]
+title: Una forma especial
+text: A la piedra blanca del centro le queda una libertad, en a. Negro puede capturarla.
+
+  Pero piensa en cómo quedará el tablero después.
+
+[capture]
+title: Negro captura
+text: Negro 1 captura la piedra blanca. Ahora la propia piedra de Negro tiene una sola libertad: el punto donde estaba la piedra blanca.
+
+  Blanco podría capturarla enseguida. Después Negro podría capturar otra vez, y Blanco otra vez: las mismas dos posiciones, sin fin.
+
+[rule]
+title: La regla del ko
+text: Esta forma se llama ko. La regla es sencilla: justo después de una captura de ko, el otro jugador no puede volver a capturar enseguida.
+
+  Blanco tiene que jugar antes una jugada en otro sitio. Después, si el ko sigue abierto, Blanco puede capturar en el anillo.
+
+[back]
+ask: Negro acaba de capturar en el ko y le toca a Blanco. ¿Puede Blanco volver a capturar en el anillo ahora mismo?
+1: Sí
+2: No, en esta jugada no
+right: Correcto. Blanco tiene que jugar primero en otro sitio. Después la captura vuelve a estar permitida.
+wrong: Enseguida no. Volver a capturar de inmediato repetiría la posición, y la regla del ko lo prohíbe.
+
+[take]
+ask: Empieza tú el ko: captura la piedra blanca.
+right: Capturada. Ahora Blanco tiene que jugar una vez en otro sitio antes de volver a capturar.
+wrong: A la piedra blanca del centro le queda una libertad. Juega ahí.
+
+[fill]
+title: Terminar el ko
+text: La lucha termina cuando un jugador rellena el ko. Negro 1 conecta aquí, y ya no se puede capturar nada.
+
+  Mientras un ko está abierto, los dos jugadores buscan en otros sitios jugadas que el rival tenga que responder. Las luchas de ko pueden decidir una partida. Por ahora basta con conocer la regla.

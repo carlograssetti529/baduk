@@ -1,0 +1,69 @@
+# Double atari: one move that leaves two groups with a single liberty each.
+lesson double-atari
+
+# D5 has the liberties C5 and E5; E4 has E3 and E5.
+page idea
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . . O a . . . .
+  . . . X O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page both
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . . O 1 . . . .
+  . . . X O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# White saves the upper stone, Black captures the lower one.
+play do-it
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . 2 O 1 . . . .
+  . . . X O X . . .
+  . . . . 3 . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong C5 E5
+wrong E3 E5
+
+# White saves the two stones, Black captures the single one.
+play again
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X . . . . .
+  . X O O 1 . . . .
+  . . 2 X O X . . .
+  . . . . 3 . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong C4 E5
+wrong E3 E5
+
+page tip
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . X X . . . . .
+  . X O O * . . . .
+  . . . X O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .

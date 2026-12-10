@@ -1,0 +1,40 @@
+title: Capturing stones
+about: Take away the last liberty and the stones are yours.
+
+[atari]
+title: One liberty left: atari
+text: Black has taken three of the white stone's four liberties. Only one is left, at the ring.
+
+  A stone or group with a single liberty is in atari: the next move can capture it.
+
+[taken]
+title: Captured!
+text: Black 1 takes the last liberty. The white stone is captured and comes off the board.
+
+  Black keeps it as a prisoner. At the end of the game every prisoner is worth one point.
+
+[one]
+ask: Your turn. Capture the white stone.
+right: Captured! You filled its last liberty.
+wrong: The white stone is still there. Find its last empty neighbour.
+hint: Three of its four neighbours are black already.
+
+[edge]
+ask: On the edge a stone has fewer liberties. Capture this one.
+right: Yes. On the edge three stones are enough to capture.
+wrong: Not there. The stone has a single liberty left, right above it.
+
+[two]
+ask: A group is captured all at once. Capture both white stones.
+right: Both stones are gone. A group lives and dies together.
+wrong: The two stones share their liberties, and they have just one left.
+
+[corner]
+ask: In the corner it is even easier. Capture the white stone.
+right: In the corner two stones are enough.
+wrong: The corner stone has only two neighbours, and one of them is black already.
+
+[which]
+ask: Here are three white stones. Tap the one that is in atari.
+right: Yes, it has one liberty left. The next black move can capture it.
+wrong: Count the liberties of each white stone. The one in atari has exactly one.

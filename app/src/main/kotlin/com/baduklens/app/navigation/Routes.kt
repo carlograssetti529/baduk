@@ -1,8 +1,19 @@
 package com.baduklens.app.navigation
 
+import com.baduklens.app.feature.lesson.LessonViewModel
+
 /** The names of the app's screens inside the navigation graph. */
 internal object Routes {
-    /** Home: the board and the engine's advice. */
+    /** The first screen: the learner's course, and the way to the analysis. */
+    const val HOME = "home"
+
+    /** The list of lessons, level by level. */
+    const val LEARN = "learn"
+
+    /** One lesson. Open it with [lesson]. */
+    const val LESSON = "lesson/{${LessonViewModel.LESSON_ID}}"
+
+    /** The board and the engine's advice. */
     const val ANALYSIS = "analysis"
 
     /** Camera, gallery, and checking what was read from the photo. */
@@ -12,4 +23,7 @@ internal object Routes {
 
     /** Version, licences, engine details. */
     const val ABOUT = "about"
+
+    /** The route of the lesson with this id (the ids are those of `assets/course/index.txt`). */
+    fun lesson(id: String): String = "lesson/$id"
 }

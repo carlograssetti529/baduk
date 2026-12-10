@@ -1,0 +1,38 @@
+title: Ko
+about: A capture that could repeat forever, and the rule that stops it.
+
+[shape]
+title: A special shape
+text: The white stone in the middle has one liberty left, at a. Black can capture it.
+
+  But think about what the board will look like afterwards.
+
+[capture]
+title: Black captures
+text: Black 1 captures the white stone. Now Black's own stone has just one liberty: the point where the white stone was.
+
+  White could capture it right back. Then Black could capture again, and White again: the same two positions, forever.
+
+[rule]
+title: The ko rule
+text: This shape is called ko. The rule is simple: right after a ko capture, the other player may not capture back at once.
+
+  White must first play one move somewhere else. After that, if the ko is still open, White may capture at the ring.
+
+[back]
+ask: Black has just captured in the ko, and it is White's turn. May White capture back at the ring right now?
+1: Yes
+2: No, not on this move
+right: Right. White has to play somewhere else first. After that the capture is allowed again.
+wrong: Not at once. Capturing back immediately would repeat the position, and the ko rule forbids that.
+
+[take]
+ask: Start the ko yourself: capture the white stone.
+right: Captured. White now has to play one move elsewhere before taking back.
+wrong: The white stone in the middle has one liberty left. Play there.
+
+[fill]
+title: Ending the ko
+text: The fight ends when one player fills the ko. Black 1 connects here, and nothing can be captured any more.
+
+  While a ko is open, both players look for moves elsewhere that the opponent has to answer. Ko fights can decide a game. For now it is enough to know the rule.

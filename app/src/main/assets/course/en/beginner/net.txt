@@ -1,0 +1,35 @@
+title: The net
+about: Sometimes the best way to capture is not to give atari at all.
+
+[problem]
+title: When the ladder does not work
+text: Black wants to capture the white stone in the middle. It has two liberties, so Black could start a ladder.
+
+  But White's marked stone waits on the ladder's path, and every atari only helps White to run towards it. Black needs something else: the point a.
+
+[net]
+title: Close the door from a distance
+text: Black 1 is the net. It does not even touch the white stone, and White is not in atari.
+
+  But look closely: both ways out are covered.
+
+[trapped]
+title: No way out
+text: If White pushes at 2, Black blocks at 3. If White then tries the other side with 4, Black 5 takes the last liberty. Three stones are captured.
+
+  White cannot get out of the net. So after Black 1, White should not even try.
+
+[catch]
+ask: Capture the white stone with a net. White will try to get out. Block every time.
+right: Caught! You never needed a ladder: the net held, and each push only cost White more stones.
+wrong: White slips out there. Start with the net, and each time White pushes, block the way out with an atari.
+wrong.d4: An atari from below. White extends to the side, and the ladder that follows runs into the marked stone.
+wrong.e5: An atari from the side. White extends downwards, and the ladder that follows runs into the marked stone.
+wrong.inside: That is atari from the wrong side. White pushes out into the open and has three liberties.
+hint: Do not give atari. Play one step away, on the diagonal.
+
+[when]
+title: Ladder or net?
+text: A ladder is fast, but it needs a clear path all the way to the edge. A net works on the spot, and a stone far away cannot break it.
+
+  When you want to capture a stone that has two liberties, check both. If the net works, it is usually the better choice.

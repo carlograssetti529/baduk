@@ -8,6 +8,10 @@ import com.baduklens.app.data.EngineController
 import com.baduklens.app.data.GameStore
 import com.baduklens.app.data.SettingsRepository
 import com.baduklens.app.data.SharedPhotoInbox
+import com.baduklens.app.data.course.AssetCourseFiles
+import com.baduklens.app.data.course.CourseRepository
+import com.baduklens.app.data.course.DataStoreProgressRepository
+import com.baduklens.app.data.course.ProgressRepository
 import com.baduklens.engine.AnalysisEngine
 import com.baduklens.engine.AnalysisEngines
 import com.baduklens.vision.BoardRecognizer
@@ -47,6 +51,12 @@ class AppContainer(context: Context) {
 
     /** Pictures other apps share with this app. */
     val sharedPhotos: SharedPhotoInbox = SharedPhotoInbox()
+
+    /** The lessons of the learning course. They are inside the APK (`assets/course`). */
+    val course: CourseRepository = CourseRepository(AssetCourseFiles(appContext.assets))
+
+    /** Which lessons the learner has finished, and the level they chose. */
+    val courseProgress: ProgressRepository = DataStoreProgressRepository(appContext)
 }
 
 /** For view-model factories: the [AppContainer] of the running app. */

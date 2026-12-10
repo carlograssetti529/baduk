@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
@@ -32,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.baduklens.app.R
 import com.baduklens.app.ui.components.BrandMark
 
-/** The bar at the top: logo, name, share and settings. [slim] saves height when the phone lies on its side. */
+/** The bar at the top: the way back, logo, name, share and settings. [slim] saves height when the phone lies on its side. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AnalysisTopBar(actions: AnalysisActions, slim: Boolean) {
@@ -44,6 +45,7 @@ internal fun AnalysisTopBar(actions: AnalysisActions, slim: Boolean) {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
             }
         },
+        navigationIcon = { BarButton(Icons.AutoMirrored.Filled.ArrowBack, R.string.back, actions.onBack) },
         actions = {
             BarButton(Icons.Filled.Share, R.string.analysis_share, actions.onShare)
             BarButton(Icons.Filled.Settings, R.string.analysis_settings, actions.onSettings)

@@ -1,0 +1,34 @@
+title: Forbidden moves
+about: You may not play where your stone could not breathe. There is one exception.
+
+[no-liberty]
+title: A point with no liberties
+text: White's stones surround the point a. A black stone there would have no liberty at all.
+
+  Such a move is not allowed. You cannot place a stone that would be captured the moment it is played.
+
+[corner]
+ask: May Black play at a in this corner?
+1: Yes
+2: No
+right: Correct. A black stone at a would have no liberties, and it would capture nothing. The move is not allowed.
+wrong: Look at the two neighbours of a: both are white. A black stone there could not breathe, and it captures nothing.
+
+[exception]
+title: The exception: capturing
+text: Here the point in the corner looks forbidden too. But the three white stones have only that one liberty left.
+
+  Black 1 captures them. The captured stones come off the board, and Black's stone has liberties again. A move that captures is always allowed.
+
+[inside]
+ask: White's group has one empty point inside. Capture the whole group.
+right: Five stones captured! Because the move captures, it is allowed, even though the point looked forbidden.
+wrong: The group is still there. All its outside liberties are gone, and only the point inside is left.
+hint: Play inside the white group.
+
+[white]
+ask: Back to the first board. May White play at a?
+1: Yes
+2: No
+right: Right. A white stone there joins the white stones around it, and together they have plenty of liberties on the outside.
+wrong: For White the point is fine: the new stone joins its friends, and the group has plenty of liberties on the outside.

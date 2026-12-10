@@ -1,0 +1,38 @@
+title: Thickness
+about: A strong wall is worth many points, but only if you use it the right way.
+
+[wall]
+title: What thickness is
+text: Black's five stones on the left form a wall. It has no weak point, and it faces the open top side and the centre. Such strength is called thickness.
+
+  White got solid territory along the edge in exchange. So Black's wall has to earn its points in another way, and both players have to play differently because it is there.
+
+[near-or-far]
+ask: It is White's move. White wants to keep the top side from becoming Black's. Which point is better, a or b?
+1: a
+2: b
+right: Yes, b. It approaches the corner far from the wall, where White has room to settle. A stone at a, right in front of the wall, would have no room for a base and would be attacked at once. Keep away from thickness.
+wrong: At a the white stone stands right in front of the wall. It has no room for a base, and Black attacks it at once. Keep away from thickness: b is the better point.
+
+[which-side]
+ask: White has played the marked stone instead, deep in front of the wall. Now it is Black's move. From which side should Black attack: a or b?
+1: a
+2: b
+right: Yes, a. It takes away White's room on the right, so the stone can only run towards the wall. At the same time it builds Black's top right corner.
+wrong: A stone at b stands in front of Black's own wall, where Black is strong already, and it lets White settle comfortably towards the right. Attack from a and drive the stone towards the wall.
+
+[drive]
+title: Drive stones towards your wall
+text: Black 1 takes away White's room on the right. The white stone has to run to the left, straight at the wall, and a group that runs along a wall gets neither territory nor eyes.
+
+  While White struggles, Black's stones on the right grow stronger with every move. This is how a wall earns its points: thickness is for attacking, not for fencing in territory.
+
+[rules]
+title: Four rules for thickness
+text: Keep away from your opponent's thickness.
+
+  Do not use your own thickness to make territory. A stone in front of your own wall is a wasted stone.
+
+  Drive your opponent's stones towards your wall, and build with the moves that chase them.
+
+  And check first: a wall with a cutting point is not thick. It is a target.

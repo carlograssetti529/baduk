@@ -1,0 +1,33 @@
+title: Double atari
+about: Attack two stones with one move. Only one of them can be saved.
+
+[idea]
+title: One point, two victims
+text: Each white stone here has two liberties. Look at the point a: it is a liberty of both stones at once.
+
+[both]
+title: Atari on both
+text: Black 1 takes a liberty from both stones with a single move. Now each of them has only one liberty left.
+
+  This is a double atari. White can save one stone, but not both.
+
+[do-it]
+ask: Play the double atari. White will save one stone. Then capture the other.
+right: Well done. A double atari wins a stone almost every time.
+wrong: That move does not win a stone. Find the point that is a liberty of both white stones, and then capture the stone White leaves behind.
+wrong.c5: That is atari on one stone only. White plays the key point, and both stones are connected and safe.
+wrong.e3: That is atari on one stone only. White plays the key point, and both stones are connected and safe.
+hint: Both white stones touch the same empty point.
+
+[again]
+ask: Here White has a group of two stones and a single stone. Find the double atari, then capture what White does not save.
+right: Exactly. White saved the bigger group, and you took the other stone.
+wrong: Look for the empty point that touches both the two-stone group and the single stone. After White's answer, capture what is still in atari.
+wrong.c4: Atari, but only on the two stones. White plays the key point, connects everything and escapes.
+wrong.e3: Atari, but only on the single stone. White plays the key point, connects everything and escapes.
+
+[tip]
+title: Keep your eyes open
+text: Look for a double atari whenever two of your opponent's groups are short of liberties and touch the same empty point, like the ring here.
+
+  And look at your own stones the same way: if your opponent has such a point, defend it first.

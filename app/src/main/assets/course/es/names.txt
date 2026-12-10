@@ -1,0 +1,24 @@
+# Los nombres de los niveles y capítulos del curso (su orden está en index.txt).
+
+level.beginner: Principiante
+level.beginner.about: ¿Empiezas ahora? Este es tu sitio. De tu primera piedra a tu primera partida completa.
+level.intermediate: Intermedio
+level.intermediate.about: Conoces las reglas y has jugado algunas partidas. Aprende las formas y los hábitos que ganan las luchas.
+level.expert: Experto
+level.expert.about: Para jugadores de club. Juzga todo el tablero, cuenta el final y usa bien tu fuerza.
+level.pro: Pro
+level.pro.about: Estudia como lo hacen hoy los profesionales: con el motor a tu lado y con las ideas que trajo al juego.
+
+chapter.first-steps: Primeros pasos
+chapter.working-together: Piedras que trabajan juntas
+chapter.special-rules: Reglas especiales
+chapter.life-and-death: Vida y muerte
+chapter.catching-stones: Atrapar piedras
+chapter.your-first-game: Tu primera partida
+chapter.living-shapes: Formas vivas
+chapter.fighting: La lucha
+chapter.opening: La apertura
+chapter.endgame: El final
+chapter.whole-board: Todo el tablero
+chapter.study: Cómo estudiar
+chapter.modern-opening: La apertura moderna

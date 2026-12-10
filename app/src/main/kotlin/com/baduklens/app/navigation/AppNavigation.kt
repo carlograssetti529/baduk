@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,6 +12,9 @@ import androidx.navigation.compose.rememberNavController
 import com.baduklens.app.data.SharedPhotoInbox
 import com.baduklens.app.feature.about.AboutScreen
 import com.baduklens.app.feature.analysis.AnalysisScreen
+import com.baduklens.app.feature.home.HomeScreen
+import com.baduklens.app.feature.learn.LearnScreen
+import com.baduklens.app.feature.lesson.LessonScreen
 import com.baduklens.app.feature.scan.ScanScreen
 import com.baduklens.app.feature.settings.SettingsScreen
 
@@ -28,16 +32,33 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
         if (sharedPhoto != null) navController.open(Routes.SCAN)
     }
 
-    NavHost(navController = navController, startDestination = Routes.ANALYSIS) {
+    NavHost(navController = navController, startDestination = Routes.HOME) {
+        composable(Routes.HOME) {
+            HomeScreen(
+                onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
+                onLearn = { navController.open(Routes.LEARN) },
+                onScan = { navController.open(Routes.SCAN) },
+                onBoard = { navController.open(Routes.ANALYSIS) },
+                onSettings = { navController.open(Routes.SETTINGS) },
+            )
+        }
+        courseScreens(navController)
         composable(Routes.ANALYSIS) {
             AnalysisScreen(
+                onBack = { navController.goBack() },
                 onScan = { navController.open(Routes.SCAN) },
                 onSettings = { navController.open(Routes.SETTINGS) },
             )
         }
         composable(Routes.SCAN) {
             ScanScreen(
-                onFinished = { navController.popBackStack(Routes.ANALYSIS, inclusive = false) },
+                // The position that was read is shown on the analysis screen, whichever screen the camera was opened from.
+                onFinished = {
+                    navController.navigate(Routes.ANALYSIS) {
+                        popUpTo(Routes.SCAN) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
                 onBack = { navController.goBack() },
             )
         }
@@ -50,6 +71,31 @@ fun AppNavigation(sharedPhotos: SharedPhotoInbox) {
         composable(Routes.ABOUT) {
             AboutScreen(onBack = { navController.goBack() })
         }
+    }
+}
+
+/** The list of lessons and a lesson. */
+private fun NavGraphBuilder.courseScreens(navController: NavHostController) {
+    composable(Routes.LEARN) {
+        LearnScreen(
+            onBack = { navController.goBack() },
+            onOpenLesson = { id -> navController.open(Routes.lesson(id)) },
+        )
+    }
+    composable(Routes.LESSON) {
+        LessonScreen(
+            onBack = { navController.goBack() },
+            // The next lesson takes the place of the finished one: "back" leads to where the learner came from.
+            onOpenLesson = { id ->
+                navController.navigate(Routes.lesson(id)) { popUpTo(Routes.LESSON) { inclusive = true } }
+            },
+            onAllLessons = {
+                navController.navigate(Routes.LEARN) {
+                    popUpTo(Routes.HOME)
+                    launchSingleTop = true
+                }
+            },
+        )
     }
 }
 

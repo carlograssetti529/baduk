@@ -1,0 +1,47 @@
+title: Principios de la apertura
+about: Después de las esquinas: cierres, aproximaciones, una base en el lado y la línea correcta para jugar.
+
+[enclosure]
+title: Cierra la esquina
+text: Una sola piedra reclama una esquina, pero todavía no es su dueña. Negro 1 la asegura. Esto se llama un cierre de esquina.
+
+  Las dos piedras sujetan la esquina con firmeza y miran hacia los dos lados. Un cierre es una de las jugadas más grandes cuando las esquinas ya están ocupadas.
+
+[approach]
+title: O llega tú primero
+text: Si Negro no cierra, Blanco juega justo en ese mismo punto. Esto se llama una aproximación.
+
+  Ahora la esquina está repartida, y empieza una lucha por ella. Por eso cerrar tu propia esquina y aproximarte a la de tu rival valen más o menos lo mismo, y las dos cosas van antes que las jugadas en los lados.
+
+[enclose]
+ask: Juega Negro. Asegura la esquina con un cierre.
+right: Un buen cierre. Hay varios, un poco más cerca o más lejos, bajos o altos, y los profesionales los juegan todos.
+wrong: Eso no cierra la esquina. Un cierre está a dos o tres líneas de tu piedra a lo largo del lado de arriba, en la tercera o la cuarta línea.
+hint: Juega hacia el lado de arriba, que está abierto, en la tercera línea.
+
+[base]
+title: Una base en el lado
+text: Una piedra sola en el lado es débil: tu rival puede apretarla desde las dos direcciones.
+
+  Negro 1, a dos espacios y en la tercera línea, lo cambia todo. Es muy difícil cortar las dos piedras, y entre ellas y el borde hay sitio para hacer ojos. Esto se llama hacer una base.
+
+[line]
+ask: Es la apertura y este lado está vacío. Uno de los tres puntos es demasiado bajo para merecer una jugada. ¿Cuál?
+1: a
+2: b
+3: c
+right: Correcto, a está en la segunda línea: casi no hace territorio y no tiene influencia. La tercera línea (b) es la línea del territorio, segura y sólida. La cuarta línea (c) es la línea de la influencia: mira hacia el centro, pero el rival puede colarse por debajo. Las buenas aperturas combinan las dos.
+wrong: Cuenta las líneas desde el borde. La tercera es la línea del territorio y la cuarta, la de la influencia. Uno de los puntos está más abajo que las dos.
+
+[urgent]
+title: Lo urgente antes que lo grande
+text: Las esquinas vacías, los cierres, las aproximaciones y las extensiones por los lados son las jugadas grandes de la apertura.
+
+  Pero antes de ocupar un punto grande, mira los grupos que hay en el tablero. Un grupo sin base, tuyo o de tu rival, es urgente. Salvarlo, o atacarlo, va antes que cualquier punto grande.
+
+[priorities]
+ask: Tu rival acaba de quitarle la base a tu grupo del lado. Una esquina del tablero sigue vacía. ¿Qué juegas?
+1: La esquina vacía
+2: Una jugada que ayude a tu grupo débil
+right: Sí. A un grupo débil lo perseguirán por todo el tablero, y cada jugada de esa persecución ayuda a tu rival. Ocúpate primero de él. La esquina puede esperar.
+wrong: La esquina es grande, pero tu grupo es urgente. Si lo persiguen por todo el tablero, tu rival gana más de lo que vale la esquina.

@@ -1,0 +1,98 @@
+# The ladder: a chain of ataris that drives a stone to the edge of the board.
+lesson ladder
+
+page shape
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O a . . . .
+  . . X b . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# Nine moves of the ladder: Black's odd moves are all ataris.
+page zigzag
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O 1 . . . .
+  . . X 2 4 5 . . .
+  . . . 3 6 8 9 . .
+  . . . . 7 . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# The ladder has reached the edge: Black 1 captures ten stones.
+page end
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O X . . . .
+  . . X O O X . . .
+  . . . X O O X . .
+  . . . . X O O X .
+  . . . . . X O O X
+  . . . . . . X O 1
+
+# The learner plays three ataris. An atari from the other side lets White out.
+play start
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O 1 . . . .
+  . . X 2 4 5 . . .
+  . . . 3 . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong D5 E6
+wrong 1 2 E5 D4 =wrong-side
+wrong 1 2 3 4 E4 F5 =wrong-side
+
+# A white stone on the path (G3) breaks the ladder.
+page breaker
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O . . . . .
+  . . X . . . . . .
+  . . . . . . . . .
+  . . . . . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+quiz broken
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . . .
+  . . X O . . . . .
+  . . X . . . . . .
+  . . . . . . . . .
+  . . . . . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 2
+answer 2
+
+# The white stone at H7 is nowhere near the path: the ladder works.
+quiz far
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X . . . W .
+  . . X O . . . . .
+  . . X . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 2
+answer 1

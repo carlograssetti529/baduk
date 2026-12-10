@@ -1,0 +1,37 @@
+title: Dos ojos
+about: El secreto de los grupos que nunca pueden ser capturados.
+
+[one-eye]
+title: Un ojo
+text: Un punto vacío rodeado por tus propias piedras se llama ojo. El grupo de Negro en la esquina tiene un ojo, en a.
+
+  Normalmente Blanco no puede jugar dentro de un ojo. Pero aquí Blanco ha ocupado todas las libertades exteriores del grupo, así que una piedra blanca en a captura las tres piedras. Un ojo no basta.
+
+[two]
+title: Dos ojos viven para siempre
+text: Este grupo negro tiene dos ojos, a y b. Blanco no puede jugar en ninguno: una piedra en a no tendría libertades y no capturaría nada, porque al grupo todavía le queda b. Lo mismo pasa al revés.
+
+  Un grupo con dos ojos separados nunca puede ser capturado. Está vivo.
+
+[alive]
+ask: Dos grupos negros están rodeados por Blanco. Toca una piedra del grupo que está vivo.
+right: Sí. Ese grupo tiene dos ojos separados. El grupo de la izquierda solo tiene uno, así que Blanco puede capturarlo.
+wrong: Cuenta los ojos. Ese grupo tiene un solo ojo, así que Blanco puede jugar ahí y capturarlo.
+
+[make]
+ask: Tu grupo tiene tres puntos vacíos en fila. Juega la única jugada que hace dos ojos.
+right: ¡Dos ojos! La piedra del medio divide el espacio en dos ojos separados. Tu grupo está vivo.
+wrong: Ahora Blanco ocupa el punto del medio, y ya no puedes hacer dos ojos. El medio de los tres es el punto clave.
+hint: Divide el espacio vacío en dos partes.
+
+[kill]
+ask: Ahora los tres puntos son de Blanco. Impide que Blanco haga dos ojos.
+right: Exacto. Con tu piedra en el punto del medio, Blanco ya no puede hacer dos ojos. El grupo está muerto.
+wrong: Blanco responde en el punto del medio, captura tu piedra y tiene dos ojos. Ocupa tú el medio.
+hint: Es el mismo punto de antes: el del medio.
+
+[summary]
+title: Vida y muerte
+text: Un grupo con dos ojos está vivo. Un grupo que no puede hacer dos ojos está muerto, aunque siga en el tablero.
+
+  Cuando tu grupo esté rodeado, busca espacio para hacer dos ojos. Cuando rodees un grupo, busca el punto que le quita el segundo ojo. Muy a menudo los dos jugadores quieren el mismo punto.

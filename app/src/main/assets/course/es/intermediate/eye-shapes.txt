@@ -1,0 +1,51 @@
+title: El punto vital
+about: Tres, cuatro o cinco puntos vacíos dentro de un grupo: qué formas viven, cuáles mueren y dónde hay que jugar.
+
+[recap]
+title: Un punto decide
+text: Conoces esta forma del nivel Principiante: tres puntos vacíos en fila. Si Negro juega en el punto del medio, a, el grupo tiene dos ojos. Si Blanco juega ahí primero, el grupo ya nunca podrá hacer dos.
+
+  Casi todas las formas de ojo tienen un punto así. Se llama el punto vital.
+
+  En esta lección aprendes de memoria las formas más comunes. Los jugadores fuertes no las calculan cada vez. Simplemente las conocen.
+
+[live-bent]
+ask: Otra vez tres puntos, pero doblados en la esquina. Juega Negro: haz dos ojos.
+right: Dos ojos. También en el tres doblado el punto vital es el del medio. Aquí es el propio punto de la esquina.
+wrong: Ahora Blanco ocupa el punto de la esquina, y solo queda un ojo. El punto del medio de los tres es el vital.
+hint: ¿Cuál de los tres puntos toca a los otros dos?
+
+[kill-bent]
+ask: La misma forma, pero ahora es de Blanco. Juega Negro: mata el grupo.
+right: Muerto. Intente lo que intente Blanco, solo hay sitio para un ojo.
+wrong: Blanco ocupa el punto del medio, captura tu piedra y tiene dos ojos.
+hint: El punto vital es el mismo para los dos jugadores.
+
+[straight-four]
+title: Cuatro en fila está vivo
+text: Cuatro puntos en fila tienen dos puntos centrales, a y b. Si Blanco juega en a, Negro responde en b. Si Blanco juega en b, Negro responde en a. En los dos casos Negro consigue dos ojos.
+
+  Así que este grupo está vivo tal como está. Negro no necesita añadir una jugada, y no debería gastarla.
+
+[square-four]
+ask: Otra vez cuatro puntos, pero en cuadrado. Juega Negro. ¿Puede Negro hacer todavía dos ojos?
+1: Sí
+2: No
+right: Correcto. Ocupe Negro el punto que ocupe, quedan tres puntos en forma doblada, y Blanco juega en el del medio. El cuatro en cuadrado está muerto tal como está.
+wrong: Pruébalo: ocupe Negro el punto que ocupe, quedan tres puntos en forma doblada, y Blanco juega en el del medio.
+
+[kill-five]
+ask: Cinco puntos: un cuadrado con un punto más. Juega Negro: encuentra la única jugada que mata.
+right: Ese es el punto vital: toca a tres de los otros cuatro puntos. Blanco ya no puede dividir el espacio en dos ojos.
+wrong: Blanco responde en el punto vital y vive. Busca el punto que toca a más puntos vacíos.
+hint: Uno de los cinco puntos tiene tres vecinos vacíos.
+
+[summary]
+title: Apréndelas de memoria
+text: Tres puntos, en fila o doblados: decide el punto del medio. Quien juega ahí primero, gana.
+
+  Cuatro en fila: vivo. Cuatro en cuadrado: muerto.
+
+  Cinco puntos, el cuadrado con un punto más: mata el punto central, como muestra el anillo.
+
+  Cuando veas una de estas formas en tu propia partida, sabrás la respuesta al instante y podrás dedicar tu tiempo de reflexión a otra cosa.

@@ -1,0 +1,45 @@
+title: Atari: atacar y escapar
+about: Qué hacer cuando a una piedra solo le queda una libertad.
+
+[danger]
+title: Tus piedras también pueden estar en atari
+text: Ahora es la piedra de Negro la que tiene una sola libertad, en el anillo. Si Blanco juega ahí, la captura.
+
+  Cuando una de tus piedras está en atari, tienes que decidir enseguida: salvarla o dejarla.
+
+[extend]
+title: Escapa añadiendo una piedra
+text: Negro 1 añade una piedra junto a la que está en peligro. Ahora las dos forman un grupo, y el grupo tiene tres libertades.
+
+  Esto se llama extender. Es la forma más común de escapar.
+
+[save]
+ask: Blanco acaba de poner tu piedra en atari. ¡Sálvala!
+right: A salvo por ahora: tus dos piedras tienen tres libertades.
+wrong: Tu piedra sigue con una sola libertad y Blanco puede capturarla. Añade una piedra en esa última libertad.
+hint: Juega en la última libertad de la piedra.
+
+[attacker]
+ask: Tu piedra está otra vez en atari. Pero fíjate bien en las piedras blancas que la rodean. ¿Cuál es la mejor jugada?
+right: ¡Excelente! Has capturado a una de las atacantes y tu piedra vuelve a tener espacio. Capturar suele ser la mejor forma de escapar.
+wrong: Eso no ayuda a tu piedra. Una de las piedras blancas que la rodean está ella misma en atari.
+wrong.e4: Eso salva tu piedra, pero hay algo mejor: una de las piedras blancas está ella misma en atari. ¡Captúrala!
+hint: Cuenta las libertades de la piedra blanca de la derecha.
+
+[give]
+ask: Ahora atacas tú. Pon la piedra blanca en atari.
+right: ¡Atari! A la piedra blanca le queda una libertad. Blanco tiene que responder o la pierde.
+wrong: La piedra blanca todavía tiene dos libertades. Juega en una de ellas.
+
+[edge]
+title: Huir no siempre funciona
+text: La piedra blanca del borde está en atari e intenta huir con 1. Negro simplemente vuelve a dar atari con 2. Blanco sigue huyendo con 3, 5 y 7, Negro lo sigue con 4 y 6, y Negro 8 captura cinco piedras en lugar de una.
+
+  En el borde no hay adónde ir. Cuando una piedra no puede escapar, déjala y juega en otro sitio.
+
+[run]
+ask: La piedra blanca del borde está en atari. ¿Qué debería hacer Blanco?
+1: Huir por el borde
+2: Dejar la piedra y jugar en otro sitio
+right: Correcto. Huir por el borde solo hace más grande la pérdida. Entrega esa piedra y usa tu jugada en otro sitio.
+wrong: Mira otra vez el último tablero: cada paso por el borde recibe un nuevo atari, y al final Blanco lo pierde todo.

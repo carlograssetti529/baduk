@@ -1,0 +1,50 @@
+title: The ladder
+about: Chase a stone in a zigzag until it has nowhere left to run.
+
+[shape]
+title: Two liberties, two choices
+text: White's stone has two liberties, a and b. Black wants to capture it and can give atari from either side.
+
+  Only one side is right. The secret is to push the stone towards your own stones, never out into the open.
+
+[zigzag]
+title: Atari, atari, atari
+text: Black 1 is atari. White runs with 2, but Black 3 is atari again. White 4, Black 5: atari again.
+
+  White keeps running in a zigzag, like the steps of a ladder, and never gets more than one liberty. Each black move is an atari on the side where White would otherwise get out.
+
+[end]
+title: The end of the ladder
+text: At the edge of the board White has nowhere left to run. Black 1 captures ten stones.
+
+  So if your stone is caught in a ladder that works, do not run. Every step you add is one more stone lost.
+
+[start]
+ask: Start the ladder yourself. Give atari from the right side, and keep chasing.
+right: Perfect. You have the rhythm: every move is an atari, and White never gets a second liberty.
+wrong: That lets White out. Every move of a ladder must be an atari.
+wrong.d5: Atari, but from the wrong side. White extends towards the open board and suddenly has three liberties.
+wrong.wrong-side: Atari, but from the wrong side. White extends and has three liberties. The ladder is over.
+hint: Give atari on the side where White would escape into the open.
+
+[breaker]
+title: The ladder breaker
+text: A ladder only works if nothing is in its way. Here a white stone (marked) waits on the path.
+
+  When the running stones reach it, they connect and suddenly have plenty of liberties. The ladder is broken, and all Black's chasing stones are left full of weak points.
+
+  Before you start a ladder, follow its path with your eyes all the way to the edge.
+
+[broken]
+ask: White's marked stone stands on the path of the ladder. Should Black start the ladder?
+1: Yes
+2: No
+right: Right. The running stones would connect to the marked stone and escape. Black needs another idea here.
+wrong: Follow the zigzag down to the right: it runs straight into the marked stone. White connects there and escapes.
+
+[far]
+ask: Now the marked white stone is somewhere else. Does the ladder work this time?
+1: Yes
+2: No
+right: Yes. The stone is far from the ladder's path and cannot help. White's stone is caught.
+wrong: Follow the zigzag down to the right edge: the marked stone is nowhere near it. The ladder works.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts of the home screen (feature/home). The words of the lessons themselves are in assets/course. -->
+    <string name="home_learn_title">Learn Go step by step</string>
+    <string name="home_choose_level">Where do you want to start? Every lesson stays open, and you can change your level at any time.</string>
+    <string name="home_next_lesson">Next lesson</string>
+    <string name="home_start">Start</string>
+    <string name="home_continue">Continue</string>
+    <string name="home_all_lessons">All lessons</string>
+    <string name="home_course_done">You have finished every lesson. Well done! Go on with your own games: scan a board and study it with the engine.</string>
+
+    <string name="home_analyse_title">Analyse a real game</string>
+    <string name="home_analyse_text">Take a photo of a board. The engine inside the app reads the stones, finds the best move and explains why. Everything works on your phone, without the internet.</string>
+    <string name="home_open_board">Set up a board by hand</string>
+</resources>

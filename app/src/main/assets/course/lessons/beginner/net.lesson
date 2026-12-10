@@ -1,0 +1,67 @@
+# The net: a move that closes both ways out without giving atari.
+lesson net
+
+# The marked white stone (G3) breaks every ladder, so Black needs the point a.
+page problem
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O . . . . .
+  . . X . a . . . .
+  . . . . . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page net
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O . . . . .
+  . . X . 1 . . . .
+  . . . . . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# White pushes at 2 and 4, Black blocks at 3 and captures with 5.
+page trapped
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O 2 3 . . .
+  . . X 4 1 . . . .
+  . . . 5 . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+play catch
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O 2 3 . . .
+  . . X 4 1 . . . .
+  . . . 5 . . W . .
+  . . . . . . . . .
+  . . . . . . . . .
+wrong D4 E5
+wrong E5 D4
+wrong 1 2 D4 F5 =inside
+
+page when
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X X . . . .
+  . . X O . . . . .
+  . . X . 1 . . . .
+  . . . . . . W . .
+  . . . . . . . . .
+  . . . . . . . . .

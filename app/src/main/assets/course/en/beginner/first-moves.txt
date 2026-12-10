@@ -1,0 +1,36 @@
+title: Your first moves
+about: Where to start: corners first, then the sides, then the centre.
+
+[nine-points]
+title: Nine points, three prices
+text: Each black wall on this board surrounds nine points. Count the stones it took.
+
+  In the corner (a) two edges of the board help: 6 stones. On the side (b) one edge helps: 9 stones. In the centre (c) nothing helps: 12 stones.
+
+[easiest]
+ask: Where is it easiest to make territory?
+1: In the corners
+2: On the sides
+3: In the centre
+right: Right. In a corner the edges of the board do half of the work for you.
+wrong: Count the stones on the board again: 6 in the corner, 9 on the side, 12 in the centre.
+
+[order]
+title: Corners, then sides, then the centre
+text: This is how a game on the full-size board usually begins. The first four moves take the four corners.
+
+  After that the players move out along the sides, with moves like a, b, c or d. The centre comes last.
+
+  Notice that the stones stand on the third and fourth lines. Lower than that makes too little territory, and higher leaves room underneath.
+
+[corner-move]
+ask: The board is empty and it is your move. Tap a good point for the first stone.
+right: A fine first move. From a corner point like this, your stone looks at two sides at once.
+wrong: That is not where a game usually starts. Choose a point in one of the corners, three or four lines in from each edge.
+hint: The dots near the corners are all good first moves.
+
+[small-board]
+title: On the small board
+text: The 9 by 9 board is so small that corners, sides and centre are all close together, and the fight starts at once.
+
+  Any of the ringed points is a good first move. Play your first games on this board: they are short, and you will meet every idea of this level again and again.

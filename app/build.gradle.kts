@@ -88,9 +88,11 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 }
 
-// TranslationsTest reads the text files, the list of licences and this file as they are in the source folder.
-// Gradle has to know that, or it would not run the tests again after only a translation changed.
+// TranslationsTest reads the text files, the list of licences and this file as they are in the source folder,
+// and CourseContentTest reads the course. Gradle has to know that, or it would not run the tests again after
+// only a translation or a lesson changed.
 tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets/course").withPropertyName("course").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("src/main/res").withPropertyName("textFiles").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file("src/main/assets/licenses/index.json").withPropertyName("licenceList").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file("build.gradle.kts").withPropertyName("buildScript").withPathSensitivity(PathSensitivity.RELATIVE)

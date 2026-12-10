@@ -25,6 +25,8 @@ data class BoardDecorations(
     val marked: Set<Point> = emptySet(),
     /** Points that get a ring so that the user looks at them (for example stones a photo did not show clearly). */
     val attention: Set<Point> = emptySet(),
+    /** Letters on empty points, the way Go books name points: "a", "b" ... Used by the lessons. */
+    val letters: Map<Point, String> = emptyMap(),
     /** Letters and numbers around the board. */
     val showCoordinates: Boolean = true,
 )
@@ -42,5 +44,8 @@ data class SuggestionMark(
     val isBest: Boolean = false,
 )
 
-/** One stone of a previewed line of play. [number] is its place in the line, starting at 1. */
-data class VariationStone(val point: Point, val stone: Stone, val number: Int)
+/**
+ * One stone of a previewed line of play. [number] is its place in the line, starting at 1.
+ * [faint] draws it like a captured stone: it was played, and taken off the board later in the line.
+ */
+data class VariationStone(val point: Point, val stone: Stone, val number: Int, val faint: Boolean = false)

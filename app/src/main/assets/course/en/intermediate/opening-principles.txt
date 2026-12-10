@@ -1,0 +1,47 @@
+title: Opening principles
+about: After the corners: enclosures, approaches, a base on the side, and the right line to play on.
+
+[enclosure]
+title: Close the corner
+text: A single stone claims a corner, but it does not own it yet. Black 1 makes it secure. This is called an enclosure.
+
+  The two stones hold the corner firmly and look out along both sides. An enclosure is one of the biggest moves once the corners are taken.
+
+[approach]
+title: Or get there first
+text: If Black does not enclose, White plays on the very same point. This is called an approach.
+
+  Now the corner is shared, and a fight over it begins. That is why enclosing your own corner and approaching your opponent's are worth about the same, and both come before moves on the sides.
+
+[enclose]
+ask: Black to play. Make the corner secure with an enclosure.
+right: A good enclosure. There are several, a little closer or wider, low or high, and all of them are played by professionals.
+wrong: That does not close the corner. An enclosure stands two or three lines along the top from your stone, on the third or fourth line.
+hint: Play towards the open top side, on the third line.
+
+[base]
+title: A base on the side
+text: A stone alone on the side is weak: your opponent can squeeze it from both directions.
+
+  Black 1, two spaces away on the third line, changes that. The two stones can hardly be cut apart, and there is room for eyes between them and the edge. This is called making a base.
+
+[line]
+ask: It is the opening and this side is empty. One of the three points is too low to be worth a move. Which one?
+1: a
+2: b
+3: c
+right: Right, a is on the second line: it makes almost no territory and has no influence. The third line (b) is the line of territory, safe and solid. The fourth line (c) is the line of influence: it reaches towards the centre, but can be undercut. Good openings mix the two.
+wrong: Count the lines from the edge. The third line is the line of territory and the fourth the line of influence. One of the points is lower than both.
+
+[urgent]
+title: Urgent before big
+text: Empty corners, enclosures, approaches and extensions along the sides are the big moves of the opening.
+
+  But before you take a big point, look at the groups on the board. A group without a base, yours or your opponent's, is urgent. Saving it, or attacking it, comes before any big point.
+
+[priorities]
+ask: Your opponent has just taken away the base of your group on the side. One corner of the board is still empty. What do you play?
+1: The empty corner
+2: A move that helps your weak group
+right: Yes. A weak group will be chased across the board, and every move of that chase helps your opponent. Look after it first. The corner can wait.
+wrong: The corner is big, but your group is urgent. If it is chased across the board, your opponent gains more than the corner is worth.

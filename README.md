@@ -1,12 +1,21 @@
 # Baduk Lens
 
-An Android app for baduk (Go). Point the camera at a board; the app reads the position and shows
-the best move - and explains why it is the best.
+An Android app for baduk (Go). It teaches the game in lessons, from the first stone to studying
+with an engine - and it reads a real board through the camera, shows the best move and explains
+why it is the best.
 
 **Everything runs on the phone.** The Go engine (KataGo) and its neural networks are inside the
 app. Nothing is sent anywhere: the app does not even ask for the internet permission.
 
 ## What the app does
+
+**Learn** - a course in four levels: Beginner, Intermediate, Expert and Pro. A lesson explains one
+idea with board pictures and then lets the learner try it: play the move on the board, tap the
+right stone, or choose an answer. Every answer is explained, right or wrong. The app remembers
+what is done and offers the next lesson. Now 20 lessons with 58 exercises; a lesson is a few
+text files, so adding one needs no programming ([docs/COURSE.md](docs/COURSE.md)).
+
+**Analyse your own games:**
 
 1. **Scan** - take a photo of a board (or pick one from the gallery, or share one from another app).
    The app finds the grid and the stones. You compare the result with the photo, tap any point that
@@ -18,8 +27,9 @@ app. Nothing is sent anywhere: the app does not even ask for the internet permis
    points the move is worth, and how it compares with the other moves.
 4. Also: play moves, undo, pass, edit the board by hand, share the position as an SGF file,
    settings (rules, komi, strong or fast network, number of playouts).
-5. In English, Spanish and Korean: the app follows the phone's language, or the one chosen in
-   *Settings > Language*.
+
+Everything - screens and lessons - is in English, Spanish and Korean: the app follows the phone's
+language, or the one chosen in *Settings > Language*.
 
 ## Build it
 
@@ -41,21 +51,22 @@ may be used but not handed on to others ([toolchain/README.md](toolchain/README.
 ## Change it
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has a "where to change what" table.
+[docs/COURSE.md](docs/COURSE.md) explains how to write a lesson - it needs no programming.
 The code is kept in many small files, one job each, on purpose - please keep it that way.
 
 ## The folders
 
 | Folder | What is in it |
 |---|---|
-| `app/` | The screens (Kotlin, Jetpack Compose). |
-| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves. |
+| `app/` | The screens (Kotlin, Jetpack Compose), and the lessons of the course (`app/src/main/assets/course/`). |
+| `core/` | Plain Kotlin without Android: board, rules of Go, SGF, the engine's text protocol, facts about moves, reading lessons and judging answers. |
 | `engine/` | KataGo (C++), the two neural networks, and the Kotlin code that talks to the engine. |
 | `vision/` | Reading a board from a photo (C++ with OpenCV) and its Kotlin code. |
 | `gradle/` | The Gradle distribution (in two pieces), the list of versions, and two build scripts. |
 | `offline/` | The project's own copy of every plugin and library ([offline/README.md](offline/README.md)). |
 | `toolchain/` | Java, the Android SDK and the C++ tools for Windows ([toolchain/README.md](toolchain/README.md)). |
 | `tools/` | Scripts for the rare jobs: compiling the C++ code, refilling `offline/`, packing large files. |
-| `docs/` | Build guide and code map. |
+| `docs/` | Build guide, code map, and the guide to writing lessons. |
 | `branding/` | Logo and colours. |
 | `research/` | The study of reference projects done before the app was written. |
 

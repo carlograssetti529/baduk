@@ -1,0 +1,46 @@
+title: El territorio y el final de la partida
+about: Cómo termina una partida y cómo se cuenta quién ha ganado.
+
+[end]
+title: ¿Cuándo termina la partida?
+text: No estás obligado a jugar. Cuando no ves ninguna jugada que gane algo, pasas. Cuando los dos jugadores pasan uno tras otro, la partida termina.
+
+  Esta partida ha terminado. Los muros se tocan en todas partes, y ningún bando puede entrar. Una piedra dentro de tu propio territorio solo rellenaría un punto tuyo, y una piedra dentro del territorio sólido de tu rival sería simplemente capturada.
+
+[count-black]
+ask: Cuenta el territorio de Negro: los puntos vacíos a la izquierda del muro negro.
+1: 28
+2: 30
+3: 32
+right: 30 puntos. Las tres filas de arriba tienen cuatro puntos vacíos cada una, y las seis de abajo, tres cada una.
+wrong: Cuenta fila por fila: las tres filas de arriba tienen cuatro puntos vacíos cada una, y las seis de abajo, tres cada una.
+
+[count-white]
+ask: ¿Y el territorio de Blanco, a la derecha?
+1: 29
+2: 31
+3: 33
+right: 31 puntos. Las cinco filas de arriba tienen tres puntos vacíos cada una, y las cuatro de abajo, cuatro cada una.
+wrong: Cuenta fila por fila: las cinco filas de arriba tienen tres puntos vacíos cada una, y las cuatro de abajo, cuatro cada una.
+
+[dead]
+title: Piedras muertas
+text: Supón que Blanco hubiera jugado una piedra más, la marcada, dentro del territorio de Negro. Ahí no puede hacer dos ojos ni escapar, así que está muerta.
+
+  Las piedras muertas no se juegan hasta el final. Cuando la partida termina, simplemente se retiran del tablero y cuentan como prisioneras.
+
+[score]
+title: La suma
+text: La puntuación de cada jugador es su territorio más las piedras que ha capturado.
+
+  Blanco recibe además unos puntos extra, llamados komi, porque Negro tiene la ventaja de jugar primero. El komi suele ser de 6,5 puntos. El medio punto asegura que nunca haya empate.
+
+  Esta forma de contar se usa en Corea y Japón. Las reglas chinas cuentan de forma un poco distinta, pero el ganador es casi siempre el mismo.
+
+[winner]
+ask: En esta partida Negro tiene 30 puntos de territorio y ha capturado 2 piedras. Blanco tiene 31 puntos, no ha capturado nada y recibe 6,5 puntos de komi. ¿Quién gana?
+1: Negro
+2: Blanco
+3: Nadie, es empate
+right: Gana Blanco: 31 + 6,5 = 37,5 contra 30 + 2 = 32. Sin komi, Negro habría ganado por un punto.
+wrong: Haz la suma: Negro tiene 30 + 2 = 32. Blanco tiene 31 + 6,5 = 37,5.

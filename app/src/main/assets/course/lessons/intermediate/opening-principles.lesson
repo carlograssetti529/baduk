@@ -1,0 +1,81 @@
+# The opening on the big board: enclosures, approaches, a base on the side, the third and fourth lines.
+lesson opening-principles
+
+# Black's stone on the 3-4 point (R16) and the enclosure at P17.
+page enclosure
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . 1 . . . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# White approaches at the same point.
+page approach
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . 1 . . . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+
+# The usual enclosures of the 3-4 stone: P17, O17, P16 and O16.
+play enclose
+board 19 top-right 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right P17 O17 P16 O16
+
+# A stone on the side (R8) and its two-space extension (R5).
+page base
+board 19 bottom-right 11
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . X . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . 1 . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+
+# a is on the second line, b on the third, c on the fourth.
+quiz line
+board 19 bottom-right 11
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . c b a .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+  . . . . . . . . . . .
+options 3
+answer 1
+
+page urgent
+
+quiz priorities
+options 2
+answer 2

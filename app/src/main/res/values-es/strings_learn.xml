@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Texts of the course's screens: the list of lessons (feature/learn) and a lesson (feature/lesson).
+        The words of the lessons themselves are not here but in assets/course (see docs/COURSE.md).
+    -->
+    <string name="learn_title">Lecciones</string>
+    <string name="learn_your_level">Tu nivel</string>
+    <!-- %1$d = lessons finished, %2$d = lessons of the level -->
+    <string name="learn_progress">%1$d de %2$d lecciones hechas</string>
+    <!-- Read aloud for the check mark of a finished lesson. -->
+    <string name="learn_done">Hecha</string>
+    <!-- A small label on the lesson to take next. -->
+    <string name="learn_next">Siguiente</string>
+    <string name="learn_unavailable">No se pudieron abrir las lecciones.</string>
+
+    <!-- %1$d = the step on the screen, %2$d = steps of the lesson -->
+    <string name="lesson_step">Paso %1$d de %2$d</string>
+    <string name="lesson_previous">Atrás</string>
+    <string name="lesson_next">Siguiente</string>
+    <string name="lesson_finish">Terminar</string>
+    <string name="lesson_hint">Pista</string>
+    <string name="lesson_try_again">Intentar de nuevo</string>
+    <string name="lesson_show_answer">Ver la respuesta</string>
+    <string name="lesson_right">¡Correcto!</string>
+    <string name="lesson_wrong">No del todo</string>
+    <string name="lesson_you_play_black">Juegas con Negro. Toca el tablero para colocar tu piedra.</string>
+    <string name="lesson_you_play_white">Juegas con Blanco. Toca el tablero para colocar tu piedra.</string>
+    <string name="lesson_tap_board">Toca el tablero para responder.</string>
+    <string name="lesson_answer_play">La jugada correcta está marcada con un anillo. Juégala.</string>
+    <string name="lesson_answer_tap">La respuesta está marcada con un anillo.</string>
+    <string name="lesson_not_allowed">Las reglas no permiten una piedra ahí. Prueba otro punto.</string>
+    <string name="lesson_missing">No se pudo abrir esta lección.</string>
+
+    <string name="lesson_complete">Lección terminada</string>
+    <!-- %1$s = the lesson's title -->
+    <string name="lesson_complete_text">Has terminado «%1$s».</string>
+    <!-- %1$s = the name of the level that comes next, for example "Intermediate" -->
+    <string name="lesson_level_complete">Era la última lección de este nivel. Ahora viene: %1$s.</string>
+    <string name="lesson_course_complete">Has terminado todo el curso. Sigue con tus propias partidas: escanea un tablero y estúdialo con el motor.</string>
+    <string name="lesson_next_lesson">Siguiente lección</string>
+    <string name="lesson_start_next">Empezar la siguiente lección</string>
+    <string name="lesson_all_lessons">Todas las lecciones</string>
+</resources>

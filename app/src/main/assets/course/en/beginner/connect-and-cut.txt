@@ -1,0 +1,36 @@
+title: Connect and cut
+about: Stones that hold together are strong. Stones that are cut apart are weak.
+
+[shapes]
+title: Connected, or only nearly?
+text: On the left, three black stones stand in a line. They touch along the lines, so they are one solid group.
+
+  On the right, two stones touch only at a corner. They are not connected yet, but nearly: if White plays at a, Black plays at b, and the other way round.
+
+[cutting-point]
+title: The cutting point
+text: Now White has taken one of the two points. The other one, a, has become a cutting point.
+
+  If White plays at a as well, the two black stones are separated for good. If Black plays there first, they are safely connected.
+
+[connect]
+ask: Connect your two stones before White cuts them apart.
+right: Connected. The three stones are one group now, and White cannot split them any more.
+wrong: Your stones can still be cut. Play on the point that touches both of them.
+hint: One empty point is next to both black stones.
+
+[cut]
+ask: Now the other way round. Cut the two white stones apart.
+right: Cut! White has two separate stones now, and each has to look after itself.
+wrong: White can still connect. Play on the point that touches both white stones.
+
+[find]
+ask: Black's stones look like a wall, but there is a gap. Tap the point where White can cut.
+right: Yes. A white stone there separates the three stones on the left from the three on the right.
+wrong: Look for the place where the black stones touch only at a corner.
+
+[strong]
+title: Why it matters
+text: After a cut, each side has two small groups instead of one large one. Every group needs its own liberties, so small groups get into atari quickly.
+
+  A good rule for your first games: keep your own stones connected, and cut your opponent's when you can.

@@ -1,0 +1,49 @@
+title: The board and the stones
+about: Where the stones go, who starts, and what the game is about.
+
+[lines]
+title: A board of lines
+text: Go is one of the oldest games in the world. In Korea it is called baduk, in China weiqi.
+
+  It is played on a board of lines. This small board has 9 lines each way, which is good for learning. The full-size board has 19.
+
+[stones]
+title: Stones go on the crossings
+text: Two players take turns. Black plays first, then White, then Black again.
+
+  A stone is placed where two lines cross, not inside a square. The numbers show the order: Black 1, White 2, Black 3, White 4.
+
+  A stone never moves after it is played. It only leaves the board when it is captured.
+
+[first]
+ask: Who plays the first stone of the game?
+1: Black
+2: White
+3: Whoever wants to
+right: Yes. Black always starts, and then the players take turns.
+wrong: Not quite. Black always plays first.
+
+[centre]
+ask: Tap the point in the very centre of the board.
+right: That is it: the centre point, where the two middle lines cross.
+wrong: Close. Count the lines: the centre is on the fifth line from every side.
+hint: It has a small dot on it.
+
+[place]
+ask: Now play a stone yourself. Put a black stone on the dot near the top right corner.
+right: Well played! The dots are called star points. They help you find your way on the board.
+wrong: That is a different point. Tap the dot near the top right corner.
+
+[aim]
+title: What the game is about
+text: The aim is to surround more empty points than your opponent. Empty points that only your stones wall in are your territory.
+
+  This game is over. Black has walled off the left side, White the right side.
+
+[more]
+ask: Look at the board again. Who has surrounded more empty points?
+1: Black
+2: White
+3: Both the same
+right: Right. Black has 4 empty columns of 9 points each, White only 3. Black wins this game.
+wrong: Count the empty columns: there are 4 on Black's side and 3 on White's.

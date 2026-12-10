@@ -6,7 +6,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -17,7 +16,7 @@ import com.baduklens.core.model.Board
  * A picture of a part of the board (see [BoardWindow]), for explanations. It cannot be tapped.
  *
  * It uses the same layers as [GoBoardView]: the whole board is drawn, only larger, and moved so that
- * the window fills the picture. Everything outside the picture is cut off.
+ * the window fills the picture (see [BoardViewport]). Everything outside the picture is cut off.
  *
  * @param description what the picture shows, for screen readers.
  */
@@ -36,9 +35,6 @@ fun BoardDiagram(
             .clip(RoundedCornerShape(8.dp))
             .semantics { contentDescription = description },
     ) {
-        val geometry = BoardGeometry.zoomedTo(board.size, window.lines, size.minDimension)
-        translate(left = -window.left * geometry.cell, top = -window.top * geometry.cell) {
-            drawBoard(geometry, board, decorations.copy(showCoordinates = false), measurer)
-        }
+        drawBoard(BoardViewport(board.size, size.minDimension, showCoordinates = false, window), board, decorations, measurer)
     }
 }

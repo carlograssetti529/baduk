@@ -1,0 +1,50 @@
+title: The early 3-3 invasion
+about: The move that changed the opening when engines became stronger than people.
+
+[gap]
+title: The open door
+text: A stone on the 4-4 point is fast, and it works well towards the sides and the centre. But it does not own the corner: the 3-3 point at a is open.
+
+  For generations players were taught to leave that point alone in the opening. Invading there so early was thought to give Black too strong a wall.
+
+[invade]
+title: White walks in
+text: Then came the engines. AlphaGo and the programs after it played White 1 again and again, often within the first few moves of the game, and they kept winning.
+
+  Today this invasion is ordinary at every level of play. To understand the modern opening you have to understand this corner.
+
+[block]
+title: Block, and extend
+text: Black cannot keep White out. Black can only choose a side: the block at 2. White extends on the other side with 3.
+
+  White will live in the corner. Black gets strength on the outside, facing the side Black chose.
+
+[which-block]
+ask: White has invaded. Black already has a stone on the top side (marked). Which block is better, a or b?
+1: a
+2: b
+right: Yes, a. White now extends down the right side, and Black's wall faces the marked stone: wall and stone work together.
+wrong: After b White extends along the top, straight towards the marked stone, and spoils the side Black wanted. Block at a, so that the wall faces your stone.
+
+[trade]
+title: What each side gets
+text: White gets the corner: a group that is alive at once, a handful of points, and very often the next move elsewhere as well.
+
+  Black gets a wall. How much it is worth depends on everything else on the board. If it faces Black's own stones, it is a great deal. If it faces strong white stones, it is very little.
+
+  Engines showed that players used to value such walls too highly.
+
+[when]
+ask: When is the 3-3 invasion most attractive for White?
+1: When the wall Black gets will face strong white stones
+2: When the wall Black gets will work together with other black stones
+right: Right. Then the wall has nothing to attack and nothing to build, and White has taken the corner for free.
+wrong: A wall that works together with other black stones is exactly what Black wants. White invades gladly when the wall will face white strength and achieve little.
+
+[explore]
+title: Explore it with the engine
+text: From here this corner has many continuations, and which is best depends on the whole board. Nobody learns them all by heart, and you do not need to.
+
+  Set the position up on the analysis board and let the engine think. Look at its suggestions, then add or move a stone on one side and watch its choice change.
+
+  That is how professionals study this corner today.

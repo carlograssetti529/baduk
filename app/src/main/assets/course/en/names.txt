@@ -1,0 +1,24 @@
+# The names of the levels and chapters of the course (see index.txt for their order).
+
+level.beginner: Beginner
+level.beginner.about: New to the game? Start here. From your first stone to your first complete game.
+level.intermediate: Intermediate
+level.intermediate.about: You know the rules and have played some games. Learn the shapes and habits that win fights.
+level.expert: Expert
+level.expert.about: For club players. Judge the whole board, count the endgame, and use your strength well.
+level.pro: Pro
+level.pro.about: Study the way professionals do today: with the engine at your side, and with the ideas it brought to the game.
+
+chapter.first-steps: First steps
+chapter.working-together: Stones that work together
+chapter.special-rules: Special rules
+chapter.life-and-death: Life and death
+chapter.catching-stones: Catching stones
+chapter.your-first-game: Your first game
+chapter.living-shapes: Living shapes
+chapter.fighting: Fighting
+chapter.opening: The opening
+chapter.endgame: The endgame
+chapter.whole-board: The whole board
+chapter.study: How to study
+chapter.modern-opening: The modern opening

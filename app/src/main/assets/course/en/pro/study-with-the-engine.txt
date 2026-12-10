@@ -1,0 +1,55 @@
+title: Study with the engine
+about: The way strong players train today, with the tool you are holding in your hand.
+
+[why]
+title: A teacher that is always there
+text: Until a few years ago, only a professional teacher could tell you where your game went wrong. Today professionals themselves check their games with a Go engine, because it is stronger than any human.
+
+  Baduk Lens has such an engine built in. It runs on your phone and needs no internet. Used well, it is the fastest way to get stronger. Used badly, it only tells you that you lost.
+
+[routine]
+title: One game, one review
+text: Play a serious game, on a board or online.
+
+  Before you ask the engine, think for yourself: where did the game turn? Which move were you least sure about?
+
+  Then bring those positions into the app. Take a photo of the board with "Scan board", or set the stones up by hand.
+
+  Compare your move with the engine's suggestions, and tap a suggestion to see the reason and the moves that follow.
+
+[numbers]
+title: Reading the numbers
+text: The engine shows two things for every move: the chance to win, and the lead in points.
+
+  Follow the points. A move that loses half a point is as good as the best move for any human. A move that loses three points or more is a real mistake, and it is worth understanding.
+
+  The numbers move a little each time the engine thinks. Do not read anything into small changes.
+
+[small-difference]
+ask: You played a move, and the engine likes another one 0.3 points better. What should you do?
+1: Learn the engine's move by heart
+2: Move on and look for a bigger mistake
+right: Right. Such a small difference means nothing in a human game. Your time is better spent on the moves that lost three points or more.
+wrong: A difference of 0.3 points is smaller than the engine's own uncertainty. Spend your time on the moves that lost three points or more.
+
+[deeper]
+title: When to let it think longer
+text: A quick look is enough for most positions. For a sharp fight, or a position the whole game depends on, let the engine think longer with "Think deeper". You can also raise "Playouts per position" in the settings.
+
+  More playouts give a steadier answer. They rarely change the verdict on a big mistake.
+
+[understand]
+title: Understand, do not copy
+text: The engine's move is only useful if you know why it is better.
+
+  Play its move on the board. Then play the answer you expected, and look at how the engine replies. Do this for one or two moves, and you will usually see what you missed: a weak group, a cutting point, a bigger area elsewhere.
+
+  One mistake truly understood is worth more than twenty engine lines learned by heart.
+
+[habit]
+ask: Which habit will make you stronger fastest?
+1: Reviewing your own games and understanding your biggest mistakes
+2: Memorising long lines the engine plays
+3: Playing many games without ever looking back
+right: Yes. Your own mistakes show exactly what you need to learn next. Three of them understood after every game is a training plan that works at every level.
+wrong: The lines an engine plays are hard to remember and seldom come up again. Your own biggest mistakes, understood, are what change your next game.
