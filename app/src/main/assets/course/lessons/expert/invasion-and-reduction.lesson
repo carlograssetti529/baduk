@@ -1,0 +1,126 @@
+# Invasion and reduction: two ways to deal with a framework.
+#
+# The framework: Black's star-point stones D4, K4 and D10 in the lower left of the 19x19 board.
+# The line between the outermost stones K4 and D10 runs through J5, H6, G7, F8 and E9: G7 is the
+# reducing point. With the corner closed by C3, a white stone at G3 cannot extend two spaces on the
+# lower edge: D3 and K3 would touch black stones.
+#
+# Questions of judgement: the answers follow the textbook rules (invade only where the stone can
+# live or get out; reduce on the border line when the surroundings are strong).
+lesson invasion-and-reduction
+
+page framework
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . X . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+
+page two-ways
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . b . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . X . . .
+  . . a . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+page invade
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . 2 X . . . . . X . . .
+  . . 1 3 . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+page reduce
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . 1 . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . X . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+quiz deep-or-light
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . b . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . X . . .
+  . . B . . . a . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+options 2
+answer 2
+
+quiz when-invade
+options 3
+answer 1
+
+# a: the shoulder hit on G3. b: the cap on L3.
+page shoulder-and-cap
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . b . .
+  . . . . . . . a . . . . .
+  . . . . . . X . . . X . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+quiz light
+options 3
+answer 2
+
+page timing
+
+page summary

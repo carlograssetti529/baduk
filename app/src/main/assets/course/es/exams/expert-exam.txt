@@ -77,3 +77,35 @@ explain: Contar las amenazas. Una lucha de ko la gana el jugador que tiene más 
 [find-threat]
 ask: Blanco acaba de tomar el ko de abajo, y las dos piedras marcadas de Negro están en atari. Negro no puede volver a tomar el ko enseguida: necesita una amenaza de ko. Toca el punto donde Negro amenaza algo grande.
 explain: Las cinco piedras blancas de arriba a la derecha solo tenían dos libertades. La jugada de Negro en el borde es atari a las cinco, y Blanco difícilmente puede ignorarlo. Cuando Blanco haya respondido, Negro podrá volver a tomar el ko.
+
+[take-base]
+ask: Juega Negro. La piedra blanca marcada todavía tiene sitio para una base. ¿Qué jugada la ataca: a o b?
+1: a
+2: b
+explain: La jugada en b le quita a la piedra el único sitio que tenía para una extensión de dos espacios, y además es una extensión desde la piedra negra de la esquina. Después del sombrero en a, Blanco se extendería hasta b y tendría una base. Primero quita la base, después persigue.
+
+[chase]
+ask: Negro quiere atacar las dos piedras blancas. ¿Qué es mejor: a o b?
+1: a
+2: b
+explain: El salto de caballo en a guarda la distancia: Blanco no tiene nada contra lo que apoyarse y debe seguir huyendo. La jugada de contacto en b invita a un hane o a una extensión, y cada uno de esos intercambios da a las piedras blancas más libertades y mejor forma. No te pegues a las piedras que atacas.
+
+[invade-or-reduce]
+ask: Juega Blanco. La piedra marcada ha cerrado la esquina negra. ¿Reduce en a o invade en b?
+1: a
+2: b
+explain: Reduce. Dentro, una piedra en b no tiene sitio para una base: en el borde inferior no puede extenderse dos espacios hacia ningún lado, y la esquina está cerrada. Negro la perseguiría construyendo muros con cada jugada. En a, sobre la línea que une las piedras negras más exteriores, Blanco hace más pequeña la zona sin correr peligro.
+
+[count-score]
+ask: La partida ha terminado. Blanco ha capturado dos piedras durante la partida; Negro, ninguna. El komi es de 6,5. ¿Quién gana?
+1: Negro, por 5 puntos
+2: Blanco, por 1,5 puntos
+3: Blanco, por 3,5 puntos
+explain: Cuenta por bloques. Negro tiene 8, 12 y 12 puntos: 32. Blanco tiene tres columnas de nueve puntos: 27. Suma los dos prisioneros de Blanco y el komi: 35,5. Blanco gana por 3,5 puntos.
+
+[score-strategy]
+ask: Has contado: vas unos 10 puntos por delante, y el final ha empezado. Tu rival te ofrece una lucha de ko que podrías evitar con una simple conexión. ¿Qué haces?
+1: Conectar: cuando vas por delante, evita todo lo que pueda darle la vuelta a la partida
+2: Luchar el ko: ganarlo haría la ventaja todavía mayor
+3: Jugar en otra parte y decidir más tarde
+explain: Conecta. Diez puntos bastan para ganar, y un ko perdido es una de las pocas cosas que podrían cambiarlo. Cuando vas por delante, la mejor jugada es la que no le deja ninguna oportunidad a tu rival.

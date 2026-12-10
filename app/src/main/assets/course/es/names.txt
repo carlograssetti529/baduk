@@ -20,7 +20,9 @@ chapter.tactics: Táctica: trucos para capturar
 chapter.fighting: Carreras de captura y seki
 chapter.shape: La buena forma
 chapter.opening: La apertura
-chapter.endgame: El final
 chapter.whole-board: Todo el tablero
+chapter.judgement: ¿Quién va ganando?
+chapter.middle-game: El medio juego
+chapter.endgame: El final
 chapter.study: Cómo estudiar
 chapter.modern-opening: La apertura moderna

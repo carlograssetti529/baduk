@@ -20,7 +20,9 @@ chapter.tactics: 전술: 돌을 잡는 수법
 chapter.fighting: 수상전과 빅
 chapter.shape: 좋은 모양
 chapter.opening: 포석
-chapter.endgame: 끝내기
 chapter.whole-board: 판 전체
+chapter.judgement: 누가 앞서 있나
+chapter.middle-game: 중반전
+chapter.endgame: 끝내기
 chapter.study: 공부하는 법
 chapter.modern-opening: 현대 포석

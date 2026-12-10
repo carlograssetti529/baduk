@@ -1,0 +1,74 @@
+title: Un plan de entrenamiento
+about: Cómo entrenan de verdad los jugadores fuertes, y una rutina semanal que puedes mantener.
+
+[honest]
+title: Antes, una palabra sincera
+text: Ningún libro, profesor ni aplicación hace un profesional en unos meses. Los profesionales empiezan de niños y entrenan durante muchos años, varias horas al día.
+
+  Pero su manera de entrenar no es ningún secreto, y funciona en todos los niveles. Si la sigues con regularidad, te harás más fuerte, y mucho más deprisa que si solo juegas.
+
+  Tiene cuatro partes: problemas, partidas serias, revisiones y partidas de profesionales.
+
+[problems]
+title: Problemas, todos los días
+text: La lectura, es decir, ver las jugadas en la cabeza antes de que se jueguen, decide la mayoría de las partidas. Se entrena con problemas de vida y muerte.
+
+  Elige problemas que puedas resolver en uno o dos minutos, y haz muchos. Resuélvelos de cabeza: no pongas piedras en un tablero, y no mires la solución hasta estar seguro de cada jugada.
+
+  Diez problemas fáciles al día hacen más por tu lectura que un problema difícil a la semana.
+
+[which-problems]
+ask: ¿Qué problemas conviene practicar todos los días?
+1: Muy difíciles, de una hora cada uno
+2: Los que puedes resolver de cabeza en uno o dos minutos, y muchos
+3: Aquellos cuya solución ya te sabes de memoria
+right: Correcto. La rapidez y la seguridad en la lectura vienen de muchas repeticiones a un nivel que puedes manejar. Los problemas difíciles también tienen su sitio, pero no como pan de cada día.
+wrong: La lectura se entrena con repetición. Una hora con un solo problema entrena más la paciencia que la lectura, y las soluciones que ya te sabes no entrenan nada. Elige problemas que puedas resolver en uno o dos minutos, y haz muchos.
+
+[when-check]
+ask: Estás resolviendo un problema y se pone difícil. ¿Cuándo miras la solución?
+1: En cuanto se pone difícil
+2: Nunca: mirar las soluciones es hacer trampa
+3: Después de leer una línea hasta el final y decidirte por ella, sea correcta o no
+right: Correcto. El entrenamiento está en la lectura misma. Decide primero; entonces la solución te muestra exactamente qué jugada se te escapó.
+wrong: Si miras pronto, no entrenas nada. Si no miras nunca, no te enteras de lo que se te escapó. Lee una línea hasta el final, decide, y después compara.
+
+[games]
+title: Partidas serias
+text: Juega partidas en las que tengas tiempo para pensar y quieras ganar. Con una o dos a la semana basta.
+
+  Cuando puedas, juega contra rivales un poco más fuertes que tú. Perderás más a menudo, y aprenderás más.
+
+  Las partidas rápidas son divertidas, pero sobre todo repiten las costumbres que ya tienes.
+
+[review]
+title: Revisa cada partida seria
+text: Hazlo el mismo día, mientras todavía recuerdas lo que pensabas.
+
+  Primero por tu cuenta: ¿dónde cambió la partida? Después con el motor, como en la lección «Estudia con el motor». Encuentra tus tres errores más grandes y entiende cada uno.
+
+  Escribe cada uno en una frase. Después de diez partidas encontrarás la misma frase una y otra vez. Eso es lo que tienes que trabajar.
+
+[pro-games]
+title: Reproduce partidas de profesionales
+text: Toma el registro de una partida entre dos profesionales y reprodúcela jugada a jugada, en un tablero o en la pantalla de análisis.
+
+  Antes de cada jugada, intenta adivinar dónde se jugará. No te preocupes por entenderlo todo. Estás absorbiendo la forma, el ritmo y el tamaño de las jugadas, y eso ocurre solo.
+
+  Quince minutos, unas cuantas veces por semana.
+
+[week]
+ask: Tienes unas cuatro horas a la semana para el go. ¿Qué plan te hace más fuerte más deprisa?
+1: Un poco casi todos los días: problemas, una o dos partidas serias y la revisión de cada una
+2: Una tarde larga de partidas rápidas
+3: Cuatro horas leyendo teoría de aperturas
+right: Correcto. Las sesiones cortas y regulares valen más que una larga, y la mezcla importa: problemas para la lectura, partidas para la experiencia, revisiones para entender.
+wrong: La fuerza crece con el trabajo regular de lectura, el juego serio y la revisión sincera. Una sola sesión larga de partidas rápidas, o solo teoría, deja fuera casi todo eso.
+
+[measure]
+title: Mide, y ten paciencia
+text: Repite de vez en cuando los exámenes de nivel de esta aplicación: las preguntas cambian cada vez.
+
+  El progreso en el go llega a saltos. Durante semanas parece que no pasa nada, y de pronto ganas a jugadores con los que antes perdías. Esos estancamientos son normales; se acaban si sigues entrenando.
+
+  Veinte minutos cada día valen más que tres horas el domingo.

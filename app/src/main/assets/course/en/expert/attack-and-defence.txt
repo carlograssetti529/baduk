@@ -1,0 +1,79 @@
+title: Attack and defence
+about: Weak groups decide the middle game. Learn to see them, to save your own and to profit from your opponent's.
+
+[weak]
+title: What is a weak group?
+text: The marked white stone has black stones on both sides. It has no room to make a base on the edge, and it is not connected to any friend. That is a weak group.
+
+  A weak group is a burden. The moves you spend on saving it make no points - and your opponent makes points while chasing it.
+
+  So before every move in the middle game, look at the whole board and ask: which groups are weak? Mine first, then my opponent's.
+
+[base]
+title: A base
+text: Here the stone still has room on the left. White 1 extends two spaces along the third line.
+
+  The two stones are close enough that Black cannot cut them apart, and under and between them there is room for eyes. This is called a base. A group with a base can be left alone for a long time.
+
+[urgent]
+ask: You are White. Black's marked stone has just taken away your room on the right. What do you play: the extension at a, or the big point on the left side at b?
+1: a
+2: b
+right: Right. The base cannot wait. If White plays b, Black takes a himself: then the white stone has room on neither side, and Black attacks it while building on both. Urgent moves come before big moves.
+wrong: After b Black plays a himself. Then the white stone has room on neither side, and Black will chase it and build on both sides while doing so. A move that settles a weak group comes before any big point.
+
+[run]
+title: No base? Run
+text: Now Black has taken both sides. There is no base to be had on the edge.
+
+  Then run to the centre before you are shut in, with a one-space jump like White 1. A one-space jump is fast and can hardly be cut.
+
+  Do not try to live in the small space on the edge by crawling along the second line. You would live with two or three points while Black builds a wall all around you - or you would not live at all.
+
+[take-the-base]
+ask: Now you are Black. The marked white stone still has room for a base. Which move attacks it: a or b?
+1: a
+2: b
+right: Right. The move at a takes away the only room the stone had - and it is an extension from Black's corner at the same time. An attacking move that also builds is the best kind.
+wrong: After b White extends to a and has a base: the attack is over before it began. First take away the base at a. The point your opponent needs most is the point to take.
+
+[distance]
+title: Chase from a distance
+text: White has jumped out. Black chases with the knight's move at 1: it starts from Black's own stone and does not touch the white stones.
+
+  That matters. A move that touches enemy stones invites an answer right there, a hane or an extension, and every such exchange leaves the stones you wanted to attack with more liberties and a better shape.
+
+  Players say: attack with the knight's move, run with the one-space jump. And: do not attach to the stones you attack.
+
+[contact]
+ask: Black wants to go on attacking the two white stones. Which is better: the contact move at a, or the knight's move at b?
+1: a
+2: b
+right: Right. The move at b keeps its distance and gives White nothing to push against. White must run on, still without eyes.
+wrong: At a Black touches the stone. White answers with a hane or by standing up next to it, and with every exchange the white group gets more liberties and a better shape. Contact moves make stones strong - yours and your opponent's. Use them to defend, not to attack.
+
+[profit]
+title: Attack to gain, not to kill
+text: Black 1 and 3 chase, White 2 and 4 run. White has spent four stones on this group and has neither an eye nor a point of territory.
+
+  Black's stones on the left now form a wall, and together with the corner stone they have turned the lower left into a large black area. That is the profit of the attack. Black does not need to capture anything.
+
+  A group that runs into the open centre is very hard to kill. If you try, you surround it thinly, and your own stones get cut. Chase it for profit, and stop when there is no more profit to be had.
+
+[aim]
+ask: Your opponent's weak group is running into the centre. What should your attack aim at?
+1: Capturing the group, whatever it costs
+2: Gaining territory or strength with every move that chases it
+3: Surrounding it completely before doing anything else
+right: Right. Chasing moves that build something are pure profit. Whether the group lives in the end hardly matters.
+wrong: Trying to kill usually fails: the net is thin, and the cuts in it cost more than the attack gained. Chase so that each of your moves builds territory or strength, and be content with that.
+
+[summary]
+title: Weak groups first
+text: A group without a base and without friends is weak. Look for weak groups before every move.
+
+  Defending: make a base with a two-space extension. If there is no room, jump to the centre. Urgent before big.
+
+  Attacking: take away the base first. Keep your distance: knight's moves, no contact. Build while you chase.
+
+  The aim of an attack is profit, not capture.

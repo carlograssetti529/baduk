@@ -1,0 +1,26 @@
+# A training plan: how strong players train. Words only.
+lesson training-plan
+
+page honest
+
+page problems
+
+quiz which-problems
+options 3
+answer 2
+
+quiz when-check
+options 3
+answer 3
+
+page games
+
+page review
+
+page pro-games
+
+quiz week
+options 3
+answer 1
+
+page measure

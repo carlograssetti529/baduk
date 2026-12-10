@@ -1,0 +1,96 @@
+title: Count the game
+about: Strong players count during the game, and let the score decide how they play.
+
+[why]
+title: Why count?
+text: Most players count only when the game is over. Strong players count several times during the game.
+
+  They do not count to know the result early. They count to choose their next move. If you are ahead, a safe move is the best move. If you are behind, a safe move loses the game slowly, and you have to try something.
+
+  You cannot know which kind of move to play unless you know the score.
+
+[blocks]
+title: Count in blocks
+text: Do not count the points one by one. Look for rectangles.
+
+  Black's area: two rows of four at the top, four rows of three in the middle, three rows of four at the bottom. That is 8, 12 and 12: 32 points.
+
+  White's area is three points wide and nine rows high: 27 points.
+
+  During a game the borders are not finished. Then imagine each wall running straight on to the edge, and count what lies behind it.
+
+[count-black]
+ask: The lower edge is still open here. Count as if both walls ran straight down to the edge. How many points does Black have?
+1: 28
+2: 32
+3: 36
+right: Right, 32. The two open points on the first line will be filled with stones, one by each player, so they are nobody's territory.
+wrong: Imagine a black stone and a white stone on the two open points of the first line. Then count the empty points on the left in blocks: 8 at the top, 12 in the middle, 12 at the bottom.
+
+[dead-stone]
+ask: The marked black stone has no room to live: it is dead. How many points is White's area worth now?
+1: 26
+2: 27
+3: 28
+right: Right, 28. At the end of the game the dead stone is taken off the board: its point is territory again, and the stone itself is a prisoner. A dead stone counts twice.
+wrong: The dead stone will be taken off the board at the end. Then White has all 27 points of territory, and one prisoner on top: 28.
+
+[komi]
+title: Do not forget the komi
+text: White moves second and receives points for that: the komi. It is 6.5 points under Korean and Japanese rules, and 7.5 under Chinese rules.
+
+  Add each player's prisoners too.
+
+  Then compare. On a real board the numbers will not be exact, and they do not have to be. What you want to know is: am I clearly ahead, clearly behind, or is it close?
+
+[who-is-ahead]
+ask: Black has 32 points, White has 27. Nobody has prisoners, and the komi is 6.5. Who is ahead?
+1: White, by 1.5 points
+2: Black, by 5 points
+3: Black, by 1.5 points
+right: Right. 27 and 6.5 make 33.5 for White against 32 for Black. Black has more on the board and is still behind.
+wrong: Add the komi to White's points: 27 and 6.5 make 33.5. Black has 32. White is ahead by 1.5 points, although Black has more territory on the board.
+
+[what-now]
+title: Let the score choose your move
+text: When you are ahead: keep it simple. Defend your weak points. Reduce instead of invading. Avoid kos and fights that could turn the game around. You do not need more; you need nothing to go wrong.
+
+  When you are behind: quiet moves will not do. Look for the place where your opponent is weakest: invade, cut, start a ko. If it fails you lose by more, but you were losing anyway.
+
+  When it is close: every point counts. Play the biggest move, and take sente whenever you can.
+
+[ahead]
+ask: You have counted: you are about 12 points ahead. You could invade deep inside your opponent's area, or defend a cutting point in your own wall. Which move suits the score?
+1: The invasion: more points are always better
+2: The defence: when you are ahead, take away your opponent's chances
+3: Neither: start a ko
+right: Right. Twelve points are enough to win. The only way to lose now is a disaster - and a cutting point in your own wall is where disasters start.
+wrong: You are winning by twelve points. An invasion or a ko can go wrong and turn the game around; the defence cannot. When you are ahead, remove the risks.
+
+[behind]
+ask: You are about 8 points behind, and only small endgame moves are left: the biggest is worth 3 points. What now?
+1: Play the endgame calmly and hope for a mistake
+2: Look for one last place to fight: an invasion, a cut, a ko
+3: Pass
+right: Right. Small endgame moves cannot make up eight points. Only a risk can. This is why you count: to see in time that the quiet road leads to a loss.
+wrong: With the endgame moves that are left you cannot win eight points back. Your only chance is a fight your opponent may get wrong: an invasion, a cut or a ko.
+
+[check]
+title: Estimate, then check
+text: Counting is a skill, and Baduk Lens can train it.
+
+  In one of your own games, stop in the middle game and count: who is ahead, and by how much? Say the number out loud.
+
+  Then set the position up on the analysis board, or scan it, and look at the lead in points that the engine shows.
+
+  If you were more than five points off, find out where. Usually it is a group you thought was safe, or an open area you counted as territory.
+
+[summary]
+title: Count, then play
+text: Count in blocks, and imagine unfinished walls running straight to the edge.
+
+  A dead stone counts twice. Add the prisoners, and add the komi for White.
+
+  Ahead: simple and safe. Behind: look for a fight. Close: the biggest move, and sente.
+
+  Count at least three times in every game: after the opening, in the middle game, and before the endgame.

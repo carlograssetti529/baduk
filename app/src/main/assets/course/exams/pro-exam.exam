@@ -70,3 +70,13 @@ quiz wall-value
 from three-three-invasion
 options 2
 answer 2
+
+quiz daily-problems
+from training-plan
+options 3
+answer 3
+
+quiz same-mistake
+from training-plan
+options 3
+answer 1

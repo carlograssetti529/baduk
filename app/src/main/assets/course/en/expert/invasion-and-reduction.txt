@@ -1,0 +1,77 @@
+title: Invasion and reduction
+about: Two ways to deal with a large framework: go inside, or press it down from outside. Learn to choose.
+
+[framework]
+title: A framework is not territory yet
+text: Black's three stones mark out a large area in the lower left. Players call this a framework, or moyo.
+
+  None of it is territory yet. The corner is open, and so are both sides. But with one or two more black moves most of it will be.
+
+  White has to do something before that happens. There are two ways.
+
+[two-ways]
+title: Inside or outside
+text: White can go inside and live there, for example in the corner at a. That is an invasion.
+
+  Or White can stay outside and play at a point like b, on the line between Black's outermost stones. That is a reduction: the framework stays black, but it stays small.
+
+[invade]
+title: What an invasion costs
+text: White 1 invades the corner. Black blocks with 2, and White extends with 3. White will live there and has taken the corner away.
+
+  But look at what Black gets: a wall on the outside, built with moves that White forced Black to play. An invasion takes territory and gives strength.
+
+  Before you invade, ask what that strength will do to the rest of the board. Next to a weak group of your own it can cost you more than the corner is worth.
+
+[reduce]
+title: What a reduction does
+text: White 1 stays on the border line. Whichever side Black defends, the framework can no longer grow beyond that line, and White can jump back towards the centre with the next move.
+
+  A reduction takes less than an invasion. In exchange it is safe: White's stone cannot be shut in, and Black gets no wall.
+
+  The rule for where to play: not deeper than the line between the outermost stones of the framework.
+
+[deep-or-light]
+ask: Black has added the marked stone: the corner is closed. White to play. Go in at a, or reduce at b?
+1: a
+2: b
+right: Right. Inside there is no room left: on the lower edge a stone cannot extend two spaces in either direction, and the corner is shut. At b White takes away what can still be taken, in safety.
+wrong: A stone at a has no room for a base: on the lower edge it cannot extend two spaces in either direction, and the corner is closed. Black would chase it and build walls all around. Reduce at b instead.
+
+[when-invade]
+ask: Which is the best reason to invade instead of reducing?
+1: Inside there is room for a base, or a way to connect to your own stones
+2: The stones around the framework are strong and have no weak point
+3: You are well ahead on points
+right: Right. An invasion must be able to live or to get out. If it can, it takes much more than a reduction.
+wrong: Strong stones all around are a reason not to invade: the invader would only be chased. And a player who is ahead needs no risk: a reduction is enough. Invade when the stone can live inside or connect out.
+
+[shoulder-and-cap]
+title: Two reducing moves
+text: The shoulder hit, a, is played diagonally above a stone on the third line. It presses the opponent down: Black can push along the third line and take a little territory, while White builds on top and the framework stops growing.
+
+  The cap, b, is played straight above a stone, one point away. It blocks the way to the centre.
+
+  Both moves are light. If Black attacks them, White can jump away - or even give the stone up, if it has done its work.
+
+[light]
+ask: You have reduced a framework, and your opponent attacks the reducing stone. What is the right attitude?
+1: Save it at any price: every stone counts
+2: Treat it lightly: jump out, or give it up if it has done its work
+3: Help it with another stone even deeper inside
+right: Right. The stone was played to make the framework smaller, and it has done that. If saving it is easy, jump out. If not, let it go and take your profit elsewhere.
+wrong: A reducing stone is not there to be saved at any price, and going deeper only gives your opponent more to attack. The stone has already made the framework smaller. Jump out if that is easy; otherwise give it up.
+
+[timing]
+title: When?
+text: The right moment is when one more move would turn the framework into territory. Earlier, your opponent can still choose how to build around your stone. Later, there is no room left.
+
+  And count first. If you are ahead, a reduction is enough, and it is safe. If you are behind, a reduction may leave your opponent too much: then you have to invade, even if it is risky.
+
+[summary]
+title: Inside or outside?
+text: A framework becomes territory with one more move. Act before that.
+
+  Invade when your stone can live inside or connect out, and when the wall you give away will not hurt you.
+
+  Reduce when the stones around are strong, or when you are ahead. Stay on the line between the outermost stones, and treat the reducing stone lightly.

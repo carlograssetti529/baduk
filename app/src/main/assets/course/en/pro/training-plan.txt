@@ -1,0 +1,74 @@
+title: A training plan
+about: How strong players really train - and a weekly routine you can keep.
+
+[honest]
+title: An honest word first
+text: No book, teacher or app makes a professional in a few months. Professionals start as children and train for many years, several hours a day.
+
+  But the way they train is no secret, and it works at every level. If you follow it regularly, you will get stronger - much faster than by just playing.
+
+  It has four parts: problems, serious games, reviews, and professional games.
+
+[problems]
+title: Problems, every day
+text: Reading - seeing moves in your head before they are played - decides most games. It is trained with life-and-death problems.
+
+  Choose problems that you can solve in a minute or two, and do many of them. Solve them in your head: do not put stones on a board, and do not look at the answer until you are sure of every move.
+
+  Ten easy problems a day do more for your reading than one hard problem a week.
+
+[which-problems]
+ask: Which problems should you practise every day?
+1: Very hard ones that take an hour each
+2: Ones you can solve in your head in a minute or two, and many of them
+3: Ones whose answers you already know by heart
+right: Right. Speed and certainty in reading come from many repetitions at a level you can manage. Hard problems have their place too, but not as daily bread.
+wrong: Reading is trained by repetition. An hour on one problem trains patience more than reading, and answers you know by heart train nothing. Take problems you can solve in a minute or two, and do many.
+
+[when-check]
+ask: You are solving a problem, and it gets difficult. When do you look at the answer?
+1: As soon as it gets difficult
+2: Never: looking at answers is cheating
+3: After you have read a line to the end and decided on it - right or wrong
+right: Right. The training is in the reading itself. Decide first; then the answer shows you exactly which move you missed.
+wrong: If you look early, you train nothing. If you never look, you never find out what you missed. Read a line to the end, decide, and then compare.
+
+[games]
+title: Serious games
+text: Play games in which you have time to think and want to win. One or two a week are enough.
+
+  When you can, play opponents a little stronger than yourself. You will lose more often, and learn more.
+
+  Fast games are fun, but they mostly repeat the habits you already have.
+
+[review]
+title: Review every serious game
+text: Do it the same day, while you still remember what you were thinking.
+
+  First on your own: where did the game turn? Then with the engine, as in the lesson "Study with the engine". Find your three biggest mistakes and understand each one.
+
+  Write each of them down in one sentence. After ten games you will find the same sentence again and again. That is the thing to work on.
+
+[pro-games]
+title: Replay professional games
+text: Take the record of a game between two professionals and play it through, move by move, on a board or on the analysis screen.
+
+  Before each move, guess where it will be played. Do not worry about understanding everything. You are taking in shape, rhythm and the size of moves, and that happens by itself.
+
+  Fifteen minutes, a few times a week.
+
+[week]
+ask: You have about four hours a week for Go. Which plan makes you stronger fastest?
+1: A little almost every day: problems, one or two serious games, and a review of each
+2: One long evening of fast games
+3: Four hours of reading about opening theory
+right: Right. Regular short sessions beat one long one, and the mix matters: problems for reading, games for experience, reviews for understanding.
+wrong: Strength grows from regular work on reading, serious play and honest review. One long session of fast games, or theory alone, leaves most of that out.
+
+[measure]
+title: Measure, and be patient
+text: Take the level exams in this app again from time to time: the questions change with every sitting.
+
+  Progress in Go comes in steps. For weeks nothing seems to happen, and then you suddenly beat players you used to lose to. Such plateaus are normal; they end if you keep training.
+
+  Twenty minutes every day beat three hours on Sunday.

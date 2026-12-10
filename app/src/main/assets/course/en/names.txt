@@ -20,7 +20,9 @@ chapter.tactics: Tactics: tricks that capture
 chapter.fighting: Capturing races and seki
 chapter.shape: Good shape
 chapter.opening: The opening
-chapter.endgame: The endgame
 chapter.whole-board: The whole board
+chapter.judgement: Who is ahead?
+chapter.middle-game: The middle game
+chapter.endgame: The endgame
 chapter.study: How to study
 chapter.modern-opening: The modern opening

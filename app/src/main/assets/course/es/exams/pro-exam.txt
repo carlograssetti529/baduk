@@ -72,3 +72,17 @@ ask: ¿Qué demostraron los motores sobre los muros que un jugador recibe a camb
 1: Que valen todavía más de lo que se pensaba
 2: Que los jugadores los valoraban demasiado
 explain: Los jugadores valoraban demasiado esos muros. Durante generaciones se pensó que la invasión temprana regalaba demasiada fuerza. Luego los motores la jugaron una y otra vez, y siguieron ganando.
+
+[daily-problems]
+ask: ¿Qué práctica diaria mejora más deprisa la lectura?
+1: Un problema muy difícil que lleva una hora
+2: Repasar las soluciones de problemas que ya has resuelto
+3: Muchos problemas que puedes resolver de cabeza en uno o dos minutos
+explain: La lectura crece con la repetición a un nivel que puedes manejar: muchos problemas, resueltos de cabeza, leyendo cada uno hasta el final antes de mirar la solución. Un problema muy difícil entrena más la paciencia que la lectura, y las soluciones que ya conoces no entrenan nada.
+
+[same-mistake]
+ask: Después de cada partida seria apuntas tus tres errores más grandes. Al cabo de diez partidas, uno de ellos aparece una y otra vez. ¿Qué te dice eso?
+1: En qué tienes que trabajar ahora
+2: Que revisar no te sirve de nada
+3: Que tus rivales tuvieron suerte
+explain: Un error que vuelve una y otra vez es tu próxima lección. Por eso las revisiones se apuntan: convierten partidas sueltas en un plan de entrenamiento.

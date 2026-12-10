@@ -1,0 +1,77 @@
+title: Invasión y reducción
+about: Dos maneras de tratar una gran zona de influencia: entrar en ella o presionarla desde fuera. Aprende a elegir.
+
+[framework]
+title: Una zona de influencia todavía no es territorio
+text: Las tres piedras negras delimitan una gran zona en la parte inferior izquierda. Los jugadores la llaman zona de influencia, o moyo.
+
+  Nada de eso es territorio todavía. La esquina está abierta, y los dos lados también. Pero con una o dos jugadas negras más, casi todo lo será.
+
+  Blanco tiene que hacer algo antes de que eso ocurra. Hay dos maneras.
+
+[two-ways]
+title: Por dentro o por fuera
+text: Blanco puede entrar y vivir dentro, por ejemplo en la esquina, en a. Eso es una invasión.
+
+  O puede quedarse fuera y jugar en un punto como b, sobre la línea que une las piedras más exteriores de Negro. Eso es una reducción: la zona sigue siendo negra, pero se queda pequeña.
+
+[invade]
+title: Lo que cuesta una invasión
+text: Blanco 1 invade la esquina. Negro bloquea con 2, y Blanco se extiende con 3. Blanco vivirá ahí y le ha quitado la esquina a Negro.
+
+  Pero mira lo que recibe Negro: un muro por fuera, construido con jugadas que Blanco le obligó a hacer. Una invasión quita territorio y regala fuerza.
+
+  Antes de invadir, pregúntate qué hará esa fuerza en el resto del tablero. Al lado de un grupo débil tuyo puede costarte más de lo que vale la esquina.
+
+[reduce]
+title: Lo que hace una reducción
+text: Blanco 1 se queda sobre la línea que limita la zona. Defienda Negro el lado que defienda, la zona ya no puede crecer más allá de esa línea, y Blanco puede volver hacia el centro con un salto en la jugada siguiente.
+
+  Una reducción quita menos que una invasión. A cambio es segura: la piedra blanca no puede quedar encerrada, y Negro no consigue ningún muro.
+
+  La regla para saber dónde jugar: nunca más adentro que la línea que une las piedras más exteriores de la zona.
+
+[deep-or-light]
+ask: Negro ha añadido la piedra marcada: la esquina está cerrada. Juega Blanco. ¿Entra en a o reduce en b?
+1: a
+2: b
+right: Correcto. Dentro ya no queda sitio: en el borde inferior una piedra no puede extenderse dos espacios hacia ningún lado, y la esquina está cerrada. En b, Blanco quita lo que todavía se puede quitar, y sin peligro.
+wrong: Una piedra en a no tiene sitio para una base: en el borde inferior no puede extenderse dos espacios hacia ningún lado, y la esquina está cerrada. Negro la perseguiría construyendo muros por todas partes. Reduce en b.
+
+[when-invade]
+ask: ¿Cuál es la mejor razón para invadir en lugar de reducir?
+1: Dentro hay sitio para una base, o un camino para conectar con tus piedras
+2: Las piedras que rodean la zona son fuertes y no tienen ningún punto débil
+3: Vas muy por delante en puntos
+right: Correcto. Una invasión tiene que poder vivir o poder salir. Si puede, quita mucho más que una reducción.
+wrong: Unas piedras fuertes alrededor son una razón para no invadir: el invasor solo sería perseguido. Y quien va por delante no necesita arriesgar: le basta una reducción. Invade cuando la piedra pueda vivir dentro o conectar hacia fuera.
+
+[shoulder-and-cap]
+title: Dos jugadas de reducción
+text: El golpe al hombro, a, se juega en diagonal por encima de una piedra de la tercera línea. Obliga al rival a quedarse bajo: Negro puede empujar por la tercera línea y quedarse con un poco de territorio, mientras Blanco construye por encima y la zona deja de crecer.
+
+  El sombrero, b, se juega justo encima de una piedra, a un punto de distancia. Le cierra el camino hacia el centro.
+
+  Las dos jugadas son ligeras. Si Negro las ataca, Blanco puede alejarse de un salto, o incluso entregar la piedra si ya ha hecho su trabajo.
+
+[light]
+ask: Has reducido una zona de influencia, y tu rival ataca la piedra de reducción. ¿Cuál es la actitud correcta?
+1: Salvarla a cualquier precio: cada piedra cuenta
+2: Tratarla con ligereza: saltar hacia fuera, o entregarla si ya ha hecho su trabajo
+3: Ayudarla con otra piedra todavía más adentro
+right: Correcto. La piedra se jugó para hacer más pequeña la zona, y ya lo ha hecho. Si salvarla es fácil, salta hacia fuera. Si no, déjala y busca tu beneficio en otra parte.
+wrong: Una piedra de reducción no está ahí para salvarla a cualquier precio, e ir más adentro solo le da a tu rival más cosas que atacar. La piedra ya ha hecho más pequeña la zona. Salta hacia fuera si es fácil; si no, entrégala.
+
+[timing]
+title: ¿Cuándo?
+text: El momento justo es cuando una sola jugada más convertiría la zona en territorio. Antes, tu rival todavía puede elegir cómo construir alrededor de tu piedra. Después, ya no queda sitio.
+
+  Y cuenta primero. Si vas por delante, una reducción basta, y es segura. Si vas por detrás, puede que una reducción le deje demasiado a tu rival: entonces tienes que invadir, aunque sea arriesgado.
+
+[summary]
+title: ¿Por dentro o por fuera?
+text: Una zona de influencia se convierte en territorio con una jugada más. Actúa antes.
+
+  Invade cuando tu piedra pueda vivir dentro o conectar hacia fuera, y cuando el muro que regalas no vaya a hacerte daño.
+
+  Reduce cuando las piedras de alrededor sean fuertes, o cuando vayas por delante. Quédate sobre la línea que une las piedras más exteriores, y trata la piedra de reducción con ligereza.

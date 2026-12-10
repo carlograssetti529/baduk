@@ -344,15 +344,15 @@ The best result per exam is stored with the lesson progress (`data/course/ExamSc
 
 ## What is in the course now
 
-28 lessons with 201 steps; 91 of the steps are exercises. Four exams with 72 questions, and the
+32 lessons with 241 steps; 106 of the steps are exercises. Four exams with 79 questions, and the
 level test made from them. Every level is open from the start.
 
 | Exam | Questions | One sitting asks | Right answers to pass |
 |---|---|---|---|
 | Beginner | 27 | 15 | 12 |
 | Intermediate | 22 | 12 | 10 |
-| Expert | 12 | 8 | 7 |
-| Pro | 11 | 8 | 7 |
+| Expert | 17 | 10 | 8 |
+| Pro | 13 | 8 | 7 |
 
 | Level | Chapter | Lessons |
 |---|---|---|
@@ -367,9 +367,11 @@ level test made from them. Every level is open from the start.
 | | Capturing races and seki | Capturing races · Seki · An eye wins the race |
 | | Good shape | Good shape |
 | | The opening | Opening principles |
-| **Expert** - for club players | The endgame | Sente and gote |
-| | The whole board | Thickness · Ko fights |
-| **Pro** - study the way professionals do today | How to study | Study with the engine |
+| **Expert** - for club players | The whole board | Thickness · Ko fights |
+| | Who is ahead? | Count the game |
+| | The middle game | Attack and defence · Invasion and reduction |
+| | The endgame | Sente and gote |
+| **Pro** - study the way professionals do today | How to study | Study with the engine · A training plan |
 | | The modern opening | The early 3-3 invasion |
 
 Ideas for the next lessons, in the order a learner needs them: throw-ins in a capturing race, more

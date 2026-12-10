@@ -1,0 +1,79 @@
+title: Ataque y defensa
+about: Los grupos débiles deciden el medio juego. Aprende a verlos, a salvar los tuyos y a sacar provecho de los del rival.
+
+[weak]
+title: ¿Qué es un grupo débil?
+text: La piedra blanca marcada tiene piedras negras a los dos lados. No tiene sitio para formar una base en el borde, y no está conectada con ninguna compañera. Eso es un grupo débil.
+
+  Un grupo débil es una carga. Las jugadas que gastas en salvarlo no hacen puntos, y tu rival hace puntos mientras lo persigue.
+
+  Por eso, antes de cada jugada del medio juego, mira todo el tablero y pregúntate: ¿qué grupos son débiles? Primero los míos, después los del rival.
+
+[base]
+title: Una base
+text: Aquí la piedra todavía tiene sitio a la izquierda. Blanco 1 se extiende dos espacios por la tercera línea.
+
+  Las dos piedras están lo bastante cerca para que Negro no pueda cortarlas, y debajo y entre ellas hay sitio para hacer ojos. Esto se llama una base. Un grupo con base se puede dejar tranquilo durante mucho tiempo.
+
+[urgent]
+ask: Eres Blanco. La piedra negra marcada acaba de quitarte el sitio de la derecha. ¿Qué juegas: la extensión en a, o el punto grande del lado izquierdo en b?
+1: a
+2: b
+right: Correcto. La base no puede esperar. Si Blanco juega en b, Negro ocupa a: entonces la piedra blanca no tiene sitio a ningún lado, y Negro la ataca mientras construye en los dos. Lo urgente va antes que lo grande.
+wrong: Después de b, Negro juega en a. Entonces la piedra blanca no tiene sitio a ningún lado, y Negro la perseguirá construyendo en los dos lados. Una jugada que asienta un grupo débil va antes que cualquier punto grande.
+
+[run]
+title: ¿Sin base? Huye
+text: Ahora Negro ha ocupado los dos lados. Ya no hay base posible en el borde.
+
+  Entonces huye hacia el centro antes de que te encierren, con un salto de un espacio como Blanco 1. El salto de un espacio es rápido y casi no se puede cortar.
+
+  No intentes vivir en el pequeño espacio del borde arrastrándote por la segunda línea. Vivirías con dos o tres puntos mientras Negro construye un muro a tu alrededor... o no vivirías.
+
+[take-the-base]
+ask: Ahora eres Negro. La piedra blanca marcada todavía tiene sitio para una base. ¿Qué jugada la ataca: a o b?
+1: a
+2: b
+right: Correcto. La jugada en a le quita a la piedra el único sitio que tenía, y a la vez es una extensión desde la esquina negra. Una jugada de ataque que además construye es la mejor que hay.
+wrong: Después de b, Blanco se extiende hasta a y tiene una base: el ataque ha terminado antes de empezar. Primero quita la base en a. El punto que más necesita tu rival es el punto que debes ocupar.
+
+[distance]
+title: Persigue a distancia
+text: Blanco ha saltado hacia fuera. Negro persigue con el salto de caballo de 1: sale de una piedra negra y no toca las piedras blancas.
+
+  Eso importa. Una jugada que toca piedras enemigas invita a responder ahí mismo, con un hane o una extensión, y cada uno de esos intercambios deja a las piedras que querías atacar con más libertades y mejor forma.
+
+  Los jugadores dicen: ataca con el salto de caballo, huye con el salto de un espacio. Y también: no te pegues a las piedras que atacas.
+
+[contact]
+ask: Negro quiere seguir atacando las dos piedras blancas. ¿Qué es mejor: la jugada de contacto en a, o el salto de caballo en b?
+1: a
+2: b
+right: Correcto. La jugada en b guarda la distancia y no le da a Blanco nada contra lo que apoyarse. Blanco tiene que seguir huyendo, todavía sin ojos.
+wrong: En a, Negro toca la piedra. Blanco responde con un hane o estirándose a su lado, y con cada intercambio el grupo blanco gana libertades y mejor forma. Las jugadas de contacto fortalecen las piedras: las tuyas y las del rival. Úsalas para defender, no para atacar.
+
+[profit]
+title: Ataca para ganar, no para matar
+text: Negro 1 y 3 persiguen, Blanco 2 y 4 huyen. Blanco ha gastado cuatro piedras en este grupo y no tiene ni un ojo ni un punto de territorio.
+
+  Las piedras negras de la izquierda forman ahora un muro, y junto con la piedra de la esquina han convertido la parte inferior izquierda en una gran zona negra. Ese es el beneficio del ataque. Negro no necesita capturar nada.
+
+  Un grupo que huye hacia el centro abierto es muy difícil de matar. Si lo intentas, lo rodeas con una red demasiado fina, y tus propias piedras acaban cortadas. Persíguelo para sacar provecho, y detente cuando ya no haya más provecho que sacar.
+
+[aim]
+ask: El grupo débil de tu rival huye hacia el centro. ¿Qué debe buscar tu ataque?
+1: Capturar el grupo, cueste lo que cueste
+2: Ganar territorio o fuerza con cada jugada que lo persigue
+3: Rodearlo por completo antes de hacer cualquier otra cosa
+right: Correcto. Las jugadas de persecución que construyen algo son puro beneficio. Que el grupo viva al final casi no importa.
+wrong: Intentar matar suele fracasar: la red es demasiado fina, y los cortes que tiene cuestan más de lo que ganó el ataque. Persigue de modo que cada jugada tuya construya territorio o fuerza, y confórmate con eso.
+
+[summary]
+title: Primero, los grupos débiles
+text: Un grupo sin base y sin compañeras es débil. Busca los grupos débiles antes de cada jugada.
+
+  Al defender: haz una base con una extensión de dos espacios. Si no hay sitio, salta hacia el centro. Lo urgente antes que lo grande.
+
+  Al atacar: primero quita la base. Guarda la distancia: saltos de caballo, nada de contacto. Construye mientras persigues.
+
+  El objetivo de un ataque es el beneficio, no la captura.

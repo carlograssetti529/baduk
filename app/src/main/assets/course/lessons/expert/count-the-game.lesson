@@ -1,0 +1,81 @@
+# Counting the score during the game.
+#
+# The position: Black's wall E9 E8 E7 D7 D6 D5 D4 E4 E3 E2 E1, White's wall on the F line with E6 E5.
+# Black's area: A-D on lines 9 and 8 (8), A-C on lines 7 to 4 (12), A-D on lines 3 to 1 (12) = 32.
+# White's area: G-J on all nine lines = 27. Stones: 11 and 11. 22 + 32 + 27 = 81.
+# With a komi of 6.5 White has 33.5 against 32.
+lesson count-the-game
+
+page why
+
+page blocks
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O O . . .
+  . . . X X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+
+# The first line is open at E1 and F1: count as if the walls went straight on.
+quiz count-black
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O O . . .
+  . . . X X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+# A dead black stone at H5: 27 points of territory and one prisoner.
+quiz dead-stone
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O O . B .
+  . . . X X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+options 3
+answer 3
+
+page komi
+
+quiz who-is-ahead
+board 9
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . X X O . . .
+  . . . X O O . . .
+  . . . X O O . . .
+  . . . X X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+  . . . . X O . . .
+options 3
+answer 1
+
+page what-now
+
+quiz ahead
+options 3
+answer 2
+
+quiz behind
+options 3
+answer 2
+
+page check
+
+page summary

@@ -72,3 +72,17 @@ ask: What did the engines show about the walls a player gets in exchange for the
 1: They are worth even more than players had thought
 2: Players used to value them too highly
 explain: Players used to value such walls too highly. For generations the early invasion was thought to give away too much strength. Then the engines played it again and again, and they kept winning.
+
+[daily-problems]
+ask: Which daily practice builds reading strength fastest?
+1: One very hard problem that takes an hour
+2: Going through the answers of problems you have solved before
+3: Many problems that you can solve in your head within a minute or two
+explain: Reading grows with repetition at a level you can manage: many problems, solved in your head, each read to the end before you look at the answer. One very hard problem trains patience more than reading, and answers you already know train nothing.
+
+[same-mistake]
+ask: After every serious game you write down your three biggest mistakes. After ten games, one of them appears again and again. What does that tell you?
+1: What to work on next
+2: That reviewing does not help you
+3: That your opponents were lucky
+explain: A mistake that keeps coming back is your next lesson. That is why reviews are written down: they turn single games into a training plan.

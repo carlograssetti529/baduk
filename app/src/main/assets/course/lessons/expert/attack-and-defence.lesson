@@ -1,0 +1,154 @@
+# Attack and defence: weak groups, the base, running, and how to chase.
+#
+# All pictures show the lower left of the 19x19 board (A-N, lines 1-13). The white stone K3 stands
+# between Black's G3 and N3: each is two points away, so K3 cannot extend two spaces to either side.
+# G3 is the point both players want: for White it is the two-space extension (H3 and J3 between),
+# for Black it takes that room away and is an extension from the corner stone D4 at the same time.
+#
+# These are questions of judgement, not of reading: the answers follow the principles every
+# textbook teaches (urgent before big, take the base first, do not attach to what you attack).
+lesson attack-and-defence
+
+page weak
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . X . . W . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+
+page base
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . 1 . . O . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+quiz urgent
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . b . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . . a . . O . . B
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+options 2
+answer 1
+
+page run
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . 1 . . .
+  . . . X . . . . . . . . .
+  . . . . . . X . . O . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+quiz take-the-base
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . b . . .
+  . . . X . . . . . . . . .
+  . . . . . . a . . W . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+options 2
+answer 1
+
+page distance
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . 1 . O . . .
+  . . . X . . . . . . . . .
+  . . . . . . X . . O . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+
+quiz contact
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . b a O . . .
+  . . . X . . . . . . . . .
+  . . . . . . X . . O . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+options 2
+answer 2
+
+# Black 1 and 3 chase from the left, White 2 and 4 run.
+page profit
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . 4 . . .
+  . . . . . . . . . . . . .
+  . . . . . . . 3 . 2 . . .
+  . . . . . . . . . . . . .
+  . . . . . . . 1 . O . . .
+  . . . X . . . . . . . . .
+  . . . . . . X . . O . . X
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+
+quiz aim
+options 3
+answer 2
+
+page summary

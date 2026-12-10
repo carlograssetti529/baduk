@@ -1,0 +1,96 @@
+title: Cuenta la partida
+about: Los jugadores fuertes cuentan durante la partida, y dejan que el marcador decida cómo juegan.
+
+[why]
+title: ¿Para qué contar?
+text: La mayoría de los jugadores solo cuenta cuando la partida ha terminado. Los jugadores fuertes cuentan varias veces durante la partida.
+
+  No cuentan para saber antes el resultado. Cuentan para elegir su próxima jugada. Si vas por delante, una jugada segura es la mejor jugada. Si vas por detrás, una jugada segura pierde la partida poco a poco, y tienes que intentar algo.
+
+  No puedes saber qué clase de jugada hace falta si no conoces el marcador.
+
+[blocks]
+title: Cuenta por bloques
+text: No cuentes los puntos de uno en uno. Busca rectángulos.
+
+  La zona de Negro: dos filas de cuatro arriba, cuatro filas de tres en el medio, tres filas de cuatro abajo. Son 8, 12 y 12: 32 puntos.
+
+  La zona de Blanco tiene tres puntos de ancho y nueve filas de alto: 27 puntos.
+
+  Durante la partida las fronteras no están terminadas. Entonces imagina que cada muro sigue recto hasta el borde, y cuenta lo que queda detrás.
+
+[count-black]
+ask: Aquí el borde inferior todavía está abierto. Cuenta como si los dos muros bajaran rectos hasta el borde. ¿Cuántos puntos tiene Negro?
+1: 28
+2: 32
+3: 36
+right: Correcto, 32. Los dos puntos abiertos de la primera línea se llenarán con piedras, una de cada jugador, así que no son territorio de nadie.
+wrong: Imagina una piedra negra y una blanca en los dos puntos abiertos de la primera línea. Después cuenta por bloques los puntos vacíos de la izquierda: 8 arriba, 12 en el medio y 12 abajo.
+
+[dead-stone]
+ask: La piedra negra marcada no tiene sitio para vivir: está muerta. ¿Cuántos puntos vale ahora la zona de Blanco?
+1: 26
+2: 27
+3: 28
+right: Correcto, 28. Al final de la partida la piedra muerta se retira del tablero: su punto vuelve a ser territorio, y la piedra es un prisionero. Una piedra muerta cuenta dos veces.
+wrong: La piedra muerta se retirará del tablero al final. Entonces Blanco tiene los 27 puntos de territorio, y además un prisionero: 28.
+
+[komi]
+title: No olvides el komi
+text: Blanco juega segundo y recibe puntos por ello: el komi. Son 6,5 puntos con las reglas coreanas y japonesas, y 7,5 con las chinas.
+
+  Suma también los prisioneros de cada jugador.
+
+  Después compara. En un tablero de verdad los números no serán exactos, y no hace falta que lo sean. Lo que quieres saber es: ¿voy claramente por delante, claramente por detrás, o está igualado?
+
+[who-is-ahead]
+ask: Negro tiene 32 puntos y Blanco 27. Nadie tiene prisioneros, y el komi es de 6,5. ¿Quién va por delante?
+1: Blanco, por 1,5 puntos
+2: Negro, por 5 puntos
+3: Negro, por 1,5 puntos
+right: Correcto. 27 más 6,5 son 33,5 para Blanco, contra 32 de Negro. Negro tiene más en el tablero y aun así va por detrás.
+wrong: Suma el komi a los puntos de Blanco: 27 más 6,5 son 33,5. Negro tiene 32. Blanco va por delante por 1,5 puntos, aunque Negro tenga más territorio en el tablero.
+
+[what-now]
+title: Deja que el marcador elija tu jugada
+text: Cuando vas por delante: juega sencillo. Defiende tus puntos débiles. Reduce en lugar de invadir. Evita los ko y las luchas que podrían darle la vuelta a la partida. No necesitas más; necesitas que nada salga mal.
+
+  Cuando vas por detrás: las jugadas tranquilas no bastan. Busca el lugar donde tu rival es más débil: invade, corta, empieza un ko. Si falla, pierdes por más, pero ya ibas perdiendo.
+
+  Cuando está igualado: cada punto cuenta. Juega la jugada más grande, y toma sente siempre que puedas.
+
+[ahead]
+ask: Has contado: vas unos 12 puntos por delante. Podrías invadir muy adentro en la zona de tu rival, o defender un punto de corte de tu propio muro. ¿Qué jugada va con el marcador?
+1: La invasión: cuantos más puntos, mejor
+2: La defensa: cuando vas por delante, quítale las oportunidades a tu rival
+3: Ninguna: empieza un ko
+right: Correcto. Doce puntos bastan para ganar. La única manera de perder ahora es un desastre, y un punto de corte en tu propio muro es donde empiezan los desastres.
+wrong: Vas ganando por doce puntos. Una invasión o un ko pueden salir mal y darle la vuelta a la partida; la defensa no. Cuando vas por delante, elimina los riesgos.
+
+[behind]
+ask: Vas unos 8 puntos por detrás, y solo quedan jugadas pequeñas de final: la más grande vale 3 puntos. ¿Y ahora?
+1: Jugar el final con calma y esperar un error
+2: Buscar un último lugar donde luchar: una invasión, un corte, un ko
+3: Pasar
+right: Correcto. Las jugadas pequeñas de final no pueden recuperar ocho puntos. Solo un riesgo puede. Para eso se cuenta: para ver a tiempo que el camino tranquilo lleva a la derrota.
+wrong: Con las jugadas de final que quedan no puedes recuperar ocho puntos. Tu única oportunidad es una lucha en la que tu rival pueda equivocarse: una invasión, un corte o un ko.
+
+[check]
+title: Estima y después comprueba
+text: Contar es una habilidad, y Baduk Lens puede entrenarla.
+
+  En una de tus partidas, detente en el medio juego y cuenta: ¿quién va por delante, y por cuánto? Di el número en voz alta.
+
+  Después coloca la posición en el tablero de análisis, o escanéala, y mira la ventaja en puntos que muestra el motor.
+
+  Si te has equivocado en más de cinco puntos, averigua dónde. Casi siempre es un grupo que creías seguro, o una zona abierta que contaste como territorio.
+
+[summary]
+title: Cuenta y después juega
+text: Cuenta por bloques, e imagina que los muros sin terminar siguen rectos hasta el borde.
+
+  Una piedra muerta cuenta dos veces. Suma los prisioneros, y suma el komi de Blanco.
+
+  Por delante: sencillo y seguro. Por detrás: busca una lucha. Igualado: la jugada más grande, y sente.
+
+  Cuenta al menos tres veces en cada partida: después de la apertura, en el medio juego y antes del final.

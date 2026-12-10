@@ -1,7 +1,7 @@
 # The exam at the end of the Expert level. How to write an exam: docs/COURSE.md.
 
 exam expert-exam
-ask 8
+ask 10
 pass 80
 
 quiz sente
@@ -127,3 +127,87 @@ board 13
   . . . . . O O O O X O O .
   . . . . . O . B B W . O .
 right N10
+
+# The lower right of the 19x19 board (G-T). White's K3 can still extend two spaces to N3.
+quiz take-base
+from attack-and-defence
+board 19 bottom-right 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . a . . . . . . . . .
+  . . . . . . . . . X . . .
+  X . . W . . b . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+options 2
+answer 2
+
+# a: the knight's move from N3. b: the contact move next to K5.
+quiz chase
+from attack-and-defence
+board 19 bottom-right 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . O b a . . . . . . .
+  . . . . . . . . . X . . .
+  X . . O . . X . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+options 2
+answer 1
+
+# The line between K4 and Q10 runs through N7. A stone at N3 cannot extend two spaces: K3 and Q3
+# would touch black stones.
+quiz invade-or-reduce
+from invasion-and-reduction
+board 19 bottom-right 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . X . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . a . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . X . . .
+  . . . . . . b . . . B . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+options 2
+answer 1
+
+# Black: F-J on lines 9 and 8 (8), G-J on lines 7 to 4 (12), F-J on lines 3 to 1 (12) = 32.
+# White: A-C on nine lines = 27, two prisoners, komi 6.5 = 35.5.
+quiz count-score
+from count-the-game
+board 9
+  . . . O X . . . .
+  . . . O X . . . .
+  . . . O X X . . .
+  . . . O O X . . .
+  . . . O O X . . .
+  . . . O X X . . .
+  . . . O X . . . .
+  . . . O X . . . .
+  . . . O X . . . .
+options 3
+answer 3
+
+quiz score-strategy
+from count-the-game
+options 3
+answer 1

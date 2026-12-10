@@ -50,16 +50,22 @@ lesson opening-principles
 exam intermediate-exam
 
 level expert
-chapter endgame
-lesson sente-and-gote
 chapter whole-board
 lesson thickness
 lesson ko-fights
+chapter judgement
+lesson count-the-game
+chapter middle-game
+lesson attack-and-defence
+lesson invasion-and-reduction
+chapter endgame
+lesson sente-and-gote
 exam expert-exam
 
 level pro
 chapter study
 lesson study-with-the-engine
+lesson training-plan
 chapter modern-opening
 lesson three-three-invasion
 exam pro-exam
