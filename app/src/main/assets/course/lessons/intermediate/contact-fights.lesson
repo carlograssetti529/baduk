@@ -1,0 +1,126 @@
+# Fighting at close range: the hane at the head of two stones, and the crosscut.
+#
+# The pairs D2 D3 (Black) and E2 E3 (White) have four liberties each. After Black E4 the white pair
+# has three: E1, F2, F3.
+# The crosscut D4 E5 (Black) against D5 E4 (White): every stone has two liberties. After Black D3
+# the stones D4 D3 have four (C4, C3, D2, E3). After Black C5 and White D6 instead, White's D5 D6
+# have three (C6, D7, E6); Black's C5 has three, D4 two and E5 two.
+lesson contact-fights
+
+page touch
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . b a . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+
+page hane-at-head
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . 1 . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+
+quiz count-after-hane
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . B . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+options 3
+answer 2
+
+page white-first
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . 1 . . . . .
+  . . . X O . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+to-play white
+
+# The pairs point to the right: the head of White's B5 C5 is D5.
+tap find-head
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . O O . . . . . .
+  . X X . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right D5
+
+page crosscut
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page extend
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . O X . . . .
+  . . . X O . . . .
+  . . . 1 . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+page atari-instead
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . 2 . . . . .
+  . . 1 O X . . . .
+  . . . X O . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+
+# a: the atari on E5. b: the extension from E4.
+quiz which
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . X O a . . .
+  . . . O X . . . .
+  . . . . b . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 2
+answer 2
+
+page summary

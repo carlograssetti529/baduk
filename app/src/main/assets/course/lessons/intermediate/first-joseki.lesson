@@ -1,0 +1,149 @@
+# A first joseki: the 4-4 point, the low approach, the knight's-move answer, the slide, the 3-3
+# point and the two-space extension. Lower left of the 19x19 board (A-N, lines 1-13):
+#   Black D4 - White F3 - Black C6 - White D2 - Black C3 - White J3.
+# From F3 the two-space extension is J3: G3 and H3 lie between. In the other direction it would be
+# C3, where a black stone stands - so the "tap" step has one right point.
+lesson first-joseki
+
+page what
+
+page approach
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . 2 . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . 1 . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+page slide
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . 2 . . O . . . . . . .
+  . . . 1 . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+page extend
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . X . . O . . 1 . . . .
+  . . . O . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+
+quiz fair
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . X . . O . . O . . . .
+  . . . O . . . . . . . . .
+  . . . . . . . . . . . . .
+options 3
+answer 3
+
+tap extension
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . X . . O . . . . . . .
+  . . . O . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+right J3
+
+# White has played elsewhere: Black takes the point of the extension himself.
+page if-not
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . X . . O . . 1 . . . .
+  . . . O . . . . . . . . .
+  . . . . . . . . . . . . .
+
+quiz why-slide
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . . . . O . . . . . . .
+  . . . a . . . . . . . . .
+  . . . . . . . . . . . . .
+to-play white
+options 3
+answer 1
+
+page meaning
+
+page summary
+board 19 bottom-left 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . X . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . X . . . . . . . . .
+  . . X . . O . . O . . . .
+  . . . O . . . . . . . . .
+  . . . . . . . . . . . . .

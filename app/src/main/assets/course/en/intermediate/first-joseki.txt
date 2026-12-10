@@ -1,0 +1,80 @@
+title: Your first joseki
+about: A joseki is a sequence in the corner that is fair to both players. Learn one well - and learn why each move is played.
+
+[what]
+title: What is a joseki?
+text: The opening is fought over the corners. Over a very long time players have found sequences there in which neither side can do better. Such a sequence is called a joseki.
+
+  There are thousands of them, and nobody needs them all. What matters is to understand why each move is played. Then you will find good moves even when your opponent leaves the book.
+
+  This lesson takes one joseki, the best one to start with, and looks at every move.
+
+[approach]
+title: Approach and answer
+text: Black has a stone on the 4-4 point. White 1 approaches it from a knight's move away, on the third line. White does not want Black to enclose the corner.
+
+  Black 2 answers with a knight's move on the other side. It keeps the corner stone strong and stakes out the left side.
+
+  Black does not touch the white stone: a contact move would invite White to answer right there and grow stronger.
+
+[slide]
+title: The slide and the 3-3 point
+text: White 1 slides under the black stones to the second line. It takes away the room Black needs for eyes in the corner, and it gives White's own stones room for eyes.
+
+  Black 2 on the 3-3 point shuts the door. The corner is Black's territory now, and Black's stones have a base.
+
+[extend]
+title: The extension
+text: White 1 extends two spaces along the third line. Now White's stones have a base too.
+
+  The joseki is complete: five moves, and each side has a settled group.
+
+[fair]
+ask: Look at the result. Who has done better?
+1: Black: the corner is the most valuable place
+2: White: a whole group on the lower side
+3: Neither: both have a safe group and something to show for it
+right: Right. Black has the corner and a start on the left side, and it is Black's turn. White has a safe group on the lower side. Neither can complain: that is what makes it a joseki.
+wrong: Black has the corner and a start on the left side. White has a safe group on the lower side. The result is even - that is what the word joseki means.
+
+[extension]
+ask: White has slid in, and Black has taken the 3-3 point. Finish the joseki for White: tap the point of the two-space extension on the third line.
+right: Yes. Two empty points lie between the stones: far enough to make room for eyes, close enough that Black cannot cut.
+wrong: Not there. Start from White's stone on the third line and count along that line, away from the corner: leave two points empty and play on the next one.
+hint: Along the third line, away from the corner, with two empty points in between.
+
+[if-not]
+title: If White leaves it out
+text: Suppose White plays somewhere else instead. Then Black takes the very same point with 1.
+
+  White's two stones have no base any more. They have to run towards the centre, and Black will chase them and build on both sides.
+
+  This is how you punish a move that was left out: ask what job it had, and take that point yourself.
+
+[why-slide]
+ask: In the joseki White slides to the point a. What is that move for?
+1: It takes away Black's room for eyes in the corner and makes room for White's own
+2: It captures the black corner stone
+3: It makes as much territory as possible on the second line
+right: Right. The fight is about bases. The slide undermines Black's base and builds White's - which is why Black answers on the 3-3 point at once.
+wrong: Nothing is captured, and the second line makes very little territory. The slide is about eyes: it takes room away from Black's corner stones and gives room to White's.
+
+[meaning]
+title: Five moves, five reasons
+text: The approach: do not let your opponent close the corner.
+
+  The answer: keep your stone strong, and take a side.
+
+  The slide: make room for your eyes, and take your opponent's away.
+
+  The 3-3 point: keep the corner and your base.
+
+  The extension: complete your base.
+
+  When your opponent plays something else, ask which of these jobs has been left undone. The answer is usually your next move.
+
+[summary]
+title: Understand, do not memorise
+text: This joseki has been played for generations, and it is still played. Today's engines often choose other moves in this corner, such as an early invasion at the 3-3 point. The ideas stay the same: strong stones, a base for each group, and nothing left undone.
+
+  Learn more joseki the same way: a few of them, and every move with its reason.

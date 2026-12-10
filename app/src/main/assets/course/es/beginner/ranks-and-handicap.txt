@@ -1,0 +1,63 @@
+title: Rangos y hándicap
+about: Cómo miden su fuerza los jugadores de go, y cómo un jugador más fuerte y uno más débil pueden jugar una partida justa.
+
+[ranks]
+title: Kyu y dan
+text: Los jugadores de go tienen rangos. Un principiante empieza alrededor de 30 kyu. Cuando mejoras, el número baja: 20 kyu, 10 kyu, 5 kyu y, por fin, 1 kyu.
+
+  Después de 1 kyu vienen los rangos dan, y ahora el número sube: 1 dan, 2 dan, y así hasta unos 7 dan para los aficionados más fuertes.
+
+  Los profesionales tienen sus propios rangos dan, del 1 al 9. Incluso un profesional de 1 dan es más fuerte que casi todos los aficionados.
+
+[order]
+ask: Tres jugadores: uno es 15 kyu, otro 3 kyu y otro 3 dan. ¿Quién es el más débil y quién el más fuerte?
+1: 15 kyu es el más débil; 3 dan, el más fuerte
+2: 3 kyu es el más débil; 15 kyu, el más fuerte
+3: 3 dan es el más débil; 15 kyu, el más fuerte
+right: Correcto. Los números de kyu bajan cuando mejoras, y los rangos dan vienen después.
+wrong: Los números de kyu van hacia abajo: 15 kyu es más débil que 3 kyu. Los rangos dan vienen después de 1 kyu, así que 3 dan es el más fuerte de los tres.
+
+[handicap]
+title: Piedras de hándicap
+text: Cuando se encuentran dos jugadores de fuerza distinta, el más débil juega con Negro y pone piedras extra en el tablero antes de empezar. Son las piedras de hándicap, y se colocan en los puntos estrella.
+
+  La regla práctica: una piedra por cada rango de diferencia. Aquí Negro tiene cuatro piedras: una partida justa entre, por ejemplo, un 6 kyu y un 2 kyu.
+
+  Si la diferencia es de un solo rango, el más débil simplemente juega con Negro, y Blanco no recibe komi.
+
+[how-many]
+ask: Un 9 kyu juega contra un 5 kyu en el tablero grande. ¿Cuántas piedras de hándicap hacen justa la partida?
+1: Dos
+2: Cuatro
+3: Nueve
+right: Correcto. Cuatro rangos de diferencia, cuatro piedras.
+wrong: Cuenta los rangos que hay entre los dos: de 9 kyu a 5 kyu van cuatro pasos. Una piedra por cada uno: cuatro piedras de hándicap.
+
+[who-first]
+title: Blanco juega primero
+text: Las piedras de hándicap cuentan como la primera jugada de Negro. Por eso, en una partida con hándicap, la primera jugada sobre el tablero es de Blanco, como Blanco 1 aquí.
+
+  Además, en una partida con hándicap Blanco no recibe komi, o solo medio punto para que la partida no pueda acabar en empate.
+
+[first]
+ask: Las piedras de hándicap ya están en el tablero. ¿Quién juega ahora?
+1: Negro
+2: Blanco
+right: Correcto. Colocar las piedras de hándicap fue la jugada de Negro. Ahora le toca a Blanco.
+wrong: Colocar las piedras de hándicap fue la primera jugada de Negro. Así que ahora juega Blanco.
+
+[use]
+title: Cómo usar tus piedras
+text: Las piedras de hándicap son fuerza. No están ahí para defenderlas una por una.
+
+  Mantén tus piedras conectadas y juega jugadas sencillas y sólidas. Cuando Blanco se acerque a tus piedras, ataca: Blanco tiene que entrar en tus posiciones para alcanzarte, y una piedra que entra cerca de piedras fuertes es débil.
+
+  No sigas a Blanco por todo el tablero. Responde cuando una jugada amenace algo; si no, ocupa tú el punto más grande.
+
+[progress]
+title: Una escalera para subir
+text: Los rangos hacen visible tu progreso. Contra el mismo rival necesitarás cada vez menos piedras.
+
+  Los primeros pasos son rápidos: jugando con regularidad y con las lecciones de esta aplicación, la mayoría de la gente sale de los veintitantos kyu en unas semanas o meses. Después, cada paso lleva más tiempo. Llegar a 1 dan cuesta a la mayoría de los jugadores varios años, y es un verdadero logro.
+
+  Haz de vez en cuando la prueba de nivel y los exámenes de esta aplicación. No te dan un rango, pero te muestran qué lecciones conviene repetir.

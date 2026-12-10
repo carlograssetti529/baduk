@@ -311,3 +311,73 @@ board 9
   . . . . . . . . .
   . . . . . . . . .
 right E5
+
+# The joseki of the lesson, in the lower right. From O3 the two-space extension is L3.
+tap joseki-extension
+from first-joseki
+board 19 bottom-right 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . X . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . X . . .
+  . . . . . . . O . . X . .
+  . . . . . . . . . O . . .
+  . . . . . . . . . . . . .
+to-play white
+right L3
+
+quiz joseki-last-move
+from first-joseki
+board 19 bottom-right 13
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . . X . .
+  . . . . . . . . . . . . .
+  . . . . . . . . . X . . .
+  . . . . W . . O . . X . .
+  . . . . . . . . . O . . .
+  . . . . . . . . . . . . .
+options 3
+answer 1
+
+# The pairs F9 F8 (White) and G9 G8 (Black) hang from the upper edge: White's head is F7.
+tap head-of-two
+from contact-fights
+board 9
+  . . . . . O X . .
+  . . . . . O X . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right F7
+
+# a: the extension from E5. b: the atari on F5.
+quiz crosscut-answer
+from contact-fights
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . a . . . .
+  . . . . X O b . .
+  . . . . O X . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+options 2
+answer 1

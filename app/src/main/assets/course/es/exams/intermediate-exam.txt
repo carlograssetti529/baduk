@@ -117,3 +117,24 @@ explain: La piedra marcada está dentro de una boca de tigre: piedras negras por
 [bamboo]
 ask: Blanco ha empujado dentro de la junta de bambú con la piedra marcada. Toca el punto donde Negro debe responder.
 explain: Una junta de bambú tiene dos puntos entre sus parejas. Cuando el rival ocupa uno, ocupa tú el otro: así todas las piedras quedan conectadas. Si Negro juega en otra parte, Blanco ocupa el segundo punto y corta las parejas.
+
+[joseki-extension]
+ask: Juega Blanco. Termina el joseki: toca el punto de la extensión de dos espacios, en la tercera línea, que le da una base a Blanco.
+explain: Por la tercera línea, alejándose de la esquina, con dos puntos vacíos entre las piedras. Es lo bastante lejos para tener sitio para ojos y lo bastante cerca para que no se puedan cortar. Ahora los dos jugadores tienen un grupo asentado.
+
+[joseki-last-move]
+ask: La piedra marcada fue la última jugada de este joseki. ¿Para qué sirve?
+1: Les da una base a las piedras blancas
+2: Ataca la esquina negra
+3: Convierte el lado inferior en territorio blanco
+explain: Una base. Sin la extensión, las dos piedras blancas no tendrían sitio para ojos: Negro jugaría en ese punto y las perseguiría. La esquina está a salvo detrás de la piedra del punto 3-3, y el lado inferior está muy lejos de ser territorio.
+
+[head-of-two]
+ask: Juega Negro. Toca la cabeza de las dos piedras blancas: el punto que tienen delante, hacia el tablero abierto.
+explain: Las dos piedras blancas cuelgan del borde superior y apuntan hacia abajo, hacia el tablero. El punto que tienen justo delante es su cabeza. Una piedra negra ahí les quita una libertad y les impide crecer hacia el centro: es el hane en la cabeza de dos piedras.
+
+[crosscut-answer]
+ask: Un corte cruzado. Juega Negro: ¿a o b?
+1: a
+2: b
+explain: Extiende en a. Las dos piedras negras tienen entonces cuatro libertades, y Blanco sigue teniendo dos piedras débiles que cuidar. El atari en b solo hace que Blanco extienda, y las piedras negras siguen separadas. Ante un corte cruzado, extiende.

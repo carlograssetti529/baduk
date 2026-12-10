@@ -369,3 +369,13 @@ board 9
   . . . . . . . . .
   . . . . . . . . .
 right D5
+
+quiz rank-order
+from ranks-and-handicap
+options 3
+answer 3
+
+quiz handicap-first
+from ranks-and-handicap
+options 3
+answer 2

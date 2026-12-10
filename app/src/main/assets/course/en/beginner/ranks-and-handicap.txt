@@ -1,0 +1,63 @@
+title: Ranks and handicap
+about: How Go players measure their strength, and how a stronger and a weaker player can still have a fair game.
+
+[ranks]
+title: Kyu and dan
+text: Go players have ranks. A beginner starts at about 30 kyu. As you get stronger the number goes down: 20 kyu, 10 kyu, 5 kyu, and at last 1 kyu.
+
+  After 1 kyu come the dan ranks, and now the number goes up: 1 dan, 2 dan, and so on, up to about 7 dan for the strongest amateurs.
+
+  Professional players have dan ranks of their own, from 1 to 9. Even a professional 1 dan is stronger than almost every amateur.
+
+[order]
+ask: Three players: one is 15 kyu, one is 3 kyu, one is 3 dan. Who is the weakest, and who is the strongest?
+1: 15 kyu is the weakest, 3 dan the strongest
+2: 3 kyu is the weakest, 15 kyu the strongest
+3: 3 dan is the weakest, 15 kyu the strongest
+right: Right. Kyu numbers count down as you improve, and the dan ranks come after them.
+wrong: Kyu numbers count down: 15 kyu is weaker than 3 kyu. The dan ranks come after 1 kyu, so 3 dan is the strongest of the three.
+
+[handicap]
+title: Handicap stones
+text: When two players of different strength meet, the weaker one takes Black and puts extra stones on the board before the game begins. These are handicap stones, and they go on the star points.
+
+  The rule of thumb: one stone for each rank of difference. Here Black has four stones: a fair game between, say, a 6 kyu and a 2 kyu.
+
+  If the difference is only one rank, the weaker player simply takes Black, and White gets no komi.
+
+[how-many]
+ask: A 9 kyu plays a 5 kyu on the big board. How many handicap stones make the game fair?
+1: Two
+2: Four
+3: Nine
+right: Right. Four ranks of difference, four stones.
+wrong: Count the ranks between them: from 9 kyu to 5 kyu is four steps. One stone for each: four handicap stones.
+
+[who-first]
+title: White moves first
+text: The handicap stones count as Black's first move. So in a handicap game White makes the first move on the board, as White 1 does here.
+
+  White also gets no komi in a handicap game, or only half a point so that the game cannot end in a draw.
+
+[first]
+ask: The handicap stones are on the board. Who plays next?
+1: Black
+2: White
+right: Right. Placing the handicap stones was Black's move. Now it is White's turn.
+wrong: Placing the handicap stones was Black's first move. So White plays next.
+
+[use]
+title: How to use your stones
+text: Handicap stones are strength. They are not there to be defended one by one.
+
+  Keep your stones connected and play simple, solid moves. When White comes close to your stones, attack: White has to enter your positions to catch up, and a stone that enters near strong stones is weak.
+
+  Do not follow White around the board. Answer when a move threatens something; otherwise take the biggest point yourself.
+
+[progress]
+title: A ladder to climb
+text: Ranks make your progress visible. Against the same opponent you will need fewer and fewer stones.
+
+  The first steps are quick: with regular play and the lessons in this app, most people climb out of the twenties within a few weeks or months. After that every step takes longer. Reaching 1 dan takes most players some years - and it is a real achievement.
+
+  Take the level test and the exams in this app from time to time. They do not give you a rank, but they show you which lessons to repeat.

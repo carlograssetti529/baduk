@@ -117,3 +117,24 @@ explain: The marked stone stands in a tiger's mouth: black stones on three sides
 [bamboo]
 ask: White has pushed into the bamboo joint with the marked stone. Tap the point where Black must answer.
 explain: A bamboo joint has two points between its pairs. When the opponent takes one, take the other: then all the stones are connected. Anywhere else, White plays on the second point and cuts the pairs apart.
+
+[joseki-extension]
+ask: White to play. Finish the joseki: tap the point of the two-space extension on the third line that gives White a base.
+explain: Along the third line, away from the corner, with two empty points between the stones. That is far enough to make room for eyes and close enough that the stones cannot be cut. Now both players have a settled group.
+
+[joseki-last-move]
+ask: The marked stone was the last move of this joseki. What is it for?
+1: It gives White's stones a base
+2: It attacks Black's corner
+3: It turns the lower side into White's territory
+explain: A base. Without the extension White's two stones would have no room for eyes: Black would play on that point himself and chase them. The corner is safe behind the 3-3 stone, and the lower side is far from being territory.
+
+[head-of-two]
+ask: Black to play. Tap the head of the two white stones: the point in front of them, towards the open board.
+explain: The two white stones hang from the upper edge and point down into the board. The point just in front of them is their head. A black stone there takes a liberty away and stops the pair from growing towards the centre: the hane at the head of two stones.
+
+[crosscut-answer]
+ask: A crosscut. Black to play: a or b?
+1: a
+2: b
+explain: Extend at a. The two black stones then have four liberties, and White still has two weak stones to look after. The atari at b only makes White extend, and Black's stones stay split. When crosscut, extend.

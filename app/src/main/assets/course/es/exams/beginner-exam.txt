@@ -132,3 +132,17 @@ explain: La piedra tiene dos libertades: una en el borde y otra en el lado abier
 [atari-friend]
 ask: Negro quiere capturar la piedra marcada. Toca el punto donde debe dar atari.
 explain: Entre la piedra marcada y su compañera de la izquierda. Desde ahí la piedra solo puede huir hacia abajo, entre dos piedras negras, y la jugada siguiente la captura. Tras un atari desde abajo se uniría a su compañera y estaría a salvo.
+
+[rank-order]
+ask: ¿Cuál de estos jugadores es el más fuerte?
+1: 20 kyu
+2: 8 kyu
+3: 2 kyu
+explain: Los números de kyu van hacia abajo: cuanto más pequeño es el número, más fuerte es el jugador. Después de 1 kyu vienen los rangos dan, y esos van hacia arriba.
+
+[handicap-first]
+ask: Un 12 kyu y un 9 kyu juegan una partida con hándicap. Negro ha puesto tres piedras en el tablero. ¿Quién hace la jugada siguiente?
+1: Negro
+2: Blanco
+3: Quien gane el sorteo de colores
+explain: Blanco. Las piedras de hándicap fueron la primera jugada de Negro, así que ahora juega Blanco. En una partida con hándicap, el jugador más débil siempre juega con Negro.

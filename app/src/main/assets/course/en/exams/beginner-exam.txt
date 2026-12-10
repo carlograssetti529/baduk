@@ -132,3 +132,17 @@ explain: The stone has two liberties: one on the edge, one on the open side. Bla
 [atari-friend]
 ask: Black wants to capture the marked stone. Tap the point where Black should give atari.
 explain: Between the marked stone and its friend on the left. From there the stone can only run downwards, between two black stones, and the next move captures it. After an atari from below it would join its friend and be safe.
+
+[rank-order]
+ask: Which of these players is the strongest?
+1: 20 kyu
+2: 8 kyu
+3: 2 kyu
+explain: Kyu numbers count down: the smaller the number, the stronger the player. After 1 kyu come the dan ranks, and those count up.
+
+[handicap-first]
+ask: A 12 kyu and a 9 kyu play a handicap game. Black has put three stones on the board. Who makes the next move?
+1: Black
+2: White
+3: Whoever wins the draw for colours
+explain: White. The handicap stones were Black's first move, so White plays next. In a handicap game the weaker player always takes Black.

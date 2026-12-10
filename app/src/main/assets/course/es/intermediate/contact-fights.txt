@@ -1,0 +1,73 @@
+title: Cuando las piedras se tocan
+about: Dos proverbios para la lucha cuerpo a cuerpo: el hane en la cabeza de dos piedras, y qué hacer ante un corte cruzado.
+
+[touch]
+title: Lado a lado
+text: Dos piedras negras y dos piedras blancas están lado a lado. Cada pareja tiene cuatro libertades.
+
+  En una lucha así, las libertades lo son todo. La pareja que gana libertades es fuerte; la que las pierde está en apuros.
+
+  Cada pareja tiene una cabeza: el punto que tiene delante, hacia el tablero abierto. La cabeza de Blanco es a; la de Negro, b.
+
+[hane-at-head]
+title: El hane en la cabeza de dos piedras
+text: Negro 1 dobla alrededor de la cabeza de las dos piedras blancas. Es el hane en la cabeza de dos piedras.
+
+  A la pareja blanca solo le quedan tres libertades, y ya no puede crecer hacia el centro: una piedra negra le cierra el paso.
+
+  El proverbio dice: juega el hane en la cabeza de dos piedras sin pensarlo. Casi siempre es la mejor jugada de la zona.
+
+[count-after-hane]
+ask: Negro ha jugado la piedra marcada. ¿Cuántas libertades tienen ahora las dos piedras blancas?
+1: Dos
+2: Tres
+3: Cuatro
+right: Correcto, tres: una en la primera línea y dos al lado. El punto de su cabeza ya no está.
+wrong: Cuenta los puntos vacíos junto a las dos piedras blancas: uno debajo, en la primera línea, y dos a su derecha. El punto de arriba ahora es negro. Tres.
+
+[white-first]
+title: Quien llega primero
+text: Si le toca a Blanco, Blanco juega la misma idea: el hane en la cabeza de las dos piedras negras.
+
+  Ahora es la pareja negra la que tiene tres libertades y no puede crecer. Por eso el proverbio dice «sin pensarlo»: para los dos jugadores, este punto vale más que casi cualquier otra cosa cercana.
+
+[find-head]
+ask: Juega Negro. Toca la cabeza de las dos piedras blancas: el punto que tienen delante, hacia el tablero abierto.
+right: Sí. La pareja blanca ha perdido una libertad y su salida, y tu piedra está delante de ella.
+wrong: Ahí no. Las dos piedras blancas apuntan hacia el tablero abierto, a la derecha. Juega en el punto que tienen justo delante.
+hint: Sigue la línea de las dos piedras blancas alejándote del borde.
+
+[crosscut]
+title: El corte cruzado
+text: Las dos piedras negras están cortadas por las blancas, y las blancas por las negras. Es un corte cruzado. Cada una de las cuatro piedras tiene solo dos libertades.
+
+  El primer impulso es dar atari. Casi siempre es un error. El proverbio dice: ante un corte cruzado, extiende.
+
+[extend]
+title: Extiende
+text: Negro 1 extiende desde una de las piedras. Estas dos piedras negras tienen ahora cuatro libertades y ya no necesitan más cuidados.
+
+  No se ha regalado nada. Las dos piedras blancas siguen teniendo dos libertades cada una y siguen cortadas: Blanco tiene una jugada, y dos piedras que la necesitan.
+
+[atari-instead]
+title: Lo que hace el atari
+text: Aquí Negro dio atari con 1, y Blanco simplemente extendió con 2.
+
+  Vuelve a contar. Las dos piedras blancas tienen tres libertades y son más fuertes que antes. Negro tiene ahora tres piedras separadas, con dos o tres libertades cada una, y no puede cuidar de todas.
+
+  Un atari que hace que tu rival extienda donde de todos modos quería jugar solo le ayuda a él.
+
+[which]
+ask: Otro corte cruzado. Juega Negro: ¿el atari en a o la extensión en b?
+1: a
+2: b
+right: Correcto. Después de b, Negro tiene una pareja fuerte con cuatro libertades, y Blanco sigue teniendo dos piedras débiles.
+wrong: El atari en a hace que Blanco extienda: sus piedras se hacen más fuertes y las tuyas siguen separadas. Extiende en b: una de tus piedras se hace fuerte, y entonces puedes luchar.
+
+[summary]
+title: Dos proverbios
+text: Hane en la cabeza de dos piedras: ocupa el punto que está delante de la pareja de tu rival antes de que tu rival ocupe el que está delante de la tuya.
+
+  Ante un corte cruzado, extiende: primero haz fuerte una de tus piedras. Da atari solo cuando ganes algo con ello.
+
+  Y en toda lucha cuerpo a cuerpo, cuenta las libertades: las tuyas y las de tu rival.

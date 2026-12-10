@@ -30,6 +30,7 @@ lesson net
 chapter your-first-game
 lesson territory
 lesson first-moves
+lesson ranks-and-handicap
 exam beginner-exam
 
 level intermediate
@@ -45,8 +46,10 @@ lesson seki
 lesson race-with-an-eye
 chapter shape
 lesson good-shape
+lesson contact-fights
 chapter opening
 lesson opening-principles
+lesson first-joseki
 exam intermediate-exam
 
 level expert

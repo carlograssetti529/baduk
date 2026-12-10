@@ -1,0 +1,80 @@
+title: Tu primer joseki
+about: Un joseki es una secuencia en la esquina que es justa para los dos jugadores. Aprende bien uno, y aprende por qué se juega cada jugada.
+
+[what]
+title: ¿Qué es un joseki?
+text: La apertura se disputa en las esquinas. A lo largo de muchísimo tiempo, los jugadores han encontrado allí secuencias en las que ninguno de los dos puede hacerlo mejor. Una secuencia así se llama joseki.
+
+  Hay miles, y nadie los necesita todos. Lo importante es entender por qué se juega cada jugada. Entonces encontrarás buenas jugadas aunque tu rival se salga del libro.
+
+  Esta lección toma un joseki, el mejor para empezar, y mira cada una de sus jugadas.
+
+[approach]
+title: Aproximación y respuesta
+text: Negro tiene una piedra en el punto 4-4. Blanco 1 se aproxima a ella a salto de caballo, en la tercera línea. Blanco no quiere que Negro haga un cierre en la esquina.
+
+  Negro 2 responde con un salto de caballo por el otro lado. Mantiene fuerte la piedra de la esquina y marca el lado izquierdo.
+
+  Negro no toca la piedra blanca: una jugada de contacto invitaría a Blanco a responder ahí mismo y a hacerse más fuerte.
+
+[slide]
+title: El deslizamiento y el punto 3-3
+text: Blanco 1 se desliza por debajo de las piedras negras hasta la segunda línea. Le quita a Negro el sitio que necesita para hacer ojos en la esquina, y les da sitio para ojos a las piedras blancas.
+
+  Negro 2, en el punto 3-3, cierra la puerta. La esquina es ahora territorio negro, y las piedras negras tienen una base.
+
+[extend]
+title: La extensión
+text: Blanco 1 se extiende dos espacios por la tercera línea. Ahora las piedras blancas también tienen una base.
+
+  El joseki está completo: cinco jugadas, y cada bando tiene un grupo asentado.
+
+[fair]
+ask: Mira el resultado. ¿A quién le ha ido mejor?
+1: A Negro: la esquina es el lugar más valioso
+2: A Blanco: tiene todo un grupo en el lado inferior
+3: A ninguno: los dos tienen un grupo seguro y algo que mostrar
+right: Correcto. Negro tiene la esquina y un comienzo en el lado izquierdo, y le toca jugar. Blanco tiene un grupo seguro en el lado inferior. Ninguno puede quejarse: por eso es un joseki.
+wrong: Negro tiene la esquina y un comienzo en el lado izquierdo. Blanco tiene un grupo seguro en el lado inferior. El resultado está igualado: eso es lo que significa la palabra joseki.
+
+[extension]
+ask: Blanco se ha deslizado y Negro ha ocupado el punto 3-3. Termina el joseki por Blanco: toca el punto de la extensión de dos espacios en la tercera línea.
+right: Sí. Entre las piedras quedan dos puntos vacíos: lo bastante lejos para tener sitio para ojos, lo bastante cerca para que Negro no pueda cortar.
+wrong: Ahí no. Empieza en la piedra blanca de la tercera línea y cuenta por esa línea, alejándote de la esquina: deja dos puntos vacíos y juega en el siguiente.
+hint: Por la tercera línea, alejándote de la esquina, con dos puntos vacíos en medio.
+
+[if-not]
+title: Si Blanco se la salta
+text: Imagina que Blanco juega en otra parte. Entonces Negro ocupa ese mismo punto con 1.
+
+  Las dos piedras blancas ya no tienen base. Tienen que huir hacia el centro, y Negro las perseguirá construyendo en los dos lados.
+
+  Así se castiga una jugada que el rival se ha saltado: pregúntate qué trabajo tenía, y ocupa tú ese punto.
+
+[why-slide]
+ask: En el joseki, Blanco se desliza hasta el punto a. ¿Para qué sirve esa jugada?
+1: Le quita a Negro el sitio para ojos en la esquina y hace sitio para los de Blanco
+2: Captura la piedra negra de la esquina
+3: Hace todo el territorio posible en la segunda línea
+right: Correcto. La lucha es por las bases. El deslizamiento socava la base de Negro y construye la de Blanco, y por eso Negro responde enseguida en el punto 3-3.
+wrong: No se captura nada, y la segunda línea da muy poco territorio. El deslizamiento tiene que ver con los ojos: les quita sitio a las piedras negras de la esquina y se lo da a las blancas.
+
+[meaning]
+title: Cinco jugadas, cinco razones
+text: La aproximación: no dejes que tu rival cierre la esquina.
+
+  La respuesta: mantén fuerte tu piedra y toma un lado.
+
+  El deslizamiento: haz sitio para tus ojos y quítaselo a tu rival.
+
+  El punto 3-3: conserva la esquina y tu base.
+
+  La extensión: completa tu base.
+
+  Cuando tu rival juegue otra cosa, pregúntate cuál de estos trabajos ha quedado sin hacer. La respuesta suele ser tu próxima jugada.
+
+[summary]
+title: Entiende, no memorices
+text: Este joseki se juega desde hace generaciones, y se sigue jugando. Los motores de hoy eligen a menudo otras jugadas en esta esquina, como una invasión temprana en el punto 3-3. Las ideas son las mismas: piedras fuertes, una base para cada grupo y nada sin hacer.
+
+  Aprende más joseki del mismo modo: pocos, y cada jugada con su razón.

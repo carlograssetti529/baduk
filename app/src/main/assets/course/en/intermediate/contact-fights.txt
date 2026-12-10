@@ -1,0 +1,73 @@
+title: When stones touch
+about: Two proverbs for fighting at close range: the hane at the head of two stones, and what to do when you are crosscut.
+
+[touch]
+title: Side by side
+text: Two black stones and two white stones stand side by side. Each pair has four liberties.
+
+  In a fight like this, liberties are everything. The pair that gains liberties is strong; the pair that loses them is in trouble.
+
+  Each pair has a head: the point in front of it, towards the open board. White's head is a, Black's is b.
+
+[hane-at-head]
+title: The hane at the head of two stones
+text: Black 1 bends around the head of White's two stones. This is the hane at the head of two stones.
+
+  White's pair now has only three liberties, and it can no longer grow towards the centre: a black stone stands in its way.
+
+  The proverb says: play the hane at the head of two stones without thinking. It is almost always the best move in the area.
+
+[count-after-hane]
+ask: Black has played the marked stone. How many liberties do the two white stones have now?
+1: Two
+2: Three
+3: Four
+right: Right, three: one on the first line and two at the side. The point at their head is gone.
+wrong: Count the empty points next to the two white stones: one below them on the first line, and two on their right. The point above them is black now. Three.
+
+[white-first]
+title: Whoever gets there first
+text: If it is White's move, White plays the same idea: the hane at the head of Black's two stones.
+
+  Now it is Black's pair that has three liberties and cannot grow. That is why the proverb says "without thinking": for both players this point is worth more than almost anything nearby.
+
+[find-head]
+ask: Black to play. Tap the head of the two white stones: the point in front of them, towards the open board.
+right: Yes. White's pair has lost a liberty and its way out, and your stone stands in front of it.
+wrong: Not there. The two white stones point towards the open board on the right. Play on the point just in front of them.
+hint: Follow the line of the two white stones away from the edge.
+
+[crosscut]
+title: The crosscut
+text: Black's two stones are cut apart by White's, and White's by Black's. This is a crosscut. Each of the four stones has only two liberties.
+
+  The first instinct is to give atari. Usually that is wrong. The proverb says: when you are crosscut, extend.
+
+[extend]
+title: Extend
+text: Black 1 extends from one of the stones. These two black stones now have four liberties and need no more care.
+
+  Nothing was given away. White's two stones still have two liberties each and are still cut apart: White has one move, and two stones that need it.
+
+[atari-instead]
+title: What the atari does
+text: Here Black gave atari with 1 instead, and White simply extended with 2.
+
+  Count again. White's two stones have three liberties and are stronger than before. Black now has three separate stones with two or three liberties each, and cannot look after all of them.
+
+  An atari that makes your opponent extend where he wanted to play anyway only helps him.
+
+[which]
+ask: A crosscut again. Black to play: the atari at a, or the extension at b?
+1: a
+2: b
+right: Right. After b Black has one strong pair with four liberties, and White still has two weak stones.
+wrong: The atari at a makes White extend, and White's stones get stronger while yours stay split. Extend at b: one of your stones becomes strong, and then you can fight.
+
+[summary]
+title: Two proverbs
+text: Hane at the head of two stones: take the point in front of your opponent's pair before your opponent takes the one in front of yours.
+
+  When crosscut, extend: make one of your stones strong first. Give atari only when it gains something.
+
+  And in every fight at close range, count liberties: yours and your opponent's.
