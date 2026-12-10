@@ -1,5 +1,5 @@
 title: Intermediate exam
-about: Checks what the Intermediate level teaches: eye shapes that live and die, false eyes, the snapback, capturing races, seki, and the principles of the opening.
+about: Checks what the Intermediate level teaches: eye shapes that live and die, false eyes, the snapback and connect-and-die, capturing races and seki, good shape, fighting at close range, and the opening with a first joseki.
 
 [bent-three]
 ask: Black to play. Make the group in the corner alive.
@@ -138,3 +138,14 @@ ask: A crosscut. Black to play: a or b?
 1: a
 2: b
 explain: Extend at a. The two black stones then have four liberties, and White still has two weak stones to look after. The atari at b only makes White extend, and Black's stones stay split. When crosscut, extend.
+
+[flower-six]
+ask: Black to play: kill the white group.
+explain: The centre of the shape. It touches four of the other five points, and with a black stone there White's space cannot be split into two eyes. After any other move White plays there and lives.
+
+[six-in-rectangle]
+ask: Black's group has six empty points in a rectangle. White plays first. What happens?
+1: White kills with a move on one of the two middle points
+2: Black lives: whichever middle point White takes, Black takes the other
+3: It becomes a ko
+explain: Six points in a rectangle on the side are alive as they stand. The two middle points work as a pair: White takes one, Black takes the other and has two eyes. Only in the corner, with no liberties on the outside, is this shape in danger.

@@ -36,6 +36,7 @@ exam beginner-exam
 level intermediate
 chapter living-shapes
 lesson eye-shapes
+lesson big-eye-shapes
 lesson false-eyes
 chapter tactics
 lesson snapback

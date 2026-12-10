@@ -1,0 +1,59 @@
+title: Bigger eye shapes
+about: Four, five and six empty points: three more shapes with one vital point, and two that are alive as they stand.
+
+[bigger]
+title: The same idea, more points
+text: In "The vital point" you learned the small shapes: three points, four in a row, the square, and the square with one extra point.
+
+  Bigger shapes follow the same idea. Look for the point that touches the most other empty points. In most shapes there is one, and whoever plays there first wins. In a few shapes there are two, and then the defender simply takes the one the attacker leaves.
+
+  Five shapes are worth knowing by heart. Here they are.
+
+[live-t]
+ask: Four points in the shape of a T. Black to play: make the group live.
+right: Three eyes. The point in the middle of the T touches all three of the others. This shape is called the pyramid four.
+wrong: White takes the middle of the T. The two points that are left can never become two eyes: to capture the white stone, Black would have to fill both of them.
+hint: One of the four points touches all the others.
+
+[bent-four]
+ask: Four points in a bent row. White plays first. Can White kill this group?
+1: Yes
+2: No
+right: Right. If White plays a, Black plays b. If White plays b, Black plays a. Either way Black gets two eyes, so the bent four is alive as it stands.
+wrong: Try it: if White plays a, Black plays b; if White plays b, Black plays a. Either way Black gets two eyes. The bent four is alive as it stands.
+
+[kill-cross]
+ask: Five points in a cross. Black to play: find the one move that kills.
+right: The centre touches all four of the other points. White cannot split the space into two eyes any more. If White had played there first, White would have four eyes.
+wrong: White takes the centre, captures your stone and has four eyes. The vital point is the centre of the cross.
+hint: One point touches all four of the others.
+
+[kill-six]
+ask: Six points: a cross with one more point in one of its corners. This shape is called the rabbity six, or the flower six. Black to play: kill.
+right: Again the centre: it touches four of the other five points. With a black stone there, White's space cannot be split into two eyes.
+wrong: White takes the centre and has two eyes at least. Look for the point that touches the most other empty points.
+hint: It is the same point as in the cross.
+
+[rectangle]
+title: Six in a rectangle is alive
+text: Six points in a rectangle, two rows of three. The two middle points are a and b. If White plays a, Black answers b. If White plays b, Black answers a. Either way Black makes two eyes.
+
+  So this group needs no extra move.
+
+  One warning: in the corner of the board the same rectangle can be in danger when all the liberties on its outside are filled. On the side and in the centre it is safe.
+
+[find-vital]
+ask: The T shape again, but this time it is White's. Black to play: tap the point that kills.
+right: Yes. The vital point is the same for both players: the middle of the T. White cannot capture your stone without filling the points that are left.
+wrong: Not there. White would answer in the middle of the T and have three eyes. Tap the point that touches all three of the others.
+hint: The point in the middle of the T.
+
+[summary]
+title: Five more shapes
+text: The pyramid four, the cross five and the rabbity six: the centre decides, as the ring shows. Whoever plays there first, wins.
+
+  The bent four and the rectangular six: alive as they stand.
+
+  Two warnings for the corner of the board. A bent four whose bend lies on the corner point itself, and a rectangular six with no liberties on the outside, are not safe.
+
+  And a comfort: an eye space of seven points or more is almost always alive.

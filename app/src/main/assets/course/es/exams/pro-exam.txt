@@ -1,5 +1,5 @@
 title: Examen de Pro
-about: Comprueba lo que enseña el nivel Pro: cómo estudiar tus propias partidas con el motor, cómo leer sus números y la invasión temprana en 3-3.
+about: Comprueba lo que enseña el nivel Pro: cómo estudiar tus propias partidas con el motor, cómo leer sus números, cómo planificar tu entrenamiento y la invasión temprana en 3-3.
 
 [small-difference]
 ask: La jugada favorita del motor va 2,1 puntos por delante. La jugada que tú jugaste va 1,9 puntos por delante. ¿Qué te dice eso?

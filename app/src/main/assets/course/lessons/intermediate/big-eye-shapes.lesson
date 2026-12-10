@@ -1,0 +1,124 @@
+# Bigger eye shapes. Every group here is shut in with no liberties on the outside, so only the
+# eye space counts.
+#
+# live-t: the pyramid four A1 B1 C1 B2. B1 touches the other three: Black there has three eyes.
+#   After any other black move White takes B1; Black cannot capture that stone without filling
+#   both points that are left.
+# bent-four: A1 B1 C1 C2, the bend at C1 (not on the corner point). a = B1 and b = C1 are a pair.
+#   White B1, Black C1: the white stone has one liberty and A1 is not playable for White; Black
+#   has the eye C2 and takes B1 when he likes. White C1, Black B1: the same on the other side.
+# kill-cross: B2 C2 D2 C1 C3. Black C2 touches all four; White filling them only runs out of
+#   liberties.
+# kill-six: the rabbity six H1 G1 H2 G2 F2 G3. After Black G2 White cannot make two eyes: when
+#   White fills from inside, Black's stones end in a three- or five-point shape that is captured
+#   and played into again.
+# rectangle: D1 E1 F1 D2 E2 F2 on the side. a = E1, b = E2 are a pair (read out with no outside
+#   liberties: White E2 Black E1, or White E1 Black E2 - Black lives both times).
+# find-vital: White's pyramid four J9 H9 G9 H8: H9 kills.
+lesson big-eye-shapes
+
+page bigger
+
+play live-t
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O . . . . .
+  X X X O O . . . .
+  X . X X O . . . .
+  . . . X O . . . .
+line B1
+wrong A1 B1
+wrong C1 B1
+wrong B2 B1
+
+quiz bent-four
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  O O O O O . . . .
+  O X X X O . . . .
+  X X . X O . . . .
+  . a b X O . . . .
+to-play white
+options 2
+answer 2
+
+play kill-cross
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  X X X X X . . . .
+  X O O O X X . . .
+  O O . O O X . . .
+  O . . . O X . . .
+  O O . O O X . . .
+line C2
+wrong B2 C2
+wrong D2 C2
+wrong C1 C2
+wrong C3 C2
+
+play kill-six
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X X X X
+  . . . X X O O O X
+  . . . X O O . O O
+  . . . X O . . . O
+  . . . X O O . . O
+line G2
+wrong H1 G2
+wrong G1 G2
+wrong H2 G2
+wrong F2 G2
+wrong G3 G2
+
+page rectangle
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . O O O O O O O .
+  . O X X X X X O .
+  . O X . b . X O .
+  . O X . a . X O .
+to-play white
+
+tap find-vital
+board 9
+  . . . . X O . . .
+  . . . . X O O . O
+  . . . . X X O O O
+  . . . . . X X X X
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+right H9
+
+page summary
+board 9
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . X X X X X
+  . . . X X O O O X
+  . . . X O O . O O
+  . . . X O . * . O
+  . . . X O O . . O

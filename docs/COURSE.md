@@ -344,13 +344,13 @@ The best result per exam is stored with the lesson progress (`data/course/ExamSc
 
 ## What is in the course now
 
-35 lessons with 269 steps; 115 of the steps are exercises. Four exams with 85 questions, and the
+36 lessons with 277 steps; 120 of the steps are exercises. Four exams with 87 questions, and the
 level test made from them. Every level is open from the start.
 
 | Exam | Questions | One sitting asks | Right answers to pass |
 |---|---|---|---|
 | Beginner | 29 | 15 | 12 |
-| Intermediate | 26 | 12 | 10 |
+| Intermediate | 28 | 14 | 12 |
 | Expert | 17 | 10 | 8 |
 | Pro | 13 | 8 | 7 |
 
@@ -362,7 +362,7 @@ level test made from them. Every level is open from the start.
 | | Life and death | Two eyes |
 | | Catching stones | Atari from the right side · The ladder · The net |
 | | Your first game | Territory and the end of the game · Your first moves · Ranks and handicap |
-| **Intermediate** - shapes and habits that win fights | Living shapes | The vital point · False eyes |
+| **Intermediate** - shapes and habits that win fights | Living shapes | The vital point · Bigger eye shapes · False eyes |
 | | Tactics: tricks that capture | The snapback · Connect and die |
 | | Capturing races and seki | Capturing races · Seki · An eye wins the race |
 | | Good shape | Good shape · When stones touch |

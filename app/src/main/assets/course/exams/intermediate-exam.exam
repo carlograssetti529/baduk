@@ -1,7 +1,7 @@
 # The exam at the end of the Intermediate level. How to write an exam: docs/COURSE.md.
 
 exam intermediate-exam
-ask 12
+ask 14
 pass 80
 
 play bent-three
@@ -381,3 +381,40 @@ board 9
   . . . . . . . . .
 options 2
 answer 1
+
+# The rabbity six in the upper left: B9 C9 B8 C8 D8 C7. The centre C8 kills.
+play flower-six
+from big-eye-shapes
+board 9
+  O . . O O X . . .
+  O . . . O X . . .
+  O O . O O X . . .
+  X O O O X X . . .
+  X X X X X . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+line C8
+wrong B9 C8
+wrong C9 C8
+wrong B8 C8
+wrong D8 C8
+wrong C7 C8
+
+# Six in a rectangle on the upper side: alive as it stands.
+quiz six-in-rectangle
+from big-eye-shapes
+board 9
+  . O X . . . X O .
+  . O X . . . X O .
+  . O X X X X X O .
+  . O O O O O O O .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+  . . . . . . . . .
+to-play white
+options 3
+answer 2

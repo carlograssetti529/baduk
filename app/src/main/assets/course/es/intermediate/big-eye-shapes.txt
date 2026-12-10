@@ -1,0 +1,59 @@
+title: Formas de ojo más grandes
+about: Cuatro, cinco y seis puntos vacíos: tres formas más con un punto vital, y dos que están vivas tal como están.
+
+[bigger]
+title: La misma idea, más puntos
+text: En «El punto vital» aprendiste las formas pequeñas: tres puntos, cuatro en fila, el cuadrado y el cuadrado con un punto más.
+
+  Las formas más grandes siguen la misma idea. Busca el punto que toca a más puntos vacíos. En casi todas las formas hay uno, y quien juega ahí primero, gana. En unas pocas hay dos, y entonces el defensor simplemente ocupa el que le deja el atacante.
+
+  Hay cinco formas que conviene saberse de memoria. Aquí están.
+
+[live-t]
+ask: Cuatro puntos en forma de T. Juega Negro: haz vivir al grupo.
+right: Tres ojos. El punto del medio de la T toca a los otros tres. Esta forma se llama el cuatro en pirámide.
+wrong: Blanco ocupa el medio de la T. Los dos puntos que quedan nunca serán dos ojos: para capturar la piedra blanca, Negro tendría que rellenar los dos.
+hint: Uno de los cuatro puntos toca a todos los demás.
+
+[bent-four]
+ask: Cuatro puntos en una fila doblada. Blanco juega primero. ¿Puede Blanco matar a este grupo?
+1: Sí
+2: No
+right: Correcto. Si Blanco juega en a, Negro juega en b. Si Blanco juega en b, Negro juega en a. En los dos casos Negro consigue dos ojos, así que el cuatro doblado está vivo tal como está.
+wrong: Pruébalo: si Blanco juega en a, Negro juega en b; si Blanco juega en b, Negro juega en a. En los dos casos Negro consigue dos ojos. El cuatro doblado está vivo tal como está.
+
+[kill-cross]
+ask: Cinco puntos en cruz. Juega Negro: encuentra la única jugada que mata.
+right: El centro toca a los otros cuatro puntos. Blanco ya no puede dividir el espacio en dos ojos. Si Blanco hubiera jugado ahí primero, tendría cuatro ojos.
+wrong: Blanco ocupa el centro, captura tu piedra y tiene cuatro ojos. El punto vital es el centro de la cruz.
+hint: Un punto toca a los otros cuatro.
+
+[kill-six]
+ask: Seis puntos: una cruz con un punto más en una de sus esquinas. Esta forma se llama el seis en flor. Juega Negro: mata.
+right: Otra vez el centro: toca a cuatro de los otros cinco puntos. Con una piedra negra ahí, el espacio de Blanco ya no se puede dividir en dos ojos.
+wrong: Blanco ocupa el centro y tiene al menos dos ojos. Busca el punto que toca a más puntos vacíos.
+hint: Es el mismo punto que en la cruz.
+
+[rectangle]
+title: Seis en rectángulo está vivo
+text: Seis puntos en rectángulo, dos filas de tres. Los dos puntos centrales son a y b. Si Blanco juega en a, Negro responde en b. Si Blanco juega en b, Negro responde en a. En los dos casos Negro hace dos ojos.
+
+  Así que este grupo no necesita ninguna jugada más.
+
+  Una advertencia: en la esquina del tablero, el mismo rectángulo puede estar en peligro cuando todas sus libertades de fuera están ocupadas. En el lado y en el centro está a salvo.
+
+[find-vital]
+ask: Otra vez la forma de T, pero ahora es de Blanco. Juega Negro: toca el punto que mata.
+right: Sí. El punto vital es el mismo para los dos jugadores: el medio de la T. Blanco no puede capturar tu piedra sin rellenar los puntos que le quedan.
+wrong: Ahí no. Blanco respondería en el medio de la T y tendría tres ojos. Toca el punto que toca a los otros tres.
+hint: El punto del medio de la T.
+
+[summary]
+title: Cinco formas más
+text: El cuatro en pirámide, el cinco en cruz y el seis en flor: decide el centro, como muestra el anillo. Quien juega ahí primero, gana.
+
+  El cuatro doblado y el seis en rectángulo: vivos tal como están.
+
+  Dos advertencias para la esquina del tablero. Un cuatro doblado cuyo codo está justo en el punto de la esquina, y un seis en rectángulo sin libertades por fuera, no están a salvo.
+
+  Y un consuelo: un espacio de ojos de siete puntos o más casi siempre está vivo.

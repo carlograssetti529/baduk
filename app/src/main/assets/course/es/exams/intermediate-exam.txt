@@ -1,5 +1,5 @@
 title: Examen de Intermedio
-about: Comprueba lo que enseña el nivel Intermedio: formas de ojo que viven y que mueren, ojos falsos, la retrocaptura, las carreras de captura, el seki y los principios de la apertura.
+about: Comprueba lo que enseña el nivel Intermedio: formas de ojo que viven y que mueren, ojos falsos, la retrocaptura y el conectar y morir, las carreras de captura y el seki, la buena forma, la lucha cuerpo a cuerpo, y la apertura con un primer joseki.
 
 [bent-three]
 ask: Juega Negro. Haz que el grupo de la esquina viva.
@@ -138,3 +138,14 @@ ask: Un corte cruzado. Juega Negro: ¿a o b?
 1: a
 2: b
 explain: Extiende en a. Las dos piedras negras tienen entonces cuatro libertades, y Blanco sigue teniendo dos piedras débiles que cuidar. El atari en b solo hace que Blanco extienda, y las piedras negras siguen separadas. Ante un corte cruzado, extiende.
+
+[flower-six]
+ask: Juega Negro: mata al grupo blanco.
+explain: El centro de la forma. Toca a cuatro de los otros cinco puntos, y con una piedra negra ahí el espacio de Blanco ya no se puede dividir en dos ojos. Con cualquier otra jugada, Blanco juega ahí y vive.
+
+[six-in-rectangle]
+ask: El grupo negro tiene seis puntos vacíos en rectángulo. Blanco juega primero. ¿Qué ocurre?
+1: Blanco mata con una jugada en uno de los dos puntos centrales
+2: Negro vive: sea cual sea el punto central que ocupe Blanco, Negro ocupa el otro
+3: Se produce un ko
+explain: Seis puntos en rectángulo en el lado están vivos tal como están. Los dos puntos centrales forman una pareja: Blanco ocupa uno, Negro ocupa el otro y tiene dos ojos. Solo en la esquina, y sin libertades por fuera, corre peligro esta forma.

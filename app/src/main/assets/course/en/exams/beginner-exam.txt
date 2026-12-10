@@ -1,5 +1,5 @@
 title: Beginner exam
-about: Checks everything the Beginner level teaches: liberties and capturing, the special rules, two eyes, ladders and nets, and counting the game.
+about: Checks everything the Beginner level teaches: liberties and capturing, the special rules, two eyes, atari from the right side, ladders and nets, counting the game, and ranks and handicap.
 
 [points]
 ask: Where are the stones placed?

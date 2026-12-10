@@ -1,5 +1,5 @@
 title: Pro exam
-about: Checks what the Pro level teaches: how to study your own games with the engine, how to read its numbers, and the early 3-3 invasion.
+about: Checks what the Pro level teaches: how to study your own games with the engine, how to read its numbers, how to plan your training, and the early 3-3 invasion.
 
 [small-difference]
 ask: The engine's favourite move leads by 2.1 points. The move you played leads by 1.9 points. What does that tell you?

@@ -1,5 +1,5 @@
 title: Expert exam
-about: Checks what the Expert level teaches: sente and gote in the endgame, the right use of thickness, and how a ko fight is decided.
+about: Checks what the Expert level teaches: the right use of thickness, how a ko fight is decided, counting the score during the game, attack and defence, invasion and reduction, and sente and gote in the endgame.
 
 [sente]
 ask: What does it mean when a move is sente?

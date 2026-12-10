@@ -1,5 +1,5 @@
 title: Examen de Principiante
-about: Comprueba todo lo que enseña el nivel Principiante: libertades y capturas, las reglas especiales, los dos ojos, escaleras y redes, y el recuento de la partida.
+about: Comprueba todo lo que enseña el nivel Principiante: libertades y capturas, las reglas especiales, los dos ojos, el atari por el lado bueno, escaleras y redes, el recuento de la partida, y los rangos y el hándicap.
 
 [points]
 ask: ¿Dónde se colocan las piedras?

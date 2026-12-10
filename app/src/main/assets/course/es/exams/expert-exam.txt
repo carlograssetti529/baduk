@@ -1,5 +1,5 @@
 title: Examen de Experto
-about: Comprueba lo que enseña el nivel Experto: sente y gote en el final de la partida, el buen uso del grosor y cómo se decide una lucha de ko.
+about: Comprueba lo que enseña el nivel Experto: el buen uso del grosor, cómo se decide una lucha de ko, contar la partida mientras se juega, ataque y defensa, invasión y reducción, y sente y gote en el final de la partida.
 
 [sente]
 ask: ¿Qué significa que una jugada es sente?
